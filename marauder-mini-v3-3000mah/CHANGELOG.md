@@ -1,4 +1,12 @@
 # Changelog
+## v4-sd-bays-m3
+- Side service bays (Z -13..21.5, both sides): wall + lid inside them are JCMK's original, so microSD, power switch and the 3 right-side holes work like stock with the PCB centred
+- Screws: 4x M3 flat head (Marauder v8 spec: 3.3 clearance, 90 deg countersink to 6.3, 3.0 thread-forming hole) in corner columns at (+-22.9, +-33.0); v3 M2 towers removed
+- PCB: 4 printed 1.9 mm locating pegs in its own corner holes, JCMK side ledges in the bays, clamped by the lid
+- Battery moved 3.3 mm toward USB-C (Z -22.2..28.8) for SMA pigtail room; floor ribs moved with it
+- Removed v3 SD shelf, switch lever and +X pin block
+- End faces made flat to the corners (0.6 mm stretch band removed), plan corners R2.5
+- Verified 60/60 (scripts/verify5.py)
 ## v3-pcb-free-sd-access
 - Lid screws moved off the PCB into 4 corner towers at (+-23.05, +-34.4); old PCB-hole screws filled
 - PCB located by tower faces and end walls, clamped by the lid
