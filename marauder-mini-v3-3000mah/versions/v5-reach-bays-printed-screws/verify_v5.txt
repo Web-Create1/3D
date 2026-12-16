@@ -1,0 +1,85 @@
+== 1. meshes ==
+PASS lid watertight + single body: (True, 1)
+PASS body watertight + single body: (True, 1)
+PASS lid thickness (Y range, same as JCMK): ([-1.6, 3.6], [-1.6, 3.6])
+PASS outer size W x L (mm): (np.float64(55.1), np.float64(75.86), 'total H', np.float64(24.95))
+== 2. screw holes ==
+PASS lid screw holes at Y=0.5 (clearance 5.3) (x,z,dia): [(-22.9, -33.3, np.float64(5.3)), (-22.9, 33.3, np.float64(5.3)), (22.9, -33.3, np.float64(5.3)), (22.9, 33.3, np.float64(5.3))]
+PASS lid screw holes at Y=3.55 (counterbore 6.6) (x,z,dia): [(-22.9, -33.3, np.float64(6.6)), (-22.9, 33.3, np.float64(6.6)), (22.9, -33.3, np.float64(6.6)), (22.9, 33.3, np.float64(6.6))]
+PASS body threaded holes at Y=2.0 (equiv dia between minor 3.9 and major 5.3): [(-22.58, -33.42, np.float64(4.62)), (-22.58, 33.18, np.float64(4.62)), (23.22, -33.42, np.float64(4.62)), (23.22, 33.18, np.float64(4.62))]
+PASS body threaded holes at Y=6.0 (equiv dia between minor 3.9 and major 5.3): [(-22.96, -33.64, np.float64(4.62)), (-22.96, 32.96, np.float64(4.62)), (22.84, -33.64, np.float64(4.62)), (22.84, 32.96, np.float64(4.62))]
+PASS body threaded holes at Y=11.5 (equiv dia between minor 3.9 and major 5.3): [(-23.07, -33.59, np.float64(4.62)), (-23.07, 33.01, np.float64(4.62)), (22.73, -33.59, np.float64(4.62)), (22.73, 33.01, np.float64(4.62))]
+PASS body holes are blind (none at Y=0.5): []
+PASS old M2 pilots gone: []
+PASS min wall outside the thread major (5.3) at Y=2.0: [1.27, 1.25, 1.27, 1.25]
+PASS min wall outside the thread major (5.3) at Y=8.0: [1.25, 1.25, 1.25, 1.25]
+PASS min wall outside the thread major (5.3) at Y=11.5: [0.9, 0.9, 0.9, 0.9]
+PASS lid material outside the counterbore rim at lid Y=3.55 (top edge is rounded) (mm): [0.63, 0.63, 0.63, 0.63]
+PASS lid material outside the counterbore rim at lid Y=3.3 (top edge is rounded) (mm): [1.04, 1.04, 1.04, 1.04]
+== 3. printed screws P4.8x1.8 x 14 (head 6.4), seated (head top 0.2 below the face) ==
+PASS seated screws vs lid (mm3): [0.0, 0.0, 0.0, 0.0]
+PASS seated screws vs threaded columns (mm3, threads in phase): [0.0, 0.0, 0.0, 0.0]
+PASS thread engagement in column (mm) / tip Y / modelled thread bottom: (10.6, 1.95, 1.35)
+PASS head bears on the lid seat cone (screw pushed 0.1 deeper overlaps the lid, mm3): 0.372
+PASS half a pitch out of phase clashes with the column thread (mm3, proves the thread is modelled): 12.35
+== 4. assembly interference (mm3) ==
+PASS lid vs body: 0.0
+PASS PCB (with 2.2 holes) vs body / lid: (0.072, 0.0)
+PASS battery 51x51x10 vs body / lid: (0.0, 0.0)
+PASS 0.4 mm clearance shell: battery +Z face to body: 0.0
+PASS 0.4 mm clearance shell: battery -Z face to body: 0.0
+PASS 0.4 mm clearance shell: battery top to bay floors (0.3): 0.0
+PASS 0.4 mm clearance shell: battery sides to walls: 0.0
+== 5. SMA bulkheads (WiFi + GPS) at X=+-14 ==
+PASS SMA +14: thread/nut/rear vs body, vs battery, vs PCB, vs lid: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS SMA +14: free pigtail bend zone behind rear body (Z -24.5..-22.2): 0.0
+PASS SMA -14: thread/nut/rear vs body, vs battery, vs PCB, vs lid: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS SMA -14: free pigtail bend zone behind rear body (Z -24.5..-22.2): 0.0
+== 6. microSD card (11 x 15 x 1.0), slot centre Z=-1.92, Y 9.45..10.45 ==
+PASS card swept from 30 mm outside to seated (tail X=-20.4): interference: []
+PASS seated card vs PCB (must sit under it): 0.0
+PASS left bay (SD + switch): open to the side and from above (solid in bay space, mm3): 0.0
+PASS left bay (SD + switch): wall + lid section = JCMK original outside the switch tab (max XOR mm2 over 56 cuts): 0.0
+PASS left bay: switch tab squared off (the only change vs JCMK, max XOR mm2 per cut): 0.217
+PASS right bay (3 holes): open to the side and from above (solid in bay space, mm3): 0.0
+PASS right bay (3 holes): wall + lid section = JCMK original outside the switch tab (max XOR mm2 over 56 cuts): 0.0
+== 7. right-wall holes: 1.5 mm pin from outside to the inner face ==
+PASS pin path Z=0.81: 0.0
+PASS pin path Z=7.42: 0.0
+PASS pin path Z=14.03: 0.0
+== 8. power switch opening (JCMK notch, Z 14.5..19.3) ==
+PASS switch actuator envelope vs body/lid: 0.0
+== 9. USB-C end and lid features unchanged vs JCMK ==
+PASS USB-C end wall |X|<12, Y 0..12.55 (XOR mm2): 0.0
+PASS joystick zone / screen window zone at lid Y=0.5 (XOR mm2): (0.0, 0.0)
+PASS joystick zone / screen window zone at lid Y=2.0 (XOR mm2): (0.0, 0.0)
+PASS joystick zone / screen window zone at lid Y=3.0 (XOR mm2): (0.0, 0.0)
+PASS joystick zone / screen window zone at lid Y=3.55 (XOR mm2): (0.0, 0.0)
+== 10. how the PCB is held ==
+PASS support area under PCB at Y=10.98 (pads + JCMK ledges, mm2): 100.8
+PASS lid face pressing on PCB at Y=12.6 (mm2): 1343.8
+PASS locating pegs at Y=12.0 (count, dia): [(16.51, 34.29, np.float64(1.89)), (-16.51, -34.29, np.float64(1.89)), (16.51, -34.29, np.float64(1.89)), (-16.51, 34.29, np.float64(1.89))]
+PASS +X PCB edge stop: nearest wall |X| (PCB edge 18.9): 19.3
+PASS -X PCB edge stop: nearest wall |X| (PCB edge 18.9): 19.3
+== 11. end faces flat (no stretch band) ==
+PASS body end +Z Y=-7.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end -Z Y=-7.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end +Z Y=-3.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end -Z Y=-3.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end +Z Y=2.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end -Z Y=2.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end +Z Y=8.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end -Z Y=8.0: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end +Z Y=12.3: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS body end -Z Y=12.3: |Z| of face for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS lid end Y=0.3: |Z| for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+PASS lid end Y=2.0: |Z| for |X| 19..24.5 (min,max): (np.float64(37.93), np.float64(37.93))
+== 12. back panel text ==
+PASS LAPUTA debossed: letter area at 0.3 above the back face (mm2) / text box X,Z: (101.9, [-24.7, -34.9, 24.7, -27.1])
+PASS text depth 0.6: nothing of it at 0.7 / back panel left under it (mm): (0, np.float64(0.9))
+== 13. bay floors ==
+PASS right bay floor at X=24, Z=5: solid Y ranges: [(np.float64(-8.8), np.float64(-7.3)), (np.float64(3.0), np.float64(3.8))]
+PASS left bay floor at X=-24, Z=5: solid Y ranges: [(np.float64(-8.8), np.float64(-7.3)), (np.float64(3.0), np.float64(3.8))]
+
+SUMMARY 69 pass / 69
+FAILS []
