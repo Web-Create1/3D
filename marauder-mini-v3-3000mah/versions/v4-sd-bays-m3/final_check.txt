@@ -1,0 +1,55 @@
+
+== PRINT: body  (floor down) ==
+PASS body: fits CR-5 Pro bed 300 x 225 x 380: (np.float64(55.1), np.float64(75.86), np.float64(17.55))
+PASS body: first-layer contact area (mm2): 4028.7
+FAIL body: islands starting in mid-air (z, design xyz, area): [(np.float64(13.1), (np.float64(-13.9), np.float64(8.1), np.float64(-35.2)), 0.4), (np.float64(13.1), (np.float64(13.9), np.float64(8.1), np.float64(-35.2)), 0.4)]
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 30, total 571.8 mm2
+     z= 12.10  area= 266.23  size 7.1 x 37.7 mm  at design (x,y,z)=(np.float64(-22.4), np.float64(7.1), np.float64(4.2))
+     z= 12.10  area= 266.23  size 7.1 x 37.7 mm  at design (x,y,z)=(np.float64(22.4), np.float64(7.1), np.float64(4.3))
+     z= 16.30  area=   5.98  size 0.8 x 7.5 mm  at design (x,y,z)=(np.float64(-0.1), np.float64(11.3), np.float64(37.5))
+     z= 14.10  area=   4.26  size 1.9 x 2.3 mm  at design (x,y,z)=(np.float64(15.1), np.float64(9.1), np.float64(-32.6))
+     z= 14.10  area=   4.26  size 1.9 x 2.3 mm  at design (x,y,z)=(np.float64(-15.1), np.float64(9.1), np.float64(-32.6))
+     z= 14.10  area=   3.38  size 1.8 x 1.9 mm  at design (x,y,z)=(np.float64(12.7), np.float64(9.1), np.float64(-32.6))
+     z= 14.10  area=   3.38  size 1.8 x 1.9 mm  at design (x,y,z)=(np.float64(-12.7), np.float64(9.1), np.float64(-32.6))
+     z= 13.10  area=   2.20  size 0.8 x 2.7 mm  at design (x,y,z)=(np.float64(-14.4), np.float64(8.1), np.float64(-35.2))
+     z= 13.10  area=   2.20  size 0.8 x 2.7 mm  at design (x,y,z)=(np.float64(14.4), np.float64(8.1), np.float64(-35.2))
+     z= 14.30  area=   1.37  size 1.1 x 1.2 mm  at design (x,y,z)=(np.float64(-14.0), np.float64(9.3), np.float64(-37.4))
+     z= 14.30  area=   1.37  size 1.1 x 1.2 mm  at design (x,y,z)=(np.float64(14.0), np.float64(9.3), np.float64(-37.4))
+     z= 13.10  area=   1.06  size 0.4 x 2.7 mm  at design (x,y,z)=(np.float64(-13.4), np.float64(8.1), np.float64(-35.2))
+     z= 13.10  area=   1.06  size 0.4 x 2.7 mm  at design (x,y,z)=(np.float64(13.4), np.float64(8.1), np.float64(-35.2))
+     z= 15.90  area=   0.86  size 1.3 x 1.5 mm  at design (x,y,z)=(np.float64(-19.8), np.float64(10.9), np.float64(30.3))
+PASS body: walls thinner than 0.4 mm (would be dropped by the slicer): none
+WARN body: walls 0.4-0.8 mm (single extrusion line, weak): 27 spots [(np.float64(14.1), (np.float64(-19.1), np.float64(9.1), np.float64(16.9)), 2.86), (np.float64(14.1), (np.float64(-19.8), np.float64(9.1), np.float64(-10.2)), 3.12), (np.float64(14.7), (np.float64(-19.8), np.float64(9.7), np.float64(-10.2)), 3.12), (np.float64(15.3), (np.float64(-0.0), np.float64(10.3), np.float64(-37.5)), 21.66), (np.float64(15.3), (np.float64(-19.8), np.float64(10.3), np.float64(-10.2)), 3.12), (np.float64(15.9), (np.float64(0.0), np.float64(10.9), np.float64(-37.5)), 21.66)]
+
+== PRINT: lid  (outer face down) ==
+PASS lid: fits CR-5 Pro bed 300 x 225 x 380: (np.float64(55.1), np.float64(75.86), np.float64(5.2))
+PASS lid: first-layer contact area (mm2): 2613.9
+PASS lid: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 0, total 0.0 mm2
+FAIL lid: walls thinner than 0.4 mm (would be dropped by the slicer): [(np.float64(5.1), (np.float64(-19.3), np.float64(-1.5), np.float64(16.9)), 0.98)]
+WARN lid: walls 0.4-0.8 mm (single extrusion line, weak): 1 spots [(np.float64(5.1), (np.float64(-19.3), np.float64(-1.5), np.float64(16.9)), 0.98)]
+
+== ERGONOMICS ==
+FAIL SD push-in (card tail X=-20.4, Y 9.45..10.45) with 1 mm of nail: reachable poses: 0 of 110; elevations []
+WARN SD push-in (card tail X=-20.4, Y 9.45..10.45) with 0 mm of nail: reachable poses: 0 of 110; elevations []  -- flesh only, no nail
+FAIL power switch: nail on actuator side at Z=15.6 (slide range 15.6..18.2): 0 of 110 poses; elevations []
+FAIL power switch: nail on actuator side at Z=18.2 (slide range 15.6..18.2): 0 of 110 poses; elevations []
+PASS ejected card (tail ~X=-24.4): exposed length past the wall, clear above to drag it out: (4.25, 'mm; solid above it (mm3)', 0.0)
+PASS pin hole Z=0.81: 1.0 mm paperclip path from 40 mm out: 0.0
+PASS pin hole Z=7.42: 1.0 mm paperclip path from 40 mm out: 0.0
+PASS pin hole Z=14.03: 1.0 mm paperclip path from 40 mm out: 0.0
+   USB-C opening (holes in the +Z end wall, body+lid):
+     Z=37.8: opening X -4.75..4.49 (9.24 wide)  Y 7.75..11.25 (3.50 tall)
+     Z=37.4: opening X -4.75..4.49 (9.24 wide)  Y 7.75..11.25 (3.50 tall)
+     Z=37.0: opening X -14.00..14.00 (28.00 wide)  Y 7.75..12.55 (4.80 tall)
+     Z=36.6: opening X -14.00..14.00 (28.00 wide)  Y -2.00..12.55 (14.55 tall)
+WARN USB-C: a 12.35 x 6.5 mm max-size overmold fits the opening at each depth (area outside, mm2): [(37.8, 49.12), (37.4, 49.12), (37.0, 31.26), (36.6, 0.0)]  -- JCMK original end wall, unchanged; bulky cables may need a slimmer plug
+   SMA +14: centre to side edge 13.55 mm, to bottom 9.80, to top 11.35, to other SMA 28.0
+   SMA -14: centre to side edge 13.55 mm, to bottom 9.80, to top 11.35, to other SMA 28.0
+PASS SMA: two Ø10 knurled antenna/cable couplings vs case and each other (gap between them mm): (0.0, 18.0)
+PASS M3 flat head ISO 7046 Phillips (dk 5.5): sits proud of the faceplate by (mm): 0.0
+PASS M3 flat head DIN 7991 hex (dk 6.0): sits proud of the faceplate by (mm): 0.0
+WARN M3 flat head ISO 10642 hex (dk 6.72 max): sits proud of the faceplate by (mm): 0.21
+   outer size 55.1 W x 75.9 L x 21.1 H mm; plan corners R2.5; bay mouths chamfered 1 mm
+
+SUMMARY 13 pass, 5 warn, 5 fail of 23
