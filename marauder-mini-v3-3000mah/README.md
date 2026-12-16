@@ -1,13 +1,14 @@
 # Marauder Mini v3 case for the JCMK 3000mAh battery
 
 Modified from JCMK's official STLs (justcallmekoko/ESP32Marauder, `mechanical/Marauder Mini v3`).
-Latest files are in `versions/v2-four-screw/`. Older versions stay in `versions/`.
+Newest work is in `versions/v3-pcb-free-sd-access/` (branch `iteration/v3-pcb-free-sd-access`, not merged to `main` yet). `main` is v2. Older versions stay in `versions/`.
 
 ## Versions (roll back with `git checkout <commit>`, or just use the folder)
 | Version | Commit | Folder | What it is |
 |---|---|---|---|
 | v1-six-hole | `9289ca0` | `versions/v1-six-hole/` | 6 lid screws (4 PCB + 2 extra at USB-end corners) |
-| v2-four-screw | latest on `main` | `versions/v2-four-screw/` | 4 lid screws only, blind screw pockets, SD socket relief |
+| v2-four-screw | `a8d051b` (`main`) | `versions/v2-four-screw/` | 4 lid screws only, blind screw pockets, SD socket relief |
+| v3-pcb-free-sd-access | branch `iteration/v3-pcb-free-sd-access` | `versions/v3-pcb-free-sd-access/` | PCB not screwed, screws in corner towers, SD + switch + pin access, SMAs at X=+-14 |
 
 ## v2 design
 - Outer width 55.1 mm (original 40.3), inner cavity 52.6 mm for the 10 x 51 x 51 mm pack
