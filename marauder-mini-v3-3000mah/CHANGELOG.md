@@ -1,4 +1,13 @@
 # Changelog
+## v5-finger-bays-abs
+- Body 3.7 mm taller, with the battery at Y -7.2..2.8. The left bay floor is lowered to Y 3.3..4.5 and the bay runs Z -13..26. The lid now stops at JCMK's edge along the bay. Result: a bare fingertip seats the microSD (5 of 100 poses with 1 mm of nail) and slides the switch (5–8 of 200 poses); no pen needed
+- SMA ports: v4's 0.28 mm slit is filled. Each bore, recess and hex nut pocket now has a 45° roof, so nothing starts printing in mid-air
+- Lid: the SD and switch tabs are removed down to the PCB edge, so there is no wall under 0.4 mm
+- Strength details: column-base fillets (r 4.8 → 3.6), floor-to-wall chamfers (0.35 mm along the pack, 0.75–1.5 mm elsewhere), 1 mm chamfers on the bay floors, side-wall top rims 0.8 → 1.35 mm, right rail 0.8 → 1.25 mm. One-line wall spots: 27 → 6
+- New printable M3 x 12 flat-head screw (0.5 mm pitch), printed lying on a flat. Light duty; steel DIN 7991 is recommended
+- CR-5 Pro H G-code: purple ABS body, black PLA or purple ABS lid, or all-ABS on one plate. ABS is pre-scaled +0.7 % in X/Y and PLA +0.3 %. Organic supports go only under the two bay floors, via enforcers (95 % of the support filament)
+- Orientation study (flat vs 45° tilts vs upside down) and ABS research notes with sources in the v5 README
+- Checks: `final_check_v5.py` 62 pass, 2 warnings, 0 fail; `gcode_check_v5.py` 33/33
 ## v4-sd-bays-m3
 - Side service bays (Z -13..21.5, both sides): wall + lid inside them are JCMK's original, so microSD, power switch and the 3 right-side holes work like stock with the PCB centred
 - Screws: 4x M3 flat head (Marauder v8 spec: 3.3 clearance, 90 deg countersink to 6.3, 3.0 thread-forming hole) in corner columns at (+-22.9, +-33.0); v3 M2 towers removed

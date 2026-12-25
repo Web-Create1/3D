@@ -1,0 +1,55 @@
+== V5BODYA.gcode (ABS) ==
+PASS file on the SD folder: versions/v5-finger-bays-abs/sd-card/V5BODYA.gcode
+PASS name is short, upper case, no spaces (old FAT/8.3 menus): V5BODYA.gcode
+PASS every move inside the CR-5 Pro H bed 5..295 x 5..220, Z<=380: X 5.0..185.4, Y 20.0..210.0, Zmax 21.4
+PASS start: bed heats, G28 home, G29 probes the hot bed, nozzle heats, before any extrusion: ['M190 S97', 'G28', 'G29', 'M109 S245', 'M190 S100']
+PASS ABS temperatures (nozzle, bed, max fan 0-255): ([240, 245], [97, 100], 63)
+PASS file complete: end G-code turns heaters off and motors off: 
+PASS first layer / layer / perimeters: (0.2, 0.2, 4)
+PASS supports: present, >= 90 % of them under the two bay floors (enforcers): 4.14 g, 95 % under the bay floors, Z [2.0, 15.6]
+   filament 23.95 g (9.57 m), print time 4h 7m 25s, plate [55.5, 76.4, 21.2] mm
+
+== V5LIDP.gcode (PLA) ==
+PASS file on the SD folder: versions/v5-finger-bays-abs/sd-card/V5LIDP.gcode
+PASS name is short, upper case, no spaces (old FAT/8.3 menus): V5LIDP.gcode
+PASS every move inside the CR-5 Pro H bed 5..295 x 5..220, Z<=380: X 5.0..194.5, Y 20.0..210.0, Zmax 10.0
+PASS start: bed heats, G28 home, G29 probes the hot bed, nozzle heats, before any extrusion: ['M190 S57', 'G28', 'G29', 'M109 S210', 'M190 S60']
+PASS PLA temperatures (nozzle, bed, max fan 0-255): ([205, 210], [57, 60], 255)
+PASS file complete: end G-code turns heaters off and motors off: 
+PASS first layer / layer / perimeters: (0.2, 0.2, 4)
+PASS no supports on this plate: 0.0
+   filament 9.72 g (3.26 m), print time 1h 7m 58s, plate [76.0, 76.1, 4.2] mm
+
+== V5LIDA.gcode (ABS) ==
+PASS file on the SD folder: versions/v5-finger-bays-abs/sd-card/V5LIDA.gcode
+PASS name is short, upper case, no spaces (old FAT/8.3 menus): V5LIDA.gcode
+PASS every move inside the CR-5 Pro H bed 5..295 x 5..220, Z<=380: X 5.0..195.5, Y 20.0..210.0, Zmax 10.0
+PASS start: bed heats, G28 home, G29 probes the hot bed, nozzle heats, before any extrusion: ['M190 S97', 'G28', 'G29', 'M109 S245', 'M190 S100']
+PASS ABS temperatures (nozzle, bed, max fan 0-255): ([240, 245], [97, 100], 63)
+PASS file complete: end G-code turns heaters off and motors off: 
+PASS first layer / layer / perimeters: (0.2, 0.2, 4)
+PASS no supports on this plate: 0.0
+   filament 8.31 g (3.32 m), print time 1h 9m 40s, plate [76.0, 76.4, 4.2] mm
+
+== V5ALLA.gcode (ABS) ==
+PASS file on the SD folder: versions/v5-finger-bays-abs/sd-card/V5ALLA.gcode
+PASS name is short, upper case, no spaces (old FAT/8.3 menus): V5ALLA.gcode
+PASS every move inside the CR-5 Pro H bed 5..295 x 5..220, Z<=380: X 5.0..227.5, Y 20.0..210.0, Zmax 21.4
+PASS start: bed heats, G28 home, G29 probes the hot bed, nozzle heats, before any extrusion: ['M190 S97', 'G28', 'G29', 'M109 S245', 'M190 S100']
+PASS ABS temperatures (nozzle, bed, max fan 0-255): ([240, 245], [97, 100], 63)
+PASS file complete: end G-code turns heaters off and motors off: 
+PASS first layer / layer / perimeters: (0.2, 0.2, 4)
+PASS supports: present, >= 90 % of them under the two bay floors (enforcers): 4.44 g, 95 % under the bay floors, Z [2.0, 15.6]
+   filament 32.17 g (12.86 m), print time 5h 16m 44s, plate [140.0, 76.4, 21.2] mm
+
+== SD bundle ==
+PASS MMv5-sd-card.zip holds exactly the 4 SD files, byte-identical: ['V5ALLA.gcode', 'V5BODYA.gcode', 'V5LIDA.gcode', 'V5LIDP.gcode']
+
+== orientation study (body alone, ABS, same settings, auto organic supports) ==
+   flat_floor_down               24.11 g  support 4.60 g    4h 12m 50s  height  21.2 mm  bed contact   4029 mm2
+   tilt45_about_X                24.81 g  support 5.04 g    4h 34m 19s  height  68.3 mm  bed contact     44 mm2
+   tilt45_about_Y                23.32 g  support 3.30 g    3h 58m 28s  height  53.9 mm  bed contact      0 mm2
+   tilt45_corner_down            24.84 g  support 5.62 g    4h 10m 43s  height  86.2 mm  bed contact      0 mm2
+   upside_down_open_side_down    23.79 g  support 3.95 g     4h 6m 48s  height  21.3 mm  bed contact    451 mm2
+
+SUMMARY 33 pass, 0 fail
