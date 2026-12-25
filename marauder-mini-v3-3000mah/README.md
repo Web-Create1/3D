@@ -1,7 +1,7 @@
 # Marauder Mini v3 case for the JCMK 3000mAh battery
 
 Modified from JCMK's official STLs (justcallmekoko/ESP32Marauder, `mechanical/Marauder Mini v3`).
-**Newest: `versions/v5-finger-bays-abs/`** (branch `iteration/v5-finger-bays-abs`). It has ready-to-print G-code for the Creality CR-5 Pro H: purple ABS body, black PLA or purple ABS lid. Every older iteration stays in `versions/` and has its own branch.
+**Newest: `versions/v5-finger-bays-abs/`** (commit `5307b9d`, on GitHub branch `claude/modest-archimedes-jnq4mw`). It has ready-to-print G-code for the Creality CR-5 Pro H: purple ABS body, black PLA or purple ABS lid. Every older iteration stays in `versions/` and has its own branch.
 
 ## Versions (roll back with `git checkout <commit>`, or just use the folder)
 | Version | Commit | Folder | What it is |
@@ -10,7 +10,7 @@ Modified from JCMK's official STLs (justcallmekoko/ESP32Marauder, `mechanical/Ma
 | v2-four-screw | `a8d051b` | `versions/v2-four-screw/` | 4 lid screws only, blind screw pockets, SD socket relief |
 | v3-pcb-free-sd-access | `1424659` | `versions/v3-pcb-free-sd-access/` | PCB not screwed, M2 screws in corner towers, SD shelf + switch lever, SMAs at X=+-14. Superseded: card sat 7 mm inside the wall |
 | v4-sd-bays-m3 | `main` / branch `iteration/v4-sd-bays-m3` | `versions/v4-sd-bays-m3/` | Side bays put SD, switch and 3 side holes at JCMK's original wall; v8-size M3 flat-head screws in corner columns; PCB on pegs, clamped by the lid; battery 3.3 mm toward USB-C; flat end faces |
-| v5-finger-bays-abs | branch `iteration/v5-finger-bays-abs` | `versions/v5-finger-bays-abs/` | Bays a fingertip can reach (SD and switch, no pen); 45° roofs at the SMA pockets; no wall under 0.4 mm; fillets, thicker rims; printed M3 screws; ABS/PLA G-code for the CR-5 Pro H with supports only under the bay floors |
+| v5-finger-bays-abs | `5307b9d` | `versions/v5-finger-bays-abs/` | Bays a fingertip can reach (SD and switch, no pen); 45° roofs at the SMA pockets; no wall under 0.4 mm; fillets, thicker rims; printed M3 screws; ABS/PLA G-code for the CR-5 Pro H with supports only under the bay floors |
 
 ## v5 at a glance
 See `versions/v5-finger-bays-abs/README.md` for:
