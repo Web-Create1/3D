@@ -1,4 +1,4 @@
-"""v5 build: edits the v4 STLs (the JCMK originals are not needed).
+"""v5-finger-bays-abs build: edits the v4 STLs (the JCMK originals are not needed).
 Design frame: X width, Y up (lid on top), Z length (+Z = USB-C end). Lid file is centred at X=40.3; design = file + (-40.3, +12.55, 0).
 
 What v5 changes, and why
@@ -10,7 +10,7 @@ What v5 changes, and why
  3. Lid: the SD and switch tabs are removed (the switch tab was the < 0.4 mm wall) and the lid stops at JCMK's edge over the bay.
  4. Strength: the PCB-edge rails in both bays are 1.25 mm (3 perimeters, were 0.8), the side-wall top rims are 1.3 mm (were 0.8), screw columns get 1.2 mm base fillets,
     and the floor meets the walls with chamfers (0.35 mm beside the pack, 0.75 mm beyond it, 1.5 mm on the end walls).
-Run from anywhere:  python3 scripts/build6.py
+Run from anywhere:  python3 scripts/build7.py
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)

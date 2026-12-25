@@ -1,8 +1,25 @@
 # v5: finger-reachable bays, ABS-ready, sliced for the Creality CR-5 Pro H
 
-Built from v4 with `scripts/build6.py`. Outer size **55.1 x 75.86 x 24.85 mm**. That is 3.7 mm taller than v4, and the extra height buys fingertip room in the side bays. Body in **purple ABS**; lid in **black PLA** or purple ABS.
+Built from v4 with `scripts/build7.py`. Outer size **55.1 x 75.86 x 24.85 mm**. That is 3.7 mm taller than v4, and the extra height buys fingertip room in the side bays. Body in **purple ABS**; lid in **black PLA** or purple ABS.
 
 ![preview](preview_v5.png)
+
+## Two v5 variants: which one to print
+`main` also has `versions/v5-reach-bays-printed-screws/`, made in a separate run on 16 Dec 2026. Both variants fix v4's problems, but they take different routes:
+
+| | **v5-finger-bays-abs (this folder)** | v5-reach-bays-printed-screws |
+|---|---|---|
+| Material / printer | **purple ABS + black PLA, CR-5 Pro H profile**, shrink-compensated | PLA / PETG, CR-5 Pro profile |
+| Bay floors | 1.2 mm floors on organic supports (4.1 g) | 51 mm bridges between the battery end walls, no supports |
+| Screws | **steel M3 x 12 flat head** (DIN 7991) in 3.0 mm holes, or printed M3 x 12 | printed P4.8 x 1.8 screws in threaded columns only; steel M3 no longer fits |
+| Back panel | plain | "LAPUTA" debossed |
+| Size | 55.1 x 75.86 x 24.85 mm | 55.1 x 75.86 x 25.0 mm |
+
+**For a purple ABS build, use this folder.**
+- ABS prints with little or no part-cooling fan, so a 51 mm bridge sags more than it does in PLA. Supported floors are the safe choice.
+- Steel screws in thread-forming holes hold much better than printed threads.
+
+For PLA or PETG with no supports and the LAPUTA lettering, use the other folder.
 
 ## Files: what to use
 | You want to... | Use |

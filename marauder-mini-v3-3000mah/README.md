@@ -45,4 +45,4 @@ See `versions/v4-sd-bays-m3/README.md` for the full notes, parts list, print set
 - SD card access now means opening the case. (Fixed in v4: side bays)
 - Underside component heights of the PCB are unknown, so the 3 mm extra depth is a guess. (Still open)
 
-Scripts: `scripts/build6.py` (v5; builds from the v4 STLs), `screws_v5.py`, `final_check_v5.py`, `slice_v5.py`, `gcode_check_v5.py`, `render_v5.py`; `scripts/build5.py` (v4), `verify5.py`, `render6.py`, `render7.py` (+ `zr/zr.c`, a tiny z-buffer for the previews); `build4.py` (v3), `build3.py` (v2). They need the original JCMK STLs in `orig/` (trimesh, manifold3d, shapely).
+Scripts: `scripts/build7.py` (v5-finger-bays-abs; builds from the v4 STLs), `screws_v5.py`, `final_check_v5.py`, `slice_v5.py`, `gcode_check_v5.py`, `render_v5.py`; `scripts/build5.py` (v4), `verify5.py`, `render6.py`, `render7.py` (+ `zr/zr.c`, a tiny z-buffer for the previews); `build4.py` (v3), `build3.py` (v2). They need the original JCMK STLs in `orig/` (trimesh, manifold3d, shapely).
