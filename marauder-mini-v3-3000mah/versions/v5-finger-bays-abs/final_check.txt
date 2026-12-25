@@ -1,0 +1,115 @@
+== 1. meshes ==
+PASS body: watertight, one body: (True, 1)
+PASS lid: watertight, one body: (True, 1)
+PASS printed screw: watertight, one body: (True, 1)
+PASS outer size W x L x H (mm): (np.float64(55.1), np.float64(75.86), np.float64(24.85))  -- v4 was 55.1 x 75.86 x 21.15; +3.7 mm height buys fingertip room
+
+== 2. battery: JCMK 3000 mAh, 51 x 51 x 10 mm ==
+PASS battery vs body / lid (mm3): (0.0, 0.0)
+PASS 0.4 mm clearance shell round the pack: +Z end (rib) (mm3): 0.0
+PASS 0.4 mm clearance shell round the pack: -Z end (rib) (mm3): 0.0
+PASS 0.4 mm clearance shell round the pack: top, under the bay floors (mm3): 0.0
+PASS 0.4 mm clearance shell round the pack: sides, to the walls (mm3): 0.0
+PASS cavity width at Y=-2 (mm) for the 51.0 pack: [52.5, 52.5, 52.5, 52.5]
+PASS length between the end ribs at Y=-5 (mm) for the 51.0 pack: 65.0
+PASS height: floor top / underside of the bay floors / gap over the 10.0 pack (mm): (-7.2, 3.3, 0.5)
+
+== 3. ABS / PLA shrink (XY of the print = design X, Z) ==
+   ABS parts are sliced at +0.7 % (typical ABS shrink in an enclosure), PLA parts at +0.3 %. Rows: real shrink -> fit.
+   ABS body + PLA lid, compensated:
+     ABS shrink 0.4 %: battery side gap 0.83, end gap 0.53, PCB peg offset 0.113 (limit 0.155), lid/body hole offset 0.120 (limit 0.15)  ok
+     ABS shrink 0.7 %: battery side gap 0.75, end gap 0.45, PCB peg offset 0.002 (limit 0.155), lid/body hole offset 0.002 (limit 0.15)  ok
+     ABS shrink 1.0 %: battery side gap 0.67, end gap 0.37, PCB peg offset 0.117 (limit 0.155), lid/body hole offset 0.123 (limit 0.15)  ok
+     ABS shrink 1.5 %: battery side gap 0.54, end gap 0.24, PCB peg offset 0.308 (limit 0.155), lid/body hole offset 0.325 (limit 0.15)  TIGHT
+   all ABS, compensated:
+     ABS shrink 0.4 %: battery side gap 0.83, end gap 0.53, PCB peg offset 0.113 (limit 0.155), lid/body hole offset 0.000 (limit 0.15)  ok
+     ABS shrink 0.7 %: battery side gap 0.75, end gap 0.45, PCB peg offset 0.002 (limit 0.155), lid/body hole offset 0.000 (limit 0.15)  ok
+     ABS shrink 1.0 %: battery side gap 0.67, end gap 0.37, PCB peg offset 0.117 (limit 0.155), lid/body hole offset 0.000 (limit 0.15)  ok
+     ABS shrink 1.5 %: battery side gap 0.54, end gap 0.24, PCB peg offset 0.308 (limit 0.155), lid/body hole offset 0.000 (limit 0.15)  TIGHT
+   ABS body + PLA lid, NOT compensated:
+     ABS shrink 0.4 %: battery side gap 0.64, end gap 0.35, PCB peg offset 0.152 (limit 0.155), lid/body hole offset 0.040 (limit 0.15)  ok
+     ABS shrink 0.7 %: battery side gap 0.57, end gap 0.27, PCB peg offset 0.266 (limit 0.155), lid/body hole offset 0.161 (limit 0.15)  TIGHT
+     ABS shrink 1.0 %: battery side gap 0.49, end gap 0.19, PCB peg offset 0.381 (limit 0.155), lid/body hole offset 0.281 (limit 0.15)  TIGHT
+     ABS shrink 1.5 %: battery side gap 0.36, end gap 0.06, PCB peg offset 0.571 (limit 0.155), lid/body hole offset 0.482 (limit 0.15)  TIGHT
+PASS compensated prints fit for ABS shrink 0.4..1.0 % (battery, PCB pegs, screws line up): [np.True_, np.True_, np.True_, np.False_, np.True_, np.True_, np.True_, np.False_]  -- at 1.5 % shrink the PCB pegs get tight: measure the body (55.10 wide) and rescale if it is under 54.85
+
+== 4. screw holes and screws ==
+PASS body 3.0 mm thread-forming holes at Y=0.0: [(-22.9, -33.0, np.float64(3.0)), (-22.9, 33.0, np.float64(3.0)), (22.9, -33.0, np.float64(3.0)), (22.9, 33.0, np.float64(3.0))]
+PASS body 3.0 mm thread-forming holes at Y=6.0: [(-22.9, -33.0, np.float64(3.0)), (-22.9, 33.0, np.float64(3.0)), (22.9, -33.0, np.float64(3.0)), (22.9, 33.0, np.float64(3.0))]
+PASS body 3.0 mm thread-forming holes at Y=11.5: [(-22.9, -33.0, np.float64(3.0)), (-22.9, 33.0, np.float64(3.0)), (22.9, -33.0, np.float64(3.0)), (22.9, 33.0, np.float64(3.0))]
+PASS body holes are blind (none at Y=-0.6): []
+PASS plastic round each M3 hole at Y=2.0 (mm): [2.1, 2.1, 2.1, 2.1]
+PASS plastic round each M3 hole at Y=8.0 (mm): [2.1, 2.1, 2.1, 2.1]
+PASS plastic round each M3 hole at Y=11.5 (mm): [2.1, 2.1, 2.1, 2.1]
+PASS steel M3x12 flat head: seats in the lid / runs in the 3.0 hole, engagement 8.4 mm: ([0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0])
+PASS steel M3x16 flat head: seats in the lid / runs in the 3.0 hole, engagement 12.4 mm: ([0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0])
+PASS printed M3x12: head seats in the countersink (overlap with lid, mm3): [0.0, 0.0, 0.0, 0.0]
+
+== 5. assembly ==
+PASS lid vs body (mm3): 0.0
+PASS PCB (2.2 holes) vs body / lid (mm3): (0.072, 0.0)
+PASS PCB support under it at Y=10.98 / lid face pressing on it (mm2): (99.6, 1343.8)
+PASS PCB locating pegs (count, dia): [(16.51, 34.29, np.float64(1.89)), (-16.51, -34.29, np.float64(1.89)), (16.51, -34.29, np.float64(1.89)), (-16.51, 34.29, np.float64(1.89))]
+PASS SMA +14: thread/nut/rear vs body, battery, PCB, lid (mm3): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS SMA +14: panel nut held against turning (nut turned 30 deg hits the pocket, mm3): 2.34
+PASS SMA -14: thread/nut/rear vs body, battery, PCB, lid (mm3): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS SMA -14: panel nut held against turning (nut turned 30 deg hits the pocket, mm3): 2.34
+PASS microSD swept in from 30 mm outside to seated: clear
+PASS power switch actuator envelope vs body/lid (mm3): 0.0
+PASS right-wall pin hole Z=0.81: 1.2 mm pin path: 0.0
+PASS right-wall pin hole Z=7.42: 1.2 mm pin path: 0.0
+PASS right-wall pin hole Z=14.03: 1.2 mm pin path: 0.0
+
+== PRINT: body (floor down) ==
+PASS body: fits the CR-5 Pro H bed 290 x 215 x 380 (usable): (np.float64(55.1), np.float64(75.86), np.float64(21.25))
+PASS body: first-layer contact (mm2): 4036.6
+PASS body: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 12, total 572.1 mm2
+     z= 12.11  area= 286.17  size 7.1 x 42.2 mm  at design (x,y,z)=(np.float64(-22.6), np.float64(3.4), np.float64(6.5))
+     z= 15.71  area= 266.23  size 7.1 x 37.7 mm  at design (x,y,z)=(np.float64(22.4), np.float64(7.0), np.float64(4.2))
+     z= 20.11  area=   5.52  size 0.8 x 6.9 mm  at design (x,y,z)=(np.float64(-0.1), np.float64(11.4), np.float64(37.5))
+     z= 18.11  area=   5.09  size 0.2 x 33.9 mm  at design (x,y,z)=(np.float64(20.5), np.float64(9.4), np.float64(4.2))
+     z= 19.11  area=   1.82  size 1.1 x 1.9 mm  at design (x,y,z)=(np.float64(14.4), np.float64(10.4), np.float64(-32.7))
+     z= 19.11  area=   1.82  size 1.1 x 1.9 mm  at design (x,y,z)=(np.float64(-14.4), np.float64(10.4), np.float64(-32.7))
+     z= 19.11  area=   1.01  size 1.0 x 1.1 mm  at design (x,y,z)=(np.float64(14.0), np.float64(10.4), np.float64(-37.4))
+     z= 19.11  area=   1.01  size 1.0 x 1.1 mm  at design (x,y,z)=(np.float64(-14.0), np.float64(10.4), np.float64(-37.4))
+     z= 19.71  area=   0.86  size 1.3 x 1.5 mm  at design (x,y,z)=(np.float64(-19.8), np.float64(11.0), np.float64(30.3))
+     z= 19.71  area=   0.86  size 1.3 x 1.5 mm  at design (x,y,z)=(np.float64(19.8), np.float64(11.0), np.float64(30.3))
+PASS body: walls thinner than 0.4 mm (dropped by the slicer): none
+WARN body: walls 0.4-0.8 mm (one extrusion line): 6 spots [(np.float64(18.9), (np.float64(0.0), np.float64(10.2), np.float64(-37.5)), 21.1), (np.float64(19.5), (np.float64(-0.0), np.float64(10.8), np.float64(-37.5)), 21.66), (np.float64(20.1), (np.float64(-0.0), np.float64(11.4), np.float64(37.5)), 26.39), (np.float64(20.1), (np.float64(-0.0), np.float64(11.4), np.float64(-37.5)), 26.39), (np.float64(20.7), (np.float64(0.0), np.float64(12.0), np.float64(37.5)), 26.39)]
+
+== PRINT: lid (outer face down) ==
+PASS lid: fits the CR-5 Pro H bed 290 x 215 x 380 (usable): (np.float64(55.1), np.float64(75.86), np.float64(3.6))
+PASS lid: first-layer contact (mm2): 2592.4
+PASS lid: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 0, total 0.0 mm2
+PASS lid: walls thinner than 0.4 mm (dropped by the slicer): none
+PASS lid: walls 0.4-0.8 mm (one extrusion line): 0 spots []
+
+== PRINT: screw (lying on its flat) ==
+PASS screw: fits the CR-5 Pro H bed 290 x 215 x 380 (usable): (np.float64(12.0), np.float64(6.0), np.float64(4.17))
+PASS screw: first-layer contact (mm2): 20.1
+PASS screw: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 0, total 0.0 mm2
+PASS screw: walls thinner than 0.4 mm (dropped by the slicer): none
+PASS screw: walls 0.4-0.8 mm (one extrusion line): 0 spots []
+PASS body: large overhangs are only the two bay floors (supported): [(286.17, (np.float64(-22.6), np.float64(3.4), np.float64(6.5))), (266.23, (np.float64(22.4), np.float64(7.0), np.float64(4.2)))]
+
+== ERGONOMICS (bare fingertip, PCB in place) ==
+PASS SD push-in (card tail X=-20.45) with 1 mm of nail: reachable poses: 5 of 100; elevations [60, 70, 80]  -- no pen or pick needed
+PASS SD push-in (card tail X=-20.45) with 0 mm of nail: reachable poses: 2 of 100; elevations [70, 80]  -- flesh only, no nail
+PASS power switch: nail on the actuator at Z=15.6 (slide range 15.6..18.2): 8 of 200 poses; elevations [10, 60, 70, 80]
+PASS power switch: nail on the actuator at Z=18.2 (slide range 15.6..18.2): 5 of 200 poses; elevations [10, 60, 70, 80]
+   (reach sweep took 1 s)
+PASS ejected card: clear above it to pull it out (solid mm3): 0.0
+PASS pin hole Z=0.81: 1.0 mm paperclip from 40 mm out: 0.0
+PASS pin hole Z=7.42: 1.0 mm paperclip from 40 mm out: 0.0
+PASS pin hole Z=14.03: 1.0 mm paperclip from 40 mm out: 0.0
+PASS SMA: two 10 mm antenna couplings vs case (mm3) / gap between them (mm): (0.0, 18.0)
+PASS M3 flat head ISO 7046 Phillips (dk 5.5): proud of the 6.3 countersink (mm): 0.0
+PASS M3 flat head DIN 7991 hex (dk 6.0): proud of the 6.3 countersink (mm): 0.0
+WARN M3 flat head ISO 10642 hex (dk 6.72 max): proud of the 6.3 countersink (mm): 0.21
+
+SUMMARY 62 pass, 2 warn, 0 fail of 64
+FAILS []
+WARNS ['body: walls 0.4-0.8 mm (one extrusion line)', 'M3 flat head ISO 10642 hex (dk 6.72 max): proud of the 6.3 countersink (mm)']

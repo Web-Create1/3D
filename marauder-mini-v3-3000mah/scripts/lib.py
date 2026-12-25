@@ -1,5 +1,6 @@
 import sys, os
-sys.path.insert(0,"/home/claude/scripts"); os.chdir("/home/claude/work")
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+if os.path.isdir("/home/claude/work"): os.chdir("/home/claude/work")   # v1-v4 build machine; v5 scripts use repo paths
 import trimesh, numpy as np
 from shapely.geometry import Polygon, LineString, box as sbox
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

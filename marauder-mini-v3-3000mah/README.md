@@ -1,7 +1,7 @@
 # Marauder Mini v3 case for the JCMK 3000mAh battery
 
 Modified from JCMK's official STLs (justcallmekoko/ESP32Marauder, `mechanical/Marauder Mini v3`).
-**Newest: `versions/v4-sd-bays-m3/`** (on `main` and branch `iteration/v4-sd-bays-m3`). Every older iteration stays in `versions/` and has its own branch.
+**Newest: `versions/v5-finger-bays-abs/`** (branch `iteration/v5-finger-bays-abs`). It has ready-to-print G-code for the Creality CR-5 Pro H: purple ABS body, black PLA or purple ABS lid. Every older iteration stays in `versions/` and has its own branch.
 
 ## Versions (roll back with `git checkout <commit>`, or just use the folder)
 | Version | Commit | Folder | What it is |
@@ -10,6 +10,19 @@ Modified from JCMK's official STLs (justcallmekoko/ESP32Marauder, `mechanical/Ma
 | v2-four-screw | `a8d051b` | `versions/v2-four-screw/` | 4 lid screws only, blind screw pockets, SD socket relief |
 | v3-pcb-free-sd-access | `1424659` | `versions/v3-pcb-free-sd-access/` | PCB not screwed, M2 screws in corner towers, SD shelf + switch lever, SMAs at X=+-14. Superseded: card sat 7 mm inside the wall |
 | v4-sd-bays-m3 | `main` / branch `iteration/v4-sd-bays-m3` | `versions/v4-sd-bays-m3/` | Side bays put SD, switch and 3 side holes at JCMK's original wall; v8-size M3 flat-head screws in corner columns; PCB on pegs, clamped by the lid; battery 3.3 mm toward USB-C; flat end faces |
+| v5-finger-bays-abs | branch `iteration/v5-finger-bays-abs` | `versions/v5-finger-bays-abs/` | Bays a fingertip can reach (SD and switch, no pen); 45° roofs at the SMA pockets; no wall under 0.4 mm; fillets, thicker rims; printed M3 screws; ABS/PLA G-code for the CR-5 Pro H with supports only under the bay floors |
+
+## v5 at a glance
+See `versions/v5-finger-bays-abs/README.md` for:
+- the print guide and how to send the files to the printer
+- battery fit
+- the ABS strength research with sources, and the orientation study
+
+Checks: 62/64 pass with 2 warnings and 0 fails; G-code 33/33.
+- 55.1 x 75.86 x 24.85 mm (3.7 mm taller than v4, which gives fingertip room in the bays)
+- JCMK 3000 mAh pack (51 x 51 x 10) fits with 0.75 mm a side, 0.45 mm at each end and 0.5 mm on top
+- `sd-card/`: `V5BODYA` (body, purple ABS, 24 g, 4 h 07 m), `V5LIDP` (lid + screws, black PLA, 10 g, 1 h 08 m), `V5LIDA` (lid + screws, purple ABS), `V5ALLA` (everything in purple ABS, 32 g, 5 h 17 m)
+- Printed floor-down. 45° tilts were sliced and rejected: at most 0.8 g saved, the part stands on an edge, and layers end up across the case's main bending loads
 
 ## v4 at a glance
 See `versions/v4-sd-bays-m3/README.md` for the full notes, parts list, print settings and checks (60/60 pass).
@@ -32,4 +45,4 @@ See `versions/v4-sd-bays-m3/README.md` for the full notes, parts list, print set
 - SD card access now means opening the case. (Fixed in v4: side bays)
 - Underside component heights of the PCB are unknown, so the 3 mm extra depth is a guess. (Still open)
 
-Scripts: `scripts/build5.py` (v4), `verify5.py`, `render6.py`, `render7.py` (+ `zr/zr.c`, a tiny z-buffer for the previews); `build4.py` (v3), `build3.py` (v2). They need the original JCMK STLs in `orig/` (trimesh, manifold3d, shapely).
+Scripts: `scripts/build6.py` (v5; builds from the v4 STLs), `screws_v5.py`, `final_check_v5.py`, `slice_v5.py`, `gcode_check_v5.py`, `render_v5.py`; `scripts/build5.py` (v4), `verify5.py`, `render6.py`, `render7.py` (+ `zr/zr.c`, a tiny z-buffer for the previews); `build4.py` (v3), `build3.py` (v2). They need the original JCMK STLs in `orig/` (trimesh, manifold3d, shapely).
