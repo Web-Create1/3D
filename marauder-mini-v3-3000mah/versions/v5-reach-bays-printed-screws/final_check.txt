@@ -1,0 +1,75 @@
+
+== PRINT: body  (floor down) ==
+PASS body: fits CR-5 Pro bed 300 x 225 x 380: (55.1, 75.86, 21.35)
+PASS body: first-layer contact area (mm2): 3955.8
+PASS body: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 16, total 772.7 mm2
+     z= 11.91  area= 361.67  size 7.1 x 51.3 mm     bridge (bridge span 51.3 / max reach from support 7.15)  at design (x,y,z)=(-22.4, 3.1, 3.3)
+     z= 11.91  area= 361.67  size 7.1 x 51.3 mm     bridge (bridge span 51.3 / max reach from support 7.1)  at design (x,y,z)=(22.4, 3.1, 3.3)
+     z= 17.91  area=   8.96  size 2.1 x 4.4 mm     bridge (bridge span 4.4 / max reach from support 2.14)  at design (x,y,z)=(14.0, 9.1, -32.5)
+     z= 17.91  area=   8.96  size 2.1 x 4.4 mm     bridge (bridge span 4.4 / max reach from support 2.14)  at design (x,y,z)=(-14.0, 9.1, -32.5)
+     z= 20.11  area=   5.93  size 0.8 x 7.4 mm     bridge (bridge span 7.4 / max reach from support 3.86)  at design (x,y,z)=(-0.1, 11.3, 37.5)
+     z=  0.71  area=   4.12  size 5.8 x 7.2 mm      ledge (bridge span 0 / max reach from support 0.45)  at design (x,y,z)=(5.0, -8.1, -32.0)
+     z=  0.71  area=   3.95  size 5.8 x 7.2 mm      ledge (bridge span 0 / max reach from support 0.39)  at design (x,y,z)=(12.9, -8.1, -30.8)
+     z=  0.71  area=   3.95  size 5.8 x 7.2 mm      ledge (bridge span 0 / max reach from support 0.39)  at design (x,y,z)=(-21.5, -8.1, -30.8)
+     z=  0.71  area=   3.47  size 5.8 x 7.2 mm      ledge (bridge span 0 / max reach from support 0.39)  at design (x,y,z)=(-4.3, -8.1, -30.5)
+     z=  0.71  area=   2.59  size 5.8 x 7.2 mm      ledge (bridge span 0 / max reach from support 0.4)  at design (x,y,z)=(-12.9, -8.1, -32.6)
+     z=  0.71  area=   2.57  size 5.8 x 7.2 mm      ledge (bridge span 0 / max reach from support 0.43)  at design (x,y,z)=(23.0, -8.1, -29.5)
+     z= 18.91  area=   1.78  size 1.1 x 1.6 mm      ledge (bridge span 0 / max reach from support 1.07)  at design (x,y,z)=(-14.0, 10.1, -37.4)
+     z= 18.91  area=   1.78  size 1.1 x 1.6 mm      ledge (bridge span 0 / max reach from support 1.07)  at design (x,y,z)=(14.0, 10.1, -37.4)
+     z= 20.31  area=   0.43  size 0.5 x 0.8 mm      ledge (bridge span 0 / max reach from support 0.55)  at design (x,y,z)=(19.8, 11.5, 14.0)
+     z= 20.31  area=   0.43  size 0.5 x 0.8 mm      ledge (bridge span 0 / max reach from support 0.55)  at design (x,y,z)=(19.8, 11.5, 7.4)
+     z= 20.31  area=   0.43  size 0.5 x 0.8 mm      ledge (bridge span 0 / max reach from support 0.55)  at design (x,y,z)=(19.7, 11.5, 0.8)
+PASS body: unsupported overhangs (cantilevers reaching > 1.2 mm past the layer below; bridges and short ledges are fine): none
+WARN body: long bridges (>15 mm span, printed as bridges, no supports): [(51.3, -22.4), (51.3, 22.4)]  -- bay floors over the battery, anchored on the battery end walls
+PASS body: walls thinner than 0.4 mm (would be dropped by the slicer): none
+WARN body: walls 0.4-0.8 mm (single extrusion line, weak): 41 spots [(17.7, (-19.2, 8.9, 16.9), 3.65), (18.3, (-19.8, 9.5, -10.2), 3.12), (18.9, (-0.0, 10.1, -37.5), 12.94), (18.9, (-19.8, 10.1, -10.2), 3.12), (19.5, (0.0, 10.7, -37.5), 21.66), (19.5, (-19.8, 10.7, -10.2), 3.12)]
+
+== PRINT: lid  (outer face down) ==
+PASS lid: fits CR-5 Pro bed 300 x 225 x 380: (55.1, 75.86, 5.2)
+PASS lid: first-layer contact area (mm2): 2417.1
+PASS lid: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 0, total 0.0 mm2
+PASS lid: unsupported overhangs (cantilevers reaching > 1.2 mm past the layer below; bridges and short ledges are fine): none
+PASS lid: walls thinner than 0.4 mm (would be dropped by the slicer): none
+PASS lid: walls 0.4-0.8 mm (single extrusion line, weak): 0 spots []
+
+== PRINT: screw  (head down, 0.12 mm layers) ==
+PASS screw: fits CR-5 Pro bed 300 x 225 x 380: (6.29, 6.29, 14.0)
+PASS screw: first-layer contact area (mm2) incl. the 3 mm brim in the screw G-code: 120.3
+PASS screw: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 2, total 5.5 mm2
+     z=  1.35  area=   4.64  size 4.1 x 4.1 mm      ledge (bridge span 0 / max reach from support 0.59)  at design (x,y,z)=(0.2, -0.0, 1.4)
+     z=  1.23  area=   0.84  size 1.7 x 1.7 mm      ledge (bridge span 0 / max reach from support 0.49)  at design (x,y,z)=(1.5, -1.5, 1.2)
+PASS screw: unsupported overhangs (cantilevers reaching > 1.2 mm past the layer below; bridges and short ledges are fine): none
+PASS screw: walls thinner than 0.4 mm (would be dropped by the slicer): none
+PASS screw: walls 0.4-0.8 mm (single extrusion line, weak): 0 spots []
+
+== ERGONOMICS ==
+   stock JCMK Mini (same finger model): SD 7 poses (no nail 4), switch 13 / 13
+PASS SD push-in (card tail X=-20.4, Y 9.45..10.45) with 1 mm of nail: reachable poses (stock 7): 6 of 100; elevations [50, 60, 70, 80]
+PASS SD push-in (card tail X=-20.4, Y 9.45..10.45) with 0 mm of nail: reachable poses (stock 4): 3 of 100; elevations [60, 70, 80]  -- flesh only, no nail
+PASS power switch: nail on actuator side at Z=15.6 (slide range 15.6..18.2) (stock 13): 7 of 100 poses; elevations [50, 60, 70, 80]
+PASS power switch: nail on actuator side at Z=18.2 (slide range 15.6..18.2) (stock 13): 7 of 100 poses; elevations [50, 60, 70, 80]
+PASS ejected card (tail ~X=-24.4): exposed length past the wall, clear above to drag it out: (4.25, 'mm; solid above it (mm3)', 0.0)
+PASS pin hole Z=0.81: 1.0 mm paperclip path from 40 mm out: 0.0
+PASS pin hole Z=7.42: 1.0 mm paperclip path from 40 mm out: 0.0
+PASS pin hole Z=14.03: 1.0 mm paperclip path from 40 mm out: 0.0
+   USB-C opening (holes in the +Z end wall, body+lid):
+     Z=37.8: opening X -4.75..4.49 (9.24 wide)  Y 7.75..11.25 (3.50 tall)
+     Z=37.4: opening X -4.75..4.49 (9.24 wide)  Y 7.75..11.25 (3.50 tall)
+     Z=37.0: opening X -14.00..14.00 (28.00 wide)  Y 7.75..12.55 (4.80 tall)
+     Z=36.6: opening X -14.00..14.00 (28.00 wide)  Y -2.00..12.55 (14.55 tall)
+WARN USB-C: a 12.35 x 6.5 mm max-size overmold fits the opening at each depth (area outside, mm2): [(37.8, 49.12), (37.4, 49.12), (37.0, 31.26), (36.6, 0.0)]  -- JCMK original end wall, unchanged; bulky cables may need a slimmer plug
+   SMA +14: centre to side edge 13.55 mm, to bottom 13.60, to top 11.35, to other SMA 28.0
+   SMA -14: centre to side edge 13.55 mm, to bottom 13.60, to top 11.35, to other SMA 28.0
+PASS SMA: two Ø10 knurled antenna/cable couplings vs case and each other (gap between them mm): (0.0, 18.0)
+PASS printed screw head top below the faceplate (mm) / head dia / slot: (0.2, 6.4, 'cross 1.2 x 1.3')
+   outer size 55.1 W x 75.9 L x 25.0 H mm; plan corners R2.5; bay mouths chamfered 1 mm
+
+== SLICER: PrusaSlicer 2.7, CR-5 Pro profile, supports OFF (the design needs none) ==
+PASS body: slices cleanly; support blocks / bridge blocks in the G-code: (0, 14)
+PASS lid: slices cleanly; support blocks / bridge blocks in the G-code: (0, 2)
+PASS screw: slices cleanly; support blocks / bridge blocks in the G-code: (0, 1)
+
+SUMMARY 30 pass, 3 warn, 0 fail of 33

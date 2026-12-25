@@ -8,6 +8,16 @@
 - CR-5 Pro H G-code: purple ABS body, black PLA or purple ABS lid, or all-ABS on one plate. ABS is pre-scaled +0.7 % in X/Y and PLA +0.3 %. Organic supports go only under the two bay floors, via enforcers (95 % of the support filament)
 - Orientation study (flat vs 45° tilts vs upside down) and ABS research notes with sources in the v5 README
 - Checks: `final_check_v5.py` 62 pass, 2 warnings, 0 fail; `gcode_check_v5.py` 33/33
+## v5-reach-bays-printed-screws
+- Fixes all 5 v4 final-check failures, keeps the v4 look
+- Case 3.8 mm deeper (25.0 mm), battery lower (Y -7.3..2.7); bay floors from Y 9.0 to 3.8, bays Z -20..27: fingertip reaches the microSD (6 poses, stock 7) and switch (7 + 7)
+- Bay floors span between the battery end walls (51 mm bridges); corner blocks full height; PrusaSlicer needs 0 support
+- Solid SMA bosses (no slits, no islands), teardrop bore and recess roofs
+- Lid switch tab squared off (0.93 x 1.2 mm), no wall under 0.4 mm
+- Printed screws: P4.8 x 1.8 90 deg thread, 14 mm, 6.4 mm countersunk head 0.2 below the face; modelled internal threads in the columns at (+-22.9, +-33.3), r3.9
+- "LAPUTA" debossed 0.6 mm across the top of the back panel, reads from behind with the antennas up
+- CR-5 Pro G-code: case plate (PLA/PETG) and 6-screw plate (PLA/PETG)
+- Verified 69/69 (scripts/verify6.py); final check 30 pass / 3 warn / 0 fail (scripts/final_check6.py)
 ## v4-sd-bays-m3
 - Side service bays (Z -13..21.5, both sides): wall + lid inside them are JCMK's original, so microSD, power switch and the 3 right-side holes work like stock with the PCB centred
 - Screws: 4x M3 flat head (Marauder v8 spec: 3.3 clearance, 90 deg countersink to 6.3, 3.0 thread-forming hole) in corner columns at (+-22.9, +-33.0); v3 M2 towers removed
