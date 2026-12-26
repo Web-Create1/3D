@@ -19,3 +19,18 @@ The finished G-code is in `../sd-card/` (ABS) and `../sd-card-pla/` (PLA). This 
 **In Creality Print, Cura or Orca:** use `../print-ready-stl/` with the settings in the main README. Don't scale the parts again.
 
 **Bed probing:** the start G-code runs `G29` on the hot bed. If your firmware keeps a saved mesh, change `G29` to `M420 S1` in `cr5proh_base.ini` and slice again.
+
+## File and card rules for the CR-5 Pro H
+
+| | Printer limit | Used here |
+|---|---|---|
+| Print area | 300 x 225 x 380 mm | 5-295 x 5-220 mm |
+| Nozzle | 0.4 mm, 300 °C max | PLA 210/205 °C, ABS 245/240 °C |
+| Bed | 110 °C max | PLA 60 °C, ABS 100 °C |
+| Layers | 0.1-0.3 mm | 0.2 mm |
+| Print speed | up to 60 mm/s | 20-60 mm/s |
+
+- **PLA:** open the enclosure's door and top. **ABS:** keep them closed.
+- **Card:** first partition FAT32, 32 GB or smaller. A larger card can work if it has a FAT32 partition of that size.
+- **Files:** in the top folder, not a subfolder. Keep the `.gcode` ending and use short names with only letters and numbers, such as `PLATEST.gcode`.
+- **Screen says "card removed" or lists nothing:** check the contact before the files. With a microSD adapter, set its tab to unlocked and push the card all the way in. Turn the printer on, insert the card, wait 5 seconds, then open the print menu. If that fails, try another adapter or a full-size SD card.
