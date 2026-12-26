@@ -1,0 +1,75 @@
+scripts/retune_v6.py: each file compared move by move with the file as sliced (commit 96d0c2a)
+
+== V6TEST.gcode (1182506 bytes, about 7 min longer) ==
+PASS all 38502 moves go to the same place with the same plastic as the sliced file
+PASS speed changed only on 2215 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
+PASS every first-layer line of plastic runs at 10 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
+PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS both heaters end at 0 and the file is complete
+
+== V6ALL.gcode (9757298 bytes, about 34 min longer) ==
+PASS all 334269 moves go to the same place with the same plastic as the sliced file
+PASS speed changed only on 13815 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
+PASS every first-layer line of plastic runs at 10 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
+PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS both heaters end at 0 and the file is complete
+
+== V6BODY.gcode (6415830 bytes, about 17 min longer) ==
+PASS all 217084 moves go to the same place with the same plastic as the sliced file
+PASS speed changed only on 2525 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
+PASS every first-layer line of plastic runs at 10 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
+PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS both heaters end at 0 and the file is complete
+
+== V6REST.gcode (3462700 bytes, about 22 min longer) ==
+PASS all 117329 moves go to the same place with the same plastic as the sliced file
+PASS speed changed only on 11333 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
+PASS every first-layer line of plastic runs at 10 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
+PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS both heaters end at 0 and the file is complete
+
+== PLA-TEST.gcode (1171820 bytes, same print time) ==
+PASS all 38118 moves go to the same place with the same plastic as the sliced file
+PASS no speed changed
+PASS every first-layer line of plastic runs at 20 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 60, home, probe, nozzle 210, purge
+PASS purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60
+PASS both heaters end at 0 and the file is complete
+
+== PLA-ALL.gcode (9670657 bytes, same print time) ==
+PASS all 331338 moves go to the same place with the same plastic as the sliced file
+PASS no speed changed
+PASS every first-layer line of plastic runs at 20 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 60, home, probe, nozzle 210, purge
+PASS purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60
+PASS both heaters end at 0 and the file is complete
+
+== PLA-BODY.gcode (6359578 bytes, same print time) ==
+PASS all 215599 moves go to the same place with the same plastic as the sliced file
+PASS no speed changed
+PASS every first-layer line of plastic runs at 20 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 60, home, probe, nozzle 210, purge
+PASS purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60
+PASS both heaters end at 0 and the file is complete
+
+== PLA-REST.gcode (3417576 bytes, same print time) ==
+PASS all 115626 moves go to the same place with the same plastic as the sliced file
+PASS no speed changed
+PASS every first-layer line of plastic runs at 20 mm/s
+PASS fan is the same at every line of plastic
+PASS start: bed 60, home, probe, nozzle 210, purge
+PASS purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60
+PASS both heaters end at 0 and the file is complete
+
+SUMMARY 56 pass, 0 fail

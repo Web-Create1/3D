@@ -15,7 +15,7 @@ M140 S60 ; bed heating
 M104 S150 ; nozzle warm, not oozing
 G90
 M83
-M190 S57 ; wait for the bed (3 C under target so a 100 C bed never stalls)
+M190 S60 ; wait for the bed at its full temperature
 G28 ; home
 G29 ; probe the hot bed (BLTouch)
 G1 Z10 F600
@@ -263027,7 +263027,7 @@ M84 X Y E
 ; staggered_inner_seams = 0
 ; standby_temperature_delta = -5
 ; start_filament_gcode = "; Filament gcode\n"
-; start_gcode = ; CR-5 Pro H start\nM140 S[first_layer_bed_temperature] ; bed heating\nM104 S150 ; nozzle warm, not oozing\nG90\nM83\nM190 S{first_layer_bed_temperature[0]-3} ; wait for the bed (3 C under target so a 100 C bed never stalls)\nG28 ; home\nG29 ; probe the hot bed (BLTouch)\nG1 Z10 F600\nG1 X5 Y20 F5000\nM109 S[first_layer_temperature] ; nozzle to print temperature\nM190 S[first_layer_bed_temperature] ; bed at target\nG92 E0\nG1 Z0.3 F600\nG1 X5 Y200 E15 F1500 ; purge line\nG1 X5.4 Y200 F5000\nG1 X5.4 Y20 E15 F1200\nG92 E0\nG1 Z2.0 F3000
+; start_gcode = ; CR-5 Pro H start\nM140 S[first_layer_bed_temperature] ; bed heating\nM104 S150 ; nozzle warm, not oozing\nG90\nM83\nM190 S[first_layer_bed_temperature] ; wait for the bed at its full temperature\nG28 ; home\nG29 ; probe the hot bed (BLTouch)\nG1 Z10 F600\nG1 X5 Y20 F5000\nM109 S[first_layer_temperature] ; nozzle to print temperature\nM190 S[first_layer_bed_temperature] ; bed at target\nG92 E0\nG1 Z0.3 F600\nG1 X5 Y200 E15 F1500 ; purge line\nG1 X5.4 Y200 F5000\nG1 X5.4 Y20 E15 F1200\nG92 E0\nG1 Z2.0 F3000
 ; support_material = 0
 ; support_material_angle = 0
 ; support_material_auto = 0

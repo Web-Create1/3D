@@ -1,3 +1,5 @@
+Run on the files as first sliced (commit 96d0c2a). Heat and first-layer speed were changed later: see gcode_retune_check.txt.
+
 == PLA-TEST.gcode (PLA) ==
 PASS name is short, upper case, no spaces (old FAT / 8.3 menus): PLA-TEST.gcode
 PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..182.4, Y 20.0..210.0, Z max 11.2
