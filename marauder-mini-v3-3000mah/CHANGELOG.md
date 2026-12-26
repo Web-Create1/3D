@@ -11,6 +11,7 @@
 - V6TEST plate (22 minutes) proves the screw fit before the big print
 - Designed in Partdown, the text format of Claude's 3D Builds designer (`cad/`), exported to STEP and STL
 - Checks: `final_check_v6.py` 76 pass, 1 warning, 0 fail; `gcode_check_v6.py` 53/53
+- Battery checked against the seller's listing (10 x 51 x 51 mm, PH2.0 plug, 70 mm cable): it fits, no design change. The README now says to check the plug's polarity, since the seller lists the pack for the Marauder v7 and not for the Mini v3, and lists what to set on the printer
 ## v5-finger-bays-abs
 - Body 3.7 mm taller, with the battery at Y -7.2..2.8. The left bay floor is lowered to Y 3.3..4.5 and the bay runs Z -13..26. The lid now stops at JCMK's edge along the bay. Result: a bare fingertip seats the microSD (5 of 100 poses with 1 mm of nail) and slides the switch (5–8 of 200 poses); no pen needed
 - SMA ports: v4's 0.28 mm slit is filled. Each bore, recess and hex nut pocket now has a 45° roof, so nothing starts printing in mid-air

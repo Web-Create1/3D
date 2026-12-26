@@ -39,6 +39,18 @@ If the test screw is **too tight**, scale the screw to 98 % in Y and Z in your s
 2. Pick the printer's COM port and connect. The speed is usually 115200 baud.
 3. Load the `.gcode` file and start it. The PC must stay awake for the whole print, so the card is the better choice for the 5-hour one.
 
+### What to set on the printer
+Nothing by hand for temperature, speed or fan: the file sets them. On the printer:
+
+| On the printer | Do this |
+|---|---|
+| Filament | load purple ABS with the nozzle at about 240 °C, until only purple comes out |
+| Z offset | use your usual one. While `V6TEST` lays its first layer, adjust it until the lines are slightly flat and touch each other |
+| Print speed, flow | leave both at 100 % |
+| Leveling | no need to run it first. The file probes the hot bed itself |
+| Temperatures | don't change them during the print |
+| Door and top | closed from the moment the bed starts to heat |
+
 ### Settings already in the files
 | Setting | Value |
 |---|---|
@@ -48,6 +60,8 @@ If the test screw is **too tight**, scale the screw to 98 % in Y and Z in your s
 | Layers and walls | 0.2 mm, 4 walls (0.45 mm lines), 4 top and 4 bottom layers |
 | Infill | 15 % gyroid. The body hardly uses any: its walls are solid |
 | Brim | 4 mm |
+| Speed | first layer 20 mm/s, outer walls 30, inner walls 45, infill 60, travel 150 |
+| Retraction | 3 mm at 45 mm/s |
 | Supports | off. Leave them off |
 | Shrink | parts are already 0.7 % larger in X and Y. Don't scale them again |
 
@@ -67,7 +81,7 @@ Everything goes in from the top, in this order. Run a finger round the battery r
 1. **Antenna pigtails.** Put one in each port. The hexagon pocket inside holds the nut still. With the screen facing you and the antennas up, left is **GPS** and right is **WIFI**, as marked on the lid.
 2. **Battery.** Lay it flat between the four low stops, wires toward the antennas, where there is room for them to come up. It should drop in with no force. Don't use a swollen battery.
 3. **Battery cover.** Lower it over the battery: the wide shelf goes on the left. The six slots in its underside sit over the six low tongues on the body. Check that no wire is caught under it.
-4. **Board.** Plug in the battery and pigtails, then lower the board onto its four pegs, over the cover.
+4. **Board.** First compare the plugs: the battery's red wire must meet the **+** mark on the board (see [Your battery](#your-battery)). Plug in the battery and pigtails, then lower the board onto its four pegs, over the cover.
 5. **Lid.** It holds the cover and board down. Start all four screws by hand, then turn them **snug, not tight**. They are plastic: by hand calculation one twists off at roughly 0.14-0.20 N m, about a firm two-finger turn.
 6. **Antennas.** Screw them on.
 
@@ -97,7 +111,12 @@ The **microSD card** and **power switch** sit in the finger bay on the left, und
 | Screen | same 27 x 28 mm window as v1 to v5, now with rounded corners. A 25.5 x 26.5 mm picture still shows whole if it sits centred |
 | Printed screws | 4.8 turns engaged, no clash when seated. Pulled without turning, the threads block |
 
-Your battery fits if it is no bigger than about 51.7 x 51.7 x 10.4 mm. Measure it first.
+### Your battery
+The case is made for [JCMK's 3.7 V, 3000 mAh pack](https://justcallmekokollc.com/products/3-7v-lipo-battery): 10 x 51 x 51 mm, PH2.0 JST plug, 70 mm cable. Yours fits if it is no bigger than about 51.7 x 51.7 x 10.4 mm. Measure it first.
+
+- **The seller says this pack is made for the Marauder v7, not for the Mini v3.** The listing gives no reason that we found. Size may be one: JCMK's own Mini v3 case is only 40.3 mm wide. This case solves the size, not the wiring.
+- **Check the wiring before you plug it in.** The plug must match the socket on your board, and the red wire must meet the **+** mark. Packs are not all wired the same way round, and a reversed one can damage the board. Check with a multimeter if you have one.
+- **Cable.** A typical PH2.0 plug (about 5.9 x 4.8 mm) passes up at the antenna end. In a straight line, 70 mm reaches a socket anywhere from the antenna end to the middle of the board, with 7 mm or more to spare. It may be too short if the socket is right at the USB-C end.
 
 ## Strong for its weight
 The closed case was tested in a stress model with about 4 kg down on one end, 4 kg sideways, and a 1 N m twist. The target, set beforehand, was a factor of 2: twice the load before a typical print breaks or buckles. Body and lid hold together only through the four printed screws, as in the real case, so tighten all four. The battery cover, board and battery count for no help. Full figures: [`stress_test.txt`](stress_test.txt).
@@ -152,6 +171,7 @@ These are estimates from a computer model, not a test of a real print. They leav
 - How much *your* ABS shrinks, which is why you measure the lid.
 - Part heights on the underside of the board. There is 8.2 mm between battery and board, and 5.2 mm over the cover's two cross bars.
 - Where your battery's wires leave the pack. They need to face the antenna end.
+- Where the battery socket sits on your board, its type, and which side is +.
 - Thread length of your SMA pigtails.
 - Your screen's picture size and position. 25.5 x 26.5 mm is typical for a 1.44 inch screen, not measured.
 - Finger reach comes from a model fingertip (16 x 12 mm, with 1 mm of nail).
