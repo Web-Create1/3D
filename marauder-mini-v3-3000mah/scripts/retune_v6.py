@@ -1,30 +1,37 @@
 """Change heat and first-layer speed in the sliced v6 files without slicing again, and prove that nothing else changed.
-ABS: bed 100 C from start to end, waited for once, first layer at 10 mm/s (was 20 mm/s). Never raise the bed target after the wait: with the bed
-pushing for 110 (its maximum) while the nozzle went 150 to 245, the printer stopped with "Heating Failed" (2026-12-26).
+ABS: nozzle 235 C (was 245/240), bed 100 C under every line of plastic, first layer at 10 mm/s (was 20 mm/s). The printer stops as the nozzle climbs from
+150 with the bed held hot (2026-12-26), so the start code in abs_purple.ini rests the bed heater while the nozzle climbs, then waits for bed 100 again.
+The nozzle climbs in steps with a 1 mm lift after each, because the printer saves its place in BIN on the card at every lift: BIN then shows how hot it got.
 No G4 pauses: a 5 min heat soak looked like a frozen printer at bed 110 / nozzle 150 and was taken out (2026-12-26).
 PLA: the warm-up waits at the full 60 C (was 57). The same values are in abs_purple.ini and cr5proh_base.ini for the next slice.
-Always starts from the files as sliced (commit BASE), so it can be run again. After a new slice it is not needed: the .ini files have the values.
-Writes sd-card/, sd-card-pla/, both zips and gcode_retune_check.txt.   Run: python scripts/retune_v6.py   (about 30 s, no packages)"""
+Always starts from the files as sliced (commit BASE), so it can be run again. After a new slice it is not needed: the .ini files have the values (but not the second test column).
+Then, ABS only, grip_v6.py adds a wide brim that touches the parts, higher lifts, 30 s for each small layer and a second test column (why: see there).
+Writes sd-card/, sd-card-pla/, both zips and gcode_retune_check.txt.   Run: python scripts/retune_v6.py   (about 1 min, needs numpy, scipy, contourpy)"""
 import os, re, subprocess, zipfile
 from concurrent.futures import ProcessPoolExecutor
+from grip_v6 import grip, check
 HERE = os.path.dirname(os.path.abspath(__file__)); V6 = os.path.join(os.path.dirname(HERE), 'versions', 'v6-capital-i')
 BASE = '96d0c2a'
 WAIT = ' ; wait for the bed (3 C under target so a 100 C bed never stalls)'
 OK = {'G1', 'G21', 'G28', 'G29', 'G90', 'G91', 'G92', 'M83', 'M84', 'M104', 'M106', 'M107', 'M109', 'M140', 'M190'}
 JOBS = [('sd-card', f'V6{p}.gcode') for p in ('TEST', 'ALL', 'BODY', 'REST')] + [('sd-card-pla', f'PLA-{p}.gcode') for p in ('TEST', 'ALL', 'BODY', 'REST')]
 
-def ini_start(name):
-    return re.search(r'^start_gcode = (.+)$', open(os.path.join(V6, 'gcode-cr5proh', name), encoding='utf-8').read(), re.M).group(1)
+def ini(name, key):
+    return re.search(rf'^{key} = (.+)$', open(os.path.join(V6, 'gcode-cr5proh', name), encoding='utf-8').read(), re.M).group(1)
 
 def retune(L, abs_):
     out, layer = [], 0
+    if abs_:  # start code straight from the slicer profile, with its numbers filled in
+        i, j = L.index('; CR-5 Pro H start'), L.index('G1 Z2.0 F3000')
+        L = L[:i] + re.sub(r'\[(\w+)\]', lambda m: ini('abs_purple.ini', m[1]), ini('abs_purple.ini', 'start_gcode')).split('\\n') + L[j + 1:]
     for l in L:
         if l == ';LAYER_CHANGE': layer += 1
-        if l.startswith('; start_gcode = '): l = '; start_gcode = ' + ini_start('abs_purple.ini' if abs_ else 'cr5proh_base.ini')
+        if l.startswith('; start_gcode = '): l = '; start_gcode = ' + ini('abs_purple.ini' if abs_ else 'cr5proh_base.ini', 'start_gcode')
         elif not abs_:
             if l == 'M190 S57' + WAIT: l = 'M190 S60 ; wait for the bed at its full temperature'
-        elif l == 'M190 S97' + WAIT: l = 'M190 S100 ; wait for the bed'
-        elif l == 'M190 S100 ; bed at target': continue
+        elif l == 'M104 S240 ; set temperature': l = 'M104 S235 ; set temperature'
+        elif l == '; first_layer_temperature = 245': l = '; first_layer_temperature = 235'
+        elif l == '; temperature = 240': l = '; temperature = 235'
         elif l == '; first_layer_speed = 20': l = '; first_layer_speed = 10'
         elif l == 'G1 F1200' and layer == 1: l = 'G1 F600'
         out.append(l)
@@ -59,6 +66,8 @@ def one(job):
     raw = subprocess.run(['git', 'show', f'{BASE}:marauder-mini-v3-3000mah/versions/v6-capital-i/{d}/{n}'], cwd=HERE, capture_output=True, check=True).stdout.decode('ascii')
     old = raw.split('\n'); new = retune(old, abs_); a, b = replay(old), replay(new); res = []
     ck = lambda ok, m: res.append((bool(ok), m))
+    lift = [m for m in b[0] if m[0] == 0 and m[3] in (11, 12, 13)]; b = ([m for m in b[0] if m not in lift], *b[1:])
+    ck([m[1:5] for m in lift] == ([(5, 20, z, 0) for z in (11, 12, 13)] if abs_ else []), 'added moves: three 1 mm lifts in the corner while the nozzle heats, no plastic' if abs_ else 'no moves added')
     same = len(a[0]) == len(b[0]) and all(p[:5] == q[:5] for p, q in zip(a[0], b[0]))
     ck(same, f'all {len(b[0])} moves go to the same place with the same plastic as the sliced file')
     slow = [(p, q) for p, q in zip(a[0], b[0]) if p[5] != q[5]]
@@ -67,15 +76,19 @@ def one(job):
     ck([h[3] for h in a[1]] == [h[3] for h in b[1]], 'fan is the same at every line of plastic')
     t = lambda k: {h[1:3] for h in b[1] if k(h[0])}
     if abs_:
-        ck(b[2] == ['M140 S100', 'M104 S150', 'M190 S100', 'G28', 'G29', 'M109 S245'], 'start: bed 100, home at once, probe, nozzle 245, purge. No pauses, and the bed target never goes up again')
-        ck(t(lambda k: k < 2) == {(245.0, 100.0)} and t(lambda k: k > 1) == {(240.0, 100.0)}, 'purge line and first layer at nozzle 245 / bed 100, everything above at 240 / 100')
+        ck(b[2] == ['M140 S100', 'M104 S150', 'M190 S100', 'G28', 'G29', 'M140 S80', 'M109 S200', 'M109 S220', 'M109 S235', 'M190 S100'], 'start: bed 100, home, probe, bed heater rests, nozzle 200, 220, 235, bed back to 100, purge. No pauses')
+        ck(t(lambda k: True) == {(235.0, 100.0)}, 'every line of plastic at nozzle 235 / bed 100')
     else:
         ck(b[2] == ['M140 S60', 'M104 S150', 'M190 S60', 'G28', 'G29', 'M109 S210', 'M190 S60'], 'start: bed 60, home, probe, nozzle 210, purge')
         ck(t(lambda k: k < 2) == {(210.0, 60.0)} and t(lambda k: k > 1) == {(205.0, 60.0)}, 'purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60')
     ck(b[3] == b[4] == 0 and new[-2:] == old[-2:] and new[-2] == '; prusaslicer_config = end', 'both heaters end at 0 and the file is complete')
+    more = sum(q[7] / 10 - q[7] / 20 for p, q in slow) / 60
+    if abs_:
+        was, new = new, grip(new, n == 'V6TEST.gcode', True); r, dt, _ = check(was, new, n == 'V6TEST.gcode', True); res += r; more += dt; c = replay(new)
+        ck({h[1:3] for h in c[1]} == {(235.0, 100.0)} and c[2] == b[2] and c[3] == c[4] == 0 and new[-2:] == old[-2:], 'after the brim and speed changes: same start, still nozzle 235 / bed 100 at every line, heaters end at 0')
+        ck({(h[0], h[3]) for h in c[1]} == {(h[0], h[3]) for h in b[1]}, 'after the brim and speed changes: fan is the same on every layer')
     data = '\n'.join(new).encode('ascii'); open(os.path.join(V6, d, n), 'wb').write(data)
-    more = sum(q[7] / 10 - q[7] / 20 for p, q in slow)
-    return n, res, more / 60, len(data)
+    return n, res, more, len(data)
 
 if __name__ == '__main__':
     with ProcessPoolExecutor(8) as ex: R = list(ex.map(one, JOBS))
