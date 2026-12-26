@@ -1,60 +1,55 @@
 {
-// ---------- page data (all numbers from final_check.txt, gcode_check.txt and slice_report.json) ----------
-const SHA = '3310d5b8f9db88fc5ab0a71097d62b9cec6c5dfe647edc1d5394bea295559c1a';
-const DIR = 'marauder-mini-v3-3000mah/versions/v5-finger-bays-abs/';
+// ---------- page data (all numbers from final_check.txt, gcode_check.txt, stress_test.txt and slice_report.json) ----------
+const SHA = '16ab5c1d46180f5b2bd52b45b65ce0b6220e1e06234577e4aaa721ff45b1a729';
+const DIR = 'marauder-mini-v3-3000mah/versions/v6-capital-i/';
 const RAW = p => `https://github.com/Web-Create1/3D/raw/${SHA}/${DIR}${p}`;
 const TREE = p => `https://github.com/Web-Create1/3D/tree/${SHA}/${DIR}${p}`;
 const BLOB = p => `https://github.com/Web-Create1/3D/blob/${SHA}/${DIR}${p}`;
-const PURPLE = '#7b3fb5', BLACK = '#1d1c20';
 
-const gaps = [['Each side', 'to the long walls', 0.75], ['Each end', 'to the floor ribs', 0.45], ['On top', 'under the bay floors', 0.5]];
+const gaps = [['Each side', 'to the long walls', 0.75], ['Each end', 'to the low stops', 0.45], ['On top', 'under the finger bay', 0.6]];
 const shrink = [[0.4, 0.83, 0.53, 'ok'], [0.7, 0.75, 0.45, 'ok'], [1.0, 0.67, 0.37, 'ok'], [1.5, 0.54, 0.24, 'tight']];
 const gcode = [
-  ['V5BODYA', 'Body', PURPLE, 'purple ABS', 23.95, '4 h 07 m', 'supports 4.1 g'],
-  ['V5LIDP', 'Lid + 6 screws', BLACK, 'black PLA', 9.72, '1 h 08 m', 'no supports'],
-  ['V5LIDA', 'Lid + 6 screws', PURPLE, 'purple ABS', 8.31, '1 h 10 m', 'no supports'],
-  ['V5ALLA', 'Body, lid and 6 screws', PURPLE, 'purple ABS', 32.17, '5 h 17 m', 'supports 4.4 g']];
+  ['V6TEST', 'One corner, a piece of lid, one screw. Print this first', 1.58, '22 m'],
+  ['V6ALL', 'Body, lid and 6 screws (2 are spares)', 29.85, '4 h 54 m'],
+  ['V6BODY', 'Body alone', 21.36, '3 h 37 m'],
+  ['V6LID', 'Lid and 6 screws', 8.57, '1 h 18 m']];
 const settings = [
-  ['Layers and walls', '0.4 mm nozzle, 0.2 mm layers, 4 walls, 15 % gyroid infill'],
-  ['ABS', '245 °C first layer, then 240 °C. Bed 100 °C, fan 0–25 %, 4 mm brim'],
-  ['PLA', '210 °C first layer, then 205 °C. Bed 60 °C, fan 100 %, 3 mm brim'],
-  ['Supports', 'Organic, only under the two bay floors']];
-const orient = [['Floor down (used)', 24.11, 4029], ['45° on the long axis', 23.32, 0], ['45° on the short axis', 24.81, 44],
-  ['Corner down', 24.84, 0], ['Upside down', 23.79, 451]];
+  ['Heat', 'Nozzle 245 °C, then 240 °C. Bed 100 °C'],
+  ['Fan', 'Off, up to 25 % on bridges and very short layers'],
+  ['Layers and walls', '0.4 mm nozzle, 0.2 mm layers, 4 walls'],
+  ['Supports', 'Off. 4 mm brim']];
+const stress = [['Down on one end', 2.61, '2.61', 1.67, '≤ 1.67'], ['Sideways', 3.29, '3.29', 1.72, '1.72'], ['Twist', 2.59, '2.59', 2.03, '2.03']];
+const orient = [['Floor down, own fins (used)', 21.36, '3 h 37 m'], ['Floor down, slicer supports', 22.35, '3 h 57 m'], ['Upside down', 25.07, '4 h 40 m'],
+  ['Tilted 45° on its length', 25.20, '5 h 07 m'], ['Tilted 45° on its width', 25.88, '5 h 06 m'], ['On a corner', 28.30, '5 h 50 m']];
 const strength = [
-  ['Walls, not infill', 'Four walls make every 1.2–1.8 mm wall solid, so the body slices to about 91 % solid. More infill would add weight, not strength.'],
-  ['Rounded inside corners', 'Fillets at the screw-column bases, and chamfers where the floor meets the walls and on the bay floors. These are the spots a drop loads.'],
-  ['Thicker edges', 'Side-wall top rims 0.8 → 1.35 mm, right rail 0.8 → 1.25 mm. One-line wall spots down from 27 to 6.'],
-  ['Steel screws', 'M3 into 3.0 mm thread-forming holes, with 2.1 mm of plastic around each hole.']];
+  ['Truss ribs', 'The sides are a 0.95 mm skin with 1.8 mm ribs, like a row of small I-beams.'],
+  ['A narrow top', 'Only the battery needs 51 mm. The board above it needs 38 mm, so the case narrows there.'],
+  ['45° shapes', 'Shoulders, brackets and port roofs lean at 45°, so they print without supports. Seven thin fins, 0.16 g, hold up the one flat ceiling.'],
+  ['The right corners', 'A curved bracket and a filled corner where the waist meets the antenna end, and rounded corners in the bay and screen window.'],
+  ['Screws lying down', 'The layers run along each screw, not across it.']];
 const fixes = [
-  ['SD card and power switch', 'A fingertip reaches both, no pen. The bay floor is lower and longer, and the case is 3.7 mm taller.'],
-  ['Antenna ports', '45° roofs over the SMA holes and hex-nut pockets, so nothing starts printing in mid-air.'],
-  ['Lid wall', 'The switch tab is cut back to the PCB edge. No wall is under 0.4 mm.'],
-  ['Supports', 'Only under the two bay floors, 4.1 g, held there by support enforcers in the slicer.'],
-  ['Screws', 'A printable M3 × 12 flat-head screw, and the holes also take steel M3 × 12.'],
-  ['Print files', 'G-code for purple ABS and black PLA on the CR-5 Pro H, compensated for shrink.']];
+  ['Shape', 'A capital I with truss ribs, LAPUTA on the back, and GPS and WIFI marked on the lid.'],
+  ['Printed screws that hold', '5.4 mm screws with matching threads in the case. Steel M3 screws don\'t fit. (v5\'s printed screws had no thread to grip: use steel M3 there.)'],
+  ['One finger bay', 'On the left, for the microSD card and power switch, with notches in the lid that show where they are.'],
+  ['All purple ABS', 'One material and one plate.']];
 const dl = [
-  ['For the printer', [['MMv5-sd-card.zip', 'All 4 G-code files', '5.4 MB'], ['sd-card/V5BODYA.gcode', 'Body, purple ABS', '7.7 MB'],
-    ['sd-card/V5LIDP.gcode', 'Lid + screws, black PLA', '2.1 MB'], ['sd-card/V5LIDA.gcode', 'Lid + screws, purple ABS', '2.1 MB'],
-    ['sd-card/V5ALLA.gcode', 'Everything, purple ABS', '9.6 MB']]],
-  ['STL for any slicer', [['print-ready-stl/V5-Body-ABS-x1.007-printready.stl', 'Body, ABS, oriented and scaled', '0.3 MB'],
-    ['print-ready-stl/V5-Lid-PLA-x1.003-printready.stl', 'Lid, PLA, oriented and scaled', '0.1 MB'],
-    ['print-ready-stl/V5-Lid-ABS-x1.007-printready.stl', 'Lid, ABS, oriented and scaled', '0.1 MB'],
-    ['print-ready-stl/V5-Screw-M3x12-printready.stl', 'M3 × 12 screw, lying flat', '2.0 MB']]],
-  ['Design files', [['MarauderMiniv3-Bottom-3000mAh-v5.stl', 'Body, as designed', '0.3 MB'], ['MarauderMiniv3-Top-3000mAh-v5.stl', 'Lid, as designed', '0.1 MB'],
-    ['MarauderMiniv3-Screw-M3x12-printable-v5.stl', 'Printable screw', '2.0 MB'], ['README.md', 'Full notes, assembly, research', 'page', 'blob'],
-    ['gcode-cr5proh', 'Slicer profiles and 3MF plates', 'folder', 'tree']]]];
+  ['For the printer', [['MMv6-sd-card.zip', 'All 4 G-code files', '5.4 MB'], ['sd-card/V6TEST.gcode', 'Screw test, print first', '1.2 MB'],
+    ['sd-card/V6ALL.gcode', 'Everything', '9.8 MB'], ['sd-card/V6BODY.gcode', 'Body alone', '6.9 MB'], ['sd-card/V6LID.gcode', 'Lid and 6 screws', '3.0 MB']]],
+  ['STL for any slicer, supports off', [['print-ready-stl/V6-Body-with-fins-ABS-x1.007.stl', 'Body with fins, scaled for ABS', '1.4 MB'],
+    ['print-ready-stl/V6-Lid-ABS-x1.007.stl', 'Lid, scaled for ABS', '0.2 MB'], ['print-ready-stl/V6-Screw-ABS-x1.007.stl', 'Screw, print 4 or more', '0.4 MB'],
+    ['print-ready-stl/V6-ScrewTest-Column-ABS-x1.007.stl', 'Test corner', '0.3 MB'], ['print-ready-stl/V6-ScrewTest-Lid-ABS-x1.007.stl', 'Test piece of lid', '0.1 MB']]],
+  ['Design files', [['README.md', 'Full print and assembly guide', 'page', 'blob'], ['cad', 'STEP and CAD source', 'folder', 'tree'],
+    ['gcode-cr5proh', 'Slicer profiles and 3MF plates', 'folder', 'tree'], ['MarauderMiniv3-Bottom-3000mAh-v6.stl', 'Body, not scaled', '1.4 MB'],
+    ['MarauderMiniv3-Top-3000mAh-v6.stl', 'Lid, not scaled', '0.2 MB'], ['MarauderMiniv3-Screw-P5.4x1.8x12-v6.stl', 'Screw, not scaled', '0.4 MB']]]];
 const src = [
-  ['Griffith University: layer strength', 'https://research-repository.griffith.edu.au/server/api/core/bitstreams/4f73da36-309c-53fa-b1e2-481af2093345/content'],
-  ['ITEGAM-JETIA: layer strength', 'https://itegam-jetia.org/journal/index.php/jetia/article/view/3038'],
-  ['Snapmaker: wall thickness', 'https://www.snapmaker.com/blog/3d-printer-wall-thickness/'],
-  ['DigiKey: stronger prints', 'https://www.digikey.com/en/maker/blogs/2025/how-to-make-3d-prints-stronger'],
-  ['Hackaday: 45° enclosures', 'https://hackaday.com/2024/02/02/an-alternative-orientation-for-3d-printed-enclosures/'],
-  ['Prusa: printing ABS', 'https://help.prusa3d.com/article/abs_2058'],
-  ['3DSourced: shrinkage', 'https://www.3dsourced.com/guides/3d-print-shrinkage-pla-abs-petg/'],
-  ['Prusa: organic supports', 'https://help.prusa3d.com/article/organic-supports_480131'],
-  ['All3DP: printed threads', 'https://all3dp.com/2/3d-printing-threads-and-screws-all-you-need-to-know/'],
-  ['Creality CR-5 Pro H', 'https://www.creality.com/products/creality-cr-5-pro-h-3d-printer']];
+  ['eFunda: ribs', 'https://www.efunda.com/designstandards/plastic_design/ribs.cfm'],
+  ['Stratasys: FDM design guide', 'https://www.stratasys.com/siteassets/sdm/content---website-storage/design-guides/dg_sdm_fdm_0725a.pdf'],
+  ['NSF: infill and stiffness', 'https://par.nsf.gov/servlets/purl/10087301'],
+  ['Hackaday: print settings and strength', 'https://hackaday.com/2024/02/25/one-object-to-print-but-so-many-settings/'],
+  ['ETASR: enclosure and ABS', 'https://etasr.com/index.php/ETASR/article/view/9762'],
+  ['Prusa: modelling for printing', 'https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135'],
+  ['Tom\'s Hardware: no supports', 'https://www.tomshardware.com/how-to/3d-print-without-supports'],
+  ['Top3DShop: CR-5 Pro H', 'https://top3dshop.com/blog/creality-cr-5-pro-h-3d-printer-in-depth-review']];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const $ = s => document.querySelector(s);
@@ -62,9 +57,10 @@ const bar = (pct, cls = '') => `<div class="track"><div class="fill ${cls}" styl
 
 $('#gaps').innerHTML = gaps.map(([a, b, v]) => `<div class="row"><div class="lab">${a}<small>${b}</small></div>${bar(v * 100, 'acc')}<div class="val">${v.toFixed(2)} mm</div></div>`).join('');
 $('#shrink').innerHTML = shrink.map(([s, a, b, f]) => `<tr><td>${s.toFixed(1)} %</td><td>${a.toFixed(2)} mm</td><td>${b.toFixed(2)} mm</td><td class="${f}">${f === 'ok' ? 'Fits' : 'PCB pegs tight'}</td></tr>`).join('');
-$('#gcode').innerHTML = gcode.map(([f, w, c, m, g, t, s]) => `<div class="row"><div class="lab"><b>${f}.gcode</b><small><span class="sw" style="background:${c}"></span>${w}, ${m}, ${s}</small></div>${bar(g / 33 * 100, c === BLACK ? 'k' : '')}<div class="val">${g.toFixed(1)} g · ${t}</div></div>`).join('');
+$('#gcode').innerHTML = gcode.map(([f, w, g, t]) => `<div class="row"><div class="lab"><b>${f}.gcode</b><small>${w}</small></div>${bar(g / 30 * 100)}<div class="val">${g.toFixed(1)} g · ${t}</div></div>`).join('');
+$('#stress').innerHTML = stress.map(([n, a, at, b, bt]) => `<div class="duo"><b>${n}</b><div class="row"><span>v6</span>${bar(a / 4 * 100)}<div class="val">${at}</div></div><div class="row"><span>v5</span>${bar(b / 4 * 100, 'k')}<div class="val">${bt}</div></div></div>`).join('');
 $('#settings').innerHTML = settings.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
-$('#orient').innerHTML = orient.map(([n, g, a], i) => `<div class="row"><div class="lab">${i === 0 ? '<b>' + n + '</b>' : n}</div>${bar(g / 25 * 100, i === 0 ? '' : 'k')}<div class="val">${g.toFixed(1)} g · ${a.toLocaleString('en-US')} mm²</div></div>`).join('');
+$('#orient').innerHTML = orient.map(([n, g, t], i) => `<div class="row"><div class="lab">${i === 0 ? '<b>' + n + '</b>' : n}</div>${bar(g / 30 * 100, i === 0 ? '' : 'k')}<div class="val">${g.toFixed(1)} g · ${t}</div></div>`).join('');
 $('#strength').innerHTML = strength.map(([h, t]) => `<li><b>${h}</b>${t}</li>`).join('');
 $('#fixes').innerHTML = fixes.map(([h, t]) => `<li><b>${h}</b>${t}</li>`).join('');
 $('#dl').innerHTML = dl.map(([h, items]) => `<div><h3>${h}</h3><ul>${items.map(([p, d, sz, kind]) => {
@@ -93,31 +89,36 @@ else {
   const rim = new THREE.DirectionalLight(0xd6c6ff, 0.45); rim.position.set(-140, 60, -110); scene.add(rim);
 
   const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: 0.55, metalness: 0.0}, o));
-  const mat = {body: M(0x7b3fb5), lidK: M(0x232128, {roughness: 0.5}), lidP: M(0x7b3fb5), screw: M(0xb8bcc6, {roughness: 0.3, metalness: 0.65}),
+  const mat = {body: M(0x5b2a93), lid: M(0x6f3bb0), screw: M(0x9166cc), gold: M(0xd9b24a, {roughness: 0.35, metalness: 0.6}), ant: M(0x26222e, {roughness: 0.6}),
     bat: M(0x58a6e0, {transparent: true, opacity: 0.32, depthWrite: false}), pcb: M(0x2c7a55, {transparent: true, opacity: 0.5, depthWrite: false}),
     bed: M(0x2b2833, {roughness: 0.95})};
 
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const Q = (x = 0, y = 0, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
-  const qLie = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0)));
+  const qLie = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, -1), V(1, 0, 0), V(0, -1, 0)));   // screw on its flat
   const parts = [];   // {obj, pose:{a,e,p:[pos,quat,visible]}}
   const add = (obj, a, e, p) => { scene.add(obj); parts.push({obj, pose: {a, e, p}}); return obj; };
 
   // stand-ins: battery 51 x 10 x 51 at Y -7.2..2.8, Z -22.2..28.8; PCB 37.8 x 1.55 x 73 at Y 11..12.55
   const bat = add(new THREE.Mesh(new THREE.BoxGeometry(51, 10, 51), mat.bat), [V(0, -2.2, 3.3), Q(), 1], [V(0, -2.2, 3.3), Q(), 1], [V(0, -2.2, 3.3), Q(), 0]);
   const pcb = add(new THREE.Mesh(new THREE.BoxGeometry(37.8, 1.55, 73), mat.pcb), [V(0, 11.78, 0), Q(), 1], [V(0, 30, 0), Q(), 1], [V(0, 11.78, 0), Q(), 0]);
+  const ants = [-14, 14].map(x => {   // SMA stub and a short antenna, lying along -Z
+    const g = new THREE.Group(), cyl = (r, l, z, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 40), m); c.rotation.x = Math.PI / 2; c.position.z = z; g.add(c); };
+    cyl(3.1, 12, -38.5, mat.gold); cyl(5, 9, -44, mat.ant); cyl(3.9, 34, -65, mat.ant);
+    return add(g, [V(x, 4.8, 0), Q(), 1], [V(x, 4.8, -16), Q(), 1], [V(x, 4.8, 0), Q(), 0]);
+  });
   const bed = add(new THREE.Mesh(new THREE.BoxGeometry(170, 1, 100), mat.bed), [V(9, -0.5, 0), Q(), 0], [V(9, -0.5, 0), Q(), 0], [V(9, -0.5, 0), Q(), 1]);
   bat.renderOrder = pcb.renderOrder = 2;
 
-  let body, lid, screws = [], lidBlack = true;
-  const total = 335084 + 142384 + 1955384, got = {};
+  let body, lid, screws = [];
+  const total = 1392284 + 219884 + 407384, got = {};
   const progress = () => { const n = Object.values(got).reduce((a, b) => a + b, 0); stat.textContent = `Loading the 3D model… ${(n / 1e6).toFixed(1)} of ${(total / 1e6).toFixed(1)} MB`; };
   const load = url => new Promise((res, rej) => new THREE.STLLoader().load(url, res, e => { got[url] = e.loaded; progress(); }, rej));
   Promise.all(['models/body.stl', 'models/lid.stl', 'models/screw.stl'].map(load)).then(([gb, gl, gs]) => {
-    body = add(new THREE.Mesh(gb, mat.body), [V(0, 0, 0), Q(), 1], [V(0, 0, 0), Q(), 1], [V(-36, 8.7, 0), Q(), 1]);
-    lid = add(new THREE.Mesh(gl, lidBlack ? mat.lidK : mat.lidP), [V(0, 0, 0), Q(), 1], [V(0, 34, 0), Q(), 1], [V(30, 16.15, 0), Q(Math.PI), 1]);
-    [[-22.9, -33], [22.9, -33], [-22.9, 33], [22.9, 33]].forEach(([x, z], i) => {
-      screws.push(add(new THREE.Mesh(gs, mat.screw), [V(x, 16.15, z), Q(), 1], [V(x, 62, z), Q(), 1], [V(82, 1.2, -15 + 10 * i), qLie, 1]));
+    body = add(new THREE.Mesh(gb, mat.body), [V(0, 0, 0), Q(), 1], [V(0, 0, 0), Q(), 1], [V(-36, 8.6, 0), Q(), 1]);
+    lid = add(new THREE.Mesh(gl, mat.lid), [V(0, 0, 0), Q(), 1], [V(0, 34, 0), Q(), 1], [V(31, 16.15, 0), Q(Math.PI), 1]);
+    [[-26.2, -33.6], [26.2, -33.6], [-26.2, 33.6], [26.2, 33.6]].forEach(([x, z], i) => {
+      screws.push(add(new THREE.Mesh(gs, mat.screw), [V(x, 16, z), Q(), 1], [V(x, 64, z), Q(), 1], [V(84, 1.85, -18 + 12 * i), qLie, 1]));
     });
     stat.textContent = '';
     setMode('a', true);
@@ -125,10 +126,10 @@ else {
 
   // modes, toggles
   let mode = 'a', anim = null, camAnim = null;
-  const show = {bat: true, pcb: true, lid: true};
-  const views = {a: [V(108, 78, 128), V(0, 3, 0)], e: [V(130, 110, 160), V(0, 18, 0)], p: [V(36, 175, 185), V(9, 0, 0)]};
-  const fit = ([pos, tgt]) => [tgt.clone().add(pos.clone().sub(tgt).multiplyScalar(Math.max(1, 1.5 / cam.aspect))), tgt];   // back off on narrow screens
-  const vis = (p, m) => !!p.pose[m][2] && !(p.obj === bat && !show.bat) && !(p.obj === pcb && !show.pcb) && !(p.obj === lid && !show.lid);
+  const show = {bat: true, pcb: true, lid: true, ant: true};
+  const views = {a: [V(-118, 128, 118), V(0, 1, -12)], e: [V(-150, 118, 160), V(0, 22, -10)], p: [V(36, 175, 185), V(9, 0, 0)]};
+  const fit = ([pos, tgt]) => [tgt.clone().add(pos.clone().sub(tgt).multiplyScalar(Math.max(1, 1.2 / cam.aspect))), tgt];   // back off on narrow screens
+  const vis = (p, m) => !!p.pose[m][2] && !(p.obj === bat && !show.bat) && !(p.obj === pcb && !show.pcb) && !((p.obj === lid || screws.includes(p.obj)) && !show.lid && m !== 'p') && !(ants.includes(p.obj) && !show.ant);
   function setMode(m, now) {
     mode = m;
     ['a', 'e', 'p'].forEach(k => $('#m-' + k).setAttribute('aria-pressed', String(k === m)));
@@ -141,10 +142,7 @@ else {
   $('#m-a').addEventListener('click', () => setMode('a'));
   $('#m-e').addEventListener('click', () => setMode('e'));
   $('#m-p').addEventListener('click', () => setMode('p'));
-  const lidColour = k => { lidBlack = k; if (lid) lid.material = k ? mat.lidK : mat.lidP; $('#c-k').setAttribute('aria-pressed', String(k)); $('#c-p').setAttribute('aria-pressed', String(!k)); };
-  $('#c-k').addEventListener('click', () => lidColour(true));
-  $('#c-p').addEventListener('click', () => lidColour(false));
-  ['bat', 'pcb', 'lid'].forEach(k => $('#t-' + k).addEventListener('click', e => {
+  ['bat', 'pcb', 'lid', 'ant'].forEach(k => $('#t-' + k).addEventListener('click', e => {
     show[k] = !show[k]; e.currentTarget.setAttribute('aria-pressed', String(show[k]));
     parts.forEach(p => { if (!anim) p.obj.visible = vis(p, mode); });
   }));
