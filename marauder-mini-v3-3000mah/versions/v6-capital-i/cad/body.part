@@ -7,274 +7,50 @@ part "Case body" {
 
   use pack = part("battery.part")
   use board = part("board.part")
-  use sma = part("sma.part")
-  use screw = part("screw.part")
+  use shell = part("shell.part")
+  param slope_back = 20.4 mm "Where the slope to the antenna end starts"
+  param slope_front = -24.8 mm "Where the slope to the USB end starts"
+  param tongue = 0.8 mm "Thickness of the tongue under the cover"
+  param tongue_h = 0.6 mm "Height of the tongue"
+  param tongue_l = 6 mm "Length of each tongue"
 
-  param end_x = 31 mm "Half width of the wide ends"
-  param waist_x = 20.5 mm "Half width of the waist"
-  param web = 0.95 mm "Thin skin between the ribs"
-  param proud = 0.85 mm "How far the ribs stand out"
-  param rib = 1.5 mm "Rib width"
-  param wall = 1.75 mm "Shoulders and other walls"
-  param floor_t = 1.4 mm "Floor"
-  param side_gap = 0.75 mm "Battery gap, each side"
-  param end_gap = 0.45 mm "Battery gap, each end"
-  param top_gap = 0.6 mm "Battery gap, on top"
-  param under_board = 8.2 mm "Room between battery and board"
-  param board_gap = 0.63 mm "Board gap, each end"
-  param pack_shift = 3.3 mm "Battery shift toward USB-C"
-  param bay_floor = 1.2 mm "Floor of the card and switch bay"
-  param sma_x = 14 mm "Antenna ports, from the middle"
-  param sma_drop = 6.2 mm "Antenna ports, below the board"
-  param usb_drop = 1.5 mm "USB-C opening, below the board"
-  param column_d = 8.8 mm "Screw columns"
-  param letter_d = 0.6 mm "Depth of the lettering"
-  param flare_x = 24.6 mm "Curved bracket, half width at its top"
-  param flare_y = 16 mm "Curved bracket, where it starts"
-
-  // Everything follows the battery's width and the board's length
-  let hip_in = pack.width / 2 + side_gap
-  let hip_x = hip_in + web + proud
-  let in_y = board.length / 2 + board_gap - 0.5 mm
-  let pocket_y = board.length / 2 + board_gap
-  let out_y = in_y + web + proud
-  let pack_top = floor_t + pack.height
-  let under_bay = pack_top + top_gap
-  let bay_z = under_bay + bay_floor
-  let board_z = pack_top + under_board
+  // The same heights as in the shell
+  let pack_top = shell.floor_t + pack.height
+  let split_z = pack_top + shell.top_gap
+  let board_z = pack_top + shell.under_board
   let seam_z = board_z + board.thick
-  let sma_z = board_z - sma_drop
-  let usb_z = board_z - usb_drop
-  let edge_x = board.width / 2
-  let screw_at = [end_x - 4.8 mm, out_y - 4.83 mm]
-  let pack_back = pack.length / 2 - pack_shift + end_gap
-  let pack_front = -pack.length / 2 - pack_shift - end_gap
+  let in_y = board.length / 2 + shell.board_gap - 0.5 mm
+  let out_y = in_y + shell.web + shell.proud
+  let sma_z = board_z - shell.sma_drop
 
-  // The 45 degree shoulders lie on lines x + z = shoulder, half a millimetre clear of the battery's top edge
-  let shoulder_in = pack.width / 2 + pack_top + 0.72 mm
-  let shoulder = shoulder_in + wall * sqrt(2)
-  let hip_z = shoulder - hip_x
-  // The slanted inner faces of the wide ends, seen from above
-  let serif_y = 26 mm
-  let serif_tip = 29.3 mm
-  let lean = (serif_tip - serif_y) / (end_x - waist_x)
-
-  // A capital I, wide at the antennas and at the USB end. This lower half still holds the 51 mm battery
-  sketch base_plan on xy {
-    outline = polygon([[-end_x, -out_y], [end_x, -out_y], [end_x, -29 mm], [hip_x, -22.5 mm], [hip_x, 22.5 mm], [end_x, 29 mm], [end_x, out_y], [-end_x, out_y], [-end_x, 29 mm], [-hip_x, 22.5 mm], [-hip_x, -22.5 mm], [-end_x, -29 mm]], corner: [4 mm, 4 mm, 5 mm, 7 mm, 7 mm, 5 mm, 4 mm, 4 mm, 5 mm, 7 mm, 7 mm, 5 mm])
+  whole = import("shell.part")
+  // why: the battery is wider than the waist, so everything above it comes off as a separate cover. This leaves a straight way in from the top
+  sketch way_in_plan on xy(seam_z + 1 mm) {
+    middle = polygon([[26.5 mm, -29.35 mm], [26.5 mm, 0], [25.55 mm, 0], [25.55 mm, 23 mm], [-25.55 mm, 23 mm], [-25.55 mm, 0], [-26.5 mm, 0], [-26.5 mm, -29.35 mm]])
+    sides = rect(80 mm, slope_back - slope_front, center: [0, (slope_back + slope_front) / 2])
+    outline = middle + sides
   }
-  hips = extrude(base_plan, shoulder - waist_x)
-  // why: 45 degree shoulders over the battery. They print with no support, and leave the waist narrow
-  sketch shoulder_plan on xz {
-    one = polygon([[waist_x - 2 mm, shoulder - waist_x + 2 mm], [end_x + 5 mm, shoulder - end_x - 5 mm], [end_x + 5 mm, seam_z + 5 mm], [waist_x - 2 mm, seam_z + 5 mm]])
+  way_in = cut(way_in_plan, depth: seam_z + 1 mm - split_z)
+  // why: the ends rise from the hips at 45 degrees. A square step there is where the case would break first
+  let rise = formula(foot, top, is: polygon([[foot, split_z], [top, split_z + abs(top - foot)], [top, seam_z + 1 mm], [foot, seam_z + 1 mm]]))
+  sketch back_slope_plan on yz(40 mm) { outline = rise(slope_back, 23 mm) }
+  back_slope = cut(back_slope_plan, depth: 14.45 mm)
+  sketch front_slope_plan on yz(40 mm) { outline = rise(slope_front, -27 mm) }
+  front_slope = cut(front_slope_plan, depth: 13.5 mm)
+  other_slopes = mirror(back_slope + front_slope, across: yz)
+  // Three short tongues on each side hold the cover in line, and the long sides straight
+  sketch tongue_plan on xy(split_z - 0.2 mm) {
+    one = repeat(rect(tongue, tongue_l, center: [26.3 mm + tongue / 2, 0]), at: row(from: [0, -20 mm], to: [0, 16 mm], count: 3))
     outline = one + mirror(one, across: y)
   }
-  shoulders = cut(shoulder_plan, depth: 90 mm, both: true)
-  // The upper half only holds the board, so its waist is much narrower
-  // why: at the antenna end the waist flares out in a curved bracket, as on a printed capital I. A sharp corner there did most of the bending
-  let flare_top = 26.6 mm
-  sketch upper_plan on xy {
-    outline = polygon([[-end_x, -out_y], [end_x, -out_y], [end_x, -serif_tip], [waist_x, -serif_y], [waist_x, flare_y], [flare_x, flare_top], [end_x, serif_tip], [end_x, out_y], [-end_x, out_y], [-end_x, serif_tip], [-flare_x, flare_top], [-waist_x, flare_y], [-waist_x, -serif_y], [-end_x, -serif_tip]], corner: [4 mm, 4 mm, 1.6 mm, 3.5 mm, 10 mm, 6 mm, 1.6 mm, 4 mm, 4 mm, 1.6 mm, 6 mm, 10 mm, 3.5 mm, 1.6 mm])
-  }
-  upper = extrude(upper_plan, seam_z)
-  // The edge on the print bed
-  bed_edge = chamfer(edges(hips.bottom), 0.8 mm)
-
-  // Room inside the two wide ends, seen from above. Its inner corners stay solid, as gussets
-  let wall_y = serif_y + wall * sqrt(1 + lean * lean)
-  let end_room = formula(is: polygon([[-end_x + wall, in_y], [-end_x + wall, wall_y + (end_x - wall - waist_x) * lean], [-waist_x + 1.5 mm, wall_y - 1.5 mm * lean], [waist_x - 1.5 mm, wall_y - 1.5 mm * lean], [end_x - wall, wall_y + (end_x - wall - waist_x) * lean], [end_x - wall, in_y]], corner: [2.6 mm, 1 mm, 0, 0, 1 mm, 2.6 mm]))
-  // Room for the battery, open below the shoulders
-  // Its walls stop where the 45 degree hollows begin
-  let hollow_z = shoulder_in - hip_in
-  sketch cavity_plan on xy(hollow_z) {
-    middle = rect(2 * hip_in, 2 * in_y - 6 mm)
-    room = middle + end_room() + mirror(end_room(), across: x)
-  }
-  cavity = cut(cavity_plan, depth: hollow_z - floor_t)
-  // Room under the board, between the waist walls and in the ends
-  sketch upper_room_plan on xy(seam_z) {
-    middle = rect(2 * edge_x - 0.1 mm, 62 mm)
-    room = middle + end_room() + mirror(end_room(), across: x)
-  }
-  upper_room = cut(upper_room_plan, depth: seam_z - hollow_z + 0.1 mm)
-  // Hollows out the shoulders
-  let under_right = formula(is: polygon([[edge_x - 0.2 mm, hollow_z - 0.1 mm], [hip_in, hollow_z - 0.1 mm], [hip_in, hollow_z], [edge_x - 0.05 mm, shoulder_in - edge_x + 0.05 mm], [edge_x - 0.2 mm, shoulder_in - edge_x + 0.05 mm]]))
-  sketch right_hollow_plan on xz { outline = under_right() }
-  right_hollow = cut(right_hollow_plan, depth: 58.6 mm, both: true)
-  // On the left it stops at the finger bay
-  sketch left_hollow_plan on xz(-14.35 mm) { outline = mirror(under_right(), across: y) }
-  left_hollow = cut(left_hollow_plan, depth: 29 mm - 14.35 mm)
-
-  // Under the finger bay the hollow ends in a flat ceiling, half a millimetre over the battery
-  sketch bay_hollow_plan on xz(29.3 mm) {
-    outline = polygon([[-edge_x + 0.2 mm, hollow_z - 0.1 mm], [-hip_in, hollow_z - 0.1 mm], [-hip_in, hollow_z], [-shoulder_in + under_bay, under_bay], [-edge_x + 0.2 mm, under_bay]])
-  }
-  bay_hollow = cut(bay_hollow_plan, depth: 29.3 mm + 14.35 mm)
-
-  // Finger bay on the left, for the microSD card and the power switch
-  sketch bay_plan on xy(seam_z) {
-    room = polygon([[-end_x - 2 mm, 13 mm], [-end_x - 2 mm, -serif_tip - 2 mm * lean], [-waist_x, -serif_y], [-edge_x + 0.1 mm, -serif_y], [-edge_x + 0.1 mm, 13 mm]], corner: [0, 0, 1.2 mm, 0, 0])
-    card_rail = rect(waist_x - edge_x + 0.05 mm, 10.2 mm, center: [-(waist_x + edge_x - 0.05 mm) / 2, -9.53 mm])
-    back_rail = rect(waist_x - edge_x - 0.5 mm, 5 mm, center: [-(waist_x + edge_x + 0.5 mm) / 2, 10.77 mm])
-    outline = room - card_rail - back_rail
-  }
-  bay = cut(bay_plan, depth: seam_z - bay_z)
-  // Rounds the foot of both rails, where a sharp corner let the layers pull apart
-  let rail_mid = -(waist_x + edge_x) / 2
-  rail_feet = fillet(edges(near: [-waist_x, 10.8 mm, bay_z]) + edges(near: [rail_mid, 8.27 mm, bay_z]) + edges(near: [-waist_x, -9.5 mm, bay_z]) + edges(near: [rail_mid, -4.43 mm, bay_z]) + edges(near: [rail_mid, -14.63 mm, bay_z]), 1.2 mm)
-
-  // Screw columns. Each grows out of its corner at 45 degrees, so there is no plastic below the thread
-  let column_z = seam_z - 10.6 mm
-  let clear_of_pack = formula(is: rect(2 * end_x, out_y - 1 mm - pack_back, center: [0, (out_y - 1 mm + pack_back) / 2]) + rect(2 * end_x, out_y - 1 mm + pack_front, center: [0, (pack_front - out_y + 1 mm) / 2]))
-  let fill = formula(is: polygon([[23.4 mm, 28.1 mm], [26.6 mm, 29.1 mm], [30.2 mm, 29.6 mm], [30.2 mm, 33.6 mm], [25 mm, in_y + 0.1 mm], [22.4 mm, in_y + 0.1 mm], [22.4 mm, 35.4 mm], [24.5 mm, 33.6 mm], [23.3 mm, 30.3 mm]]))
-  sketch column_plan on xy(column_z) {
-    discs = repeat(circle(d: column_d), at: mirrored([screw_at], across: both))
-    // Fills the slivers between each column and the walls, and the notch where they would only touch
-    right = fill() + mirror(fill(), across: x)
-    all = discs + right + mirror(right, across: y)
-    outline = all & clear_of_pack()
-  }
-  columns = extrude(column_plan, seam_z - column_z)
-  sketch column_foot on xy(column_z - 7.1 mm) { outline = circle(d: 2.4 mm, center: [end_x - 2.6 mm, out_y - 2.6 mm]) }
-  sketch column_neck on xy(column_z) { outline = circle(d: column_d - 0.04 mm, center: screw_at) }
-  column_foot_1 = loft([column_foot, column_neck])
-  column_foot_2 = mirror(column_foot_1, across: yz)
-  column_feet = mirror(column_foot_1 + column_foot_2, across: xz)
-
-  // The filled notch grows out of the wall at 45 degrees too. Only at the antenna end, since the battery is in the way at the other
-  sketch notch_foot on xy(column_z - 3.6 mm) { outline = polygon([[26.35 mm, 28.4 mm], [26.9 mm, 28.1 mm], [26.9 mm, 29.2 mm], [26.35 mm, 29 mm]]) }
-  sketch notch_neck on xy(column_z) { outline = polygon([[23.4 mm, 28.1 mm], [27.2 mm, 25.2 mm], [27.2 mm, 29.3 mm], [23.3 mm, 30.3 mm]]) }
-  sketch notch_top on xy(column_z + 3.7 mm) { outline = polygon([[23.4 mm, 28.1 mm], [24 mm, 27.6 mm], [24 mm, 29.1 mm], [23.3 mm, 30.3 mm]]) }
-  notch_1 = loft([notch_foot, notch_neck])
-  notch_2 = loft([notch_neck, notch_top])
-  other_notch = mirror(notch_1 + notch_2, across: yz)
-
-  // Seats for the board's four corners, on 45 degree brackets
-  let seat_y = in_y - 5 mm
-  let bracket = formula(z0, z1, is: polygon([[in_y + 0.2 mm, z0], [in_y + 0.2 mm, z1], [seat_y, z1], [seat_y, z0 + 5.2 mm]]))
-  sketch back_seat_plan on yz(13.85 mm) { outline = bracket(board_z - 8.2 mm, seam_z) }
-  back_seat = extrude(back_seat_plan, 9 mm)
-  sketch front_seat_plan on yz(13.85 mm) { outline = mirror(bracket(board_z - 8.2 mm, seam_z), across: y) }
-  front_seat = extrude(front_seat_plan, 9 mm)
-  // Blocks that hold the antenna nuts, on 45 degree brackets too
-  sketch nut_block_plan on yz(sma_x - 6.2 mm) { outline = polygon([[in_y + 0.2 mm, sma_z - 11.2 mm], [in_y + 0.2 mm, board_z - 1 mm], [seat_y - 0.2 mm, board_z - 1 mm], [seat_y - 0.2 mm, sma_z - 5.8 mm]]) }
-  nut_block = extrude(nut_block_plan, 12.4 mm)
-  other_side = mirror(back_seat + front_seat + nut_block, across: yz)
-  // Low gussets that stop the battery sliding
-  let stop = formula(is: polygon([[hip_in + 0.2 mm, floor_t - 0.1 mm], [15 mm, floor_t - 0.1 mm], [15 mm, floor_t + 2.5 mm], [hip_in + 0.2 mm, floor_t + 8 mm]], corner: [0, 0, 1.5 mm, 0]))
-  sketch back_stop_plan on xz(-pack_back - 1.2 mm) { outline = stop() + mirror(stop(), across: y) }
-  back_stops = extrude(back_stop_plan, 1.2 mm)
-  sketch front_stop_plan on xz(-pack_front) { outline = stop() + mirror(stop(), across: y) }
-  front_stops = extrude(front_stop_plan, 1.2 mm)
-
-  // The board drops in from above and rests on the seats and the rails
-  sketch board_pocket_plan on xy(seam_z) {
-    long_part = rect(board.width + 0.9 mm, 2 * pocket_y - 1.32 mm)
-    ends = rect(board.width + 0.78 mm, 2 * pocket_y, corner: 2.46 mm)
-    outline = long_part + ends
-  }
-  board_pocket = cut(board_pocket_plan, depth: board.thick)
-  // Room for the solder joints at the antenna end
-  sketch relief_plan on xy(seam_z) { outline = rect(27.7 mm, 6 mm, center: [0, pocket_y - 3 mm]) }
-  antenna_relief = cut(relief_plan, depth: board.thick + 1 mm)
-  // Pegs that locate the board
-  sketch peg_plan on xy(board_z) { outline = repeat(circle(d: 1.9 mm), at: mirrored([[board.hole_x / 2, board.hole_y / 2]], across: both)) }
-  pegs = extrude(peg_plan, 1.2 mm)
-
-  // Antenna ports with 45 degree roofs, so nothing starts in mid-air
-  let roof = sma_drop - 0.6 mm
-  let port = formula(r, is: circle(r: r) + polygon([[-r / sqrt(2), r / sqrt(2)], [r / sqrt(2), r / sqrt(2)], [max(r * sqrt(2) - roof, 0.01 mm), min(r * sqrt(2), roof)], [-max(r * sqrt(2) - roof, 0.01 mm), min(r * sqrt(2), roof)]]))
-  let nut_r = (sma.nut_af + 0.47 mm) / sqrt(3)
-  sketch nut_pocket_plan on xz(-in_y + 5.4 mm) {
-    hex = ngon(6, across: sma.nut_af + 0.47 mm)
-    hex_roof = polygon([[-nut_r / 2, nut_r * 0.866], [nut_r / 2, nut_r * 0.866], [nut_r * 1.366 - roof, roof], [roof - nut_r * 1.366, roof]])
-    outline = repeat(hex + hex_roof, at: [[-sma_x, sma_z], [sma_x, sma_z]])
-  }
-  nut_pockets = cut(nut_pocket_plan, depth: 2.62 mm)
-  sketch bore_plan on xz(-in_y + 5.2 mm) { outline = repeat(port(sma.thread_d / 2 + 0.15 mm), at: [[-sma_x, sma_z], [sma_x, sma_z]]) }
-  bores = cut(bore_plan, depth: 5.4 mm)
-  sketch recess_plan on xz(-in_y + 0.1 mm) { outline = repeat(port(4.4 mm), at: [[-sma_x, sma_z], [sma_x, sma_z]]) }
-  recesses = cut(recess_plan, depth: 2.5 mm)
-  // A shallow ring round each port, so the antenna's nut can screw down as far as on a thinner wall
-  sketch ring_plan on xz(-out_y + 0.5 mm) { outline = repeat(circle(d: 11.4 mm), at: [[-sma_x, sma_z], [sma_x, sma_z]]) }
-  port_rings = cut(ring_plan, depth: 0.6 mm)
-
-  // The charging port
-  sketch usb_plan on xz(out_y + 0.1 mm) { outline = rect(9.24 mm, 3.5 mm, center: [-0.12 mm, usb_z], corner: 1.15 mm) }
-  usb_opening = cut(usb_plan, depth: web + proud + 0.13 mm)
-  // Lets the plug's grip sink in, so it still reaches the socket
-  sketch usb_grip_plan on xz(out_y + 0.1 mm) { outline = rect(13.4 mm, 7.4 mm, center: [-0.12 mm, usb_z], corner: 2 mm) }
-  usb_grip = cut(usb_grip_plan, depth: 0.6 mm)
-  // Opens the inner half of that wall up to the board, with rounded shoulders
-  sketch usb_inner_plan on xz(pocket_y) {
-    throat = rect(9.24 mm, board_z - usb_z + 0.1 mm, center: [-0.12 mm, (board_z + usb_z + 0.1 mm) / 2])
-    corner_piece = rect(1 mm, 1.1 mm, center: [5 mm, board_z - 0.45 mm]) - circle(r: 1 mm, center: [5.5 mm, board_z - 1 mm])
-    outline = throat + corner_piece + move(mirror(corner_piece, across: y), by: [-0.24 mm, 0])
-  }
-  usb_inner = cut(usb_inner_plan, depth: 0.6 mm)
-
-  // Holes for a paperclip, to press the buttons behind the right rail. They run on as grooves in the shoulder
-  sketch pin_plan on yz(end_x) { outline = repeat(circle(d: 2 mm), at: row(from: [-14.03 mm, board_z - 0.5 mm], to: [-0.81 mm, board_z - 0.5 mm], count: 3)) }
-  pin_holes = cut(pin_plan, depth: end_x - edge_x + 0.4 mm)
-
-  // Truss panels on the outside: raised ribs with a thin skin between them, like a row of I-beams
-  let panel = formula(c, p, lo, hi, is: round(offset(polygon([[c - p / 2, lo], [c + p / 2, lo], [c, hi]]), -rib / 2), 0.5 mm))
-  let hip_lo = 2.1 mm
-  let hip_hi = hip_z - 0.9 mm
-  sketch right_truss on yz(hip_x) {
-    ups = repeat(panel(0 mm, 11 mm, hip_lo, hip_hi), at: row(from: [-16.5 mm, 0], to: [16.5 mm, 0], count: 4))
-    downs = repeat(panel(0 mm, 11 mm, hip_hi, hip_lo), at: row(from: [-11 mm, 0], to: [11 mm, 0], count: 3))
-    outline = ups + downs
-  }
-  right_panels = cut(right_truss, depth: proud)
-  left_panels = mirror(right_panels, across: yz)
-  let usb_hi = 12.6 mm
-  sketch usb_truss on xz(out_y) {
-    ups = repeat(panel(0 mm, 13 mm, hip_lo, usb_hi), at: row(from: [-19.5 mm, 0], to: [19.5 mm, 0], count: 4))
-    downs = repeat(panel(0 mm, 13 mm, usb_hi, hip_lo), at: row(from: [-13 mm, 0], to: [13 mm, 0], count: 3))
-    outline = ups + downs
-  }
-  usb_panels = cut(usb_truss, depth: proud)
-  // Between the antennas, an X
-  sketch antenna_truss on xz(-out_y + proud) {
-    low = panel(0 mm, 16 mm, hip_lo, 10.4 mm)
-    left = round(offset(polygon([[-8 mm, hip_lo], [-8 mm, 18.7 mm], [0, 10.4 mm]]), -rib / 2), 0.5 mm)
-    high = panel(0 mm, 16 mm, 18.7 mm, 10.4 mm)
-    outline = low + high + left + mirror(left, across: y)
-  }
-  antenna_panels = cut(antenna_truss, depth: proud + 0.1 mm)
-
-  // why: these bevels turn each flat ceiling into a 45 degree slope, so it prints without drooping
-  let bevel = proud - 0.05 mm
-  let hip_top = hip_hi - rib / 2
-  right_bevels = chamfer(edges(near: [hip_x, -11 mm, hip_top]) + edges(near: [hip_x, 0, hip_top]) + edges(near: [hip_x, 11 mm, hip_top]), bevel, run_on: false)
-  left_bevels = chamfer(edges(near: [-hip_x, -11 mm, hip_top]) + edges(near: [-hip_x, 0, hip_top]) + edges(near: [-hip_x, 11 mm, hip_top]), bevel, run_on: false)
-  let usb_top = usb_hi - rib / 2
-  usb_bevels = chamfer(edges(near: [-13 mm, -out_y, usb_top]) + edges(near: [0, -out_y, usb_top]) + edges(near: [13 mm, -out_y, usb_top]), bevel, run_on: false)
-  antenna_bevel = chamfer(edges(near: [0, out_y, 18.7 mm - rib / 2]), bevel, run_on: false)
-
-  // The name on the back, read with the antennas up
-  sketch name_plan on hips.bottom { name = turn(text("LAPUTA", height: 8 mm, font: bold, at: [0, 24 mm], align: center), 180 deg) }
-  name = cut(name_plan, depth: letter_d)
-
-  // Holes for the printed screws, with the screw's own thread in them, a little larger all round
-  let core_d = screw.thread_d - 2 * screw.thread_h + 2 * screw.play
-  sketch screw_plan on xy(seam_z) { outline = repeat(circle(d: core_d), at: mirrored([screw_at], across: both)) }
-  screw_holes = cut(screw_plan, depth: 9.7 mm)
-  // A funnel at each mouth, so the screw starts straight
-  sketch lead_plan on xy(seam_z) { outline = repeat(circle(d: screw.thread_d + 2 * screw.play + 0.6 mm), at: mirrored([screw_at], across: both)) }
-  screw_leads = cut(lead_plan, depth: 1.1 mm, draft: 45 deg)
-  // why: the same pitch and depth as the printed screw. A steel M3 or M5 screw won't fit
-  thread_1 = thread(screw_holes.walls.near([screw_at[0] - core_d / 2, screw_at[1], seam_z - 5 mm]), pitch: screw.pitch, depth: screw.thread_h, angle: 90 deg, root: 0.15 mm)
-  thread_2 = thread(screw_holes.walls.near([-screw_at[0] + core_d / 2, screw_at[1], seam_z - 5 mm]), pitch: screw.pitch, depth: screw.thread_h, angle: 90 deg, root: 0.15 mm)
-  thread_3 = thread(screw_holes.walls.near([screw_at[0] - core_d / 2, -screw_at[1], seam_z - 5 mm]), pitch: screw.pitch, depth: screw.thread_h, angle: 90 deg, root: 0.15 mm)
-  thread_4 = thread(screw_holes.walls.near([-screw_at[0] + core_d / 2, -screw_at[1], seam_z - 5 mm]), pitch: screw.pitch, depth: screw.thread_h, angle: 90 deg, root: 0.15 mm)
+  tongues = extrude(tongue_plan, tongue_h + 0.2 mm)
 
   frame base_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
-  frame pack_seat = place(origin: [0, -pack_shift, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame pack_seat = place(origin: [0, -shell.pack_shift, shell.floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_seat = place(origin: [0, 0, split_z], z: [0, 0, 1], x: [1, 0, 0])
   frame board_seat = place(origin: [0, 0, board_z], z: [0, 0, 1], x: [1, 0, 0])
   frame lid_seat = place(origin: [0, 0, seam_z], z: [0, 0, 1], x: [1, 0, 0])
-  frame antenna_left = place(origin: [-sma_x, out_y, sma_z], z: [0, 1, 0], x: [1, 0, 0])
-  frame antenna_right = place(origin: [sma_x, out_y, sma_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame antenna_left = place(origin: [-shell.sma_x, out_y, sma_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame antenna_right = place(origin: [shell.sma_x, out_y, sma_z], z: [0, 1, 0], x: [1, 0, 0])
 }

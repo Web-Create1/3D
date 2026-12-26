@@ -10,7 +10,7 @@ The finished G-code is in `../sd-card/`. This folder has what you need to slice 
 | `slice_report.json` | Filament and time for each plate, and the body sliced other ways |
 | `toolpaths.png` | Four layers of `V6ALL.gcode`, drawn from the file |
 
-**In PrusaSlicer:** `File > Import > Import Config...`, first `cr5proh_base.ini`, then `abs_purple.ini`. Open a plate, slice and export. Leave supports off: the fins are part of the body.
+**In PrusaSlicer:** `File > Import > Import Config...`, first `cr5proh_base.ini`, then `abs_purple.ini`. Open a plate, slice and export. Leave supports off: no part needs them.
 
 **In Creality Print, Cura or Orca:** use `../print-ready-stl/` with the settings in the main README. Don't scale the parts again.
 

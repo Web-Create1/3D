@@ -1,9 +1,9 @@
 """Slice v6 for the Creality CR-5 Pro H, everything in purple ABS, with PrusaSlicer 2.7 (command line).
-Plates (print orientation, X/Y x1.007 for ABS shrink, no slicer supports: the body carries 7 snap-off fins):
+Plates (print orientation, X/Y x1.007 for ABS shrink, supports off: no part needs any):
   V6TEST   screw-fit test: 1 threaded corner, 1 piece of lid, 1 screw     (print this first)
-  V6ALL    body + lid + 6 screws, one print                               (4 screws needed, 2 spares)
+  V6ALL    body + battery cover + lid + 6 screws, one print               (4 screws needed, 2 spares)
   V6BODY   body alone
-  V6LID    lid + 6 screws
+  V6REST   battery cover + lid + 6 screws
 Writes sd-card/*.gcode, MMv6-sd-card.zip, gcode-cr5proh/plates/*.3mf, gcode-cr5proh/slice_report.json.
 With --study it also slices the body in other orientations and with 3 / 5 walls (numbers only), and adds them to the report.
 Run: python3 scripts/slice_v6.py [--study]   (after build8.py; needs prusa-slicer on PATH)"""
@@ -14,16 +14,15 @@ import numpy as np, trimesh
 V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); G = os.path.join(V6, 'gcode-cr5proh'); PL = os.path.join(G, 'plates'); SD = os.path.join(V6, 'sd-card'); PR = os.path.join(V6, 'print-ready-stl')
 for d in (PL, SD): os.makedirs(d, exist_ok=True)
 rd = lambda n: trimesh.load(os.path.join(PR, n))
-body, lid, screw = rd('V6-Body-with-fins-ABS-x1.007.stl'), rd('V6-Lid-ABS-x1.007.stl'), rd('V6-Screw-ABS-x1.007.stl')
+body, cover, lid, screw = rd('V6-Body-ABS-x1.007.stl'), rd('V6-BatteryCover-ABS-x1.007.stl'), rd('V6-Lid-ABS-x1.007.stl'), rd('V6-Screw-ABS-x1.007.stl')
 tcol, tlid = rd('V6-ScrewTest-Column-ABS-x1.007.stl'), rd('V6-ScrewTest-Lid-ABS-x1.007.stl')
 def place(m, x, y):
     m = m.copy(); m.apply_translation([x - m.bounds[0, 0], y - m.bounds[0, 1], -m.bounds[0, 2]]); return m
-screws = lambda x, y: [(f'screw{i+1}', place(screw, x, y + 12.0*i)) for i in range(6)]
 PLATES = {
     'V6TEST': [('column', place(tcol, 0, 0)), ('lidpiece', place(tlid, 20, 0)), ('screw1', place(screw, 40, 2))],
-    'V6ALL': [('body', place(body, 0, 0)), ('lid', place(lid, 72, 0))] + screws(145, 4),
+    'V6ALL': [('body', place(body, 0, 0)), ('lid', place(lid, 72, 0)), ('cover', place(cover, 144, 0))] + [(f'screw{i+1}', place(screw, 146 + 20.0*(i % 3), 60 + 12.0*(i//3))) for i in range(6)],
     'V6BODY': [('body', place(body, 0, 0))],
-    'V6LID': [('lid', place(lid, 0, 0))] + screws(73, 4),
+    'V6REST': [('lid', place(lid, 0, 0)), ('cover', place(cover, 72, 0))] + [(f'screw{i+1}', place(screw, 74 + 20.0*(i % 3), 60 + 12.0*(i//3))) for i in range(6)],
 }
 def write_3mf(path, objects, centre=(150.0, 112.5)):
     """PrusaSlicer 3MF, one object per part; parts keep their relative places and the plate is centred on the bed"""
@@ -66,12 +65,10 @@ if __name__ == '__main__':
     with ThreadPoolExecutor(4) as ex: rep['plates'] = dict(ex.map(plate, PLATES))
     for n, s in rep['plates'].items(): print(n, json.dumps(s))
     if '--study' in sys.argv:
-        sys.path.insert(0, HERE); import build8 as b8
-        plain = b8.kxy(b8.from_mf(b8.load('body.stl')), b8.ABS_K)
-        def rot(ax, deg): m = plain.copy(); m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(deg), ax, m.centroid)); return m
+        def rot(ax, deg): m = body.copy(); m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(deg), ax, m.centroid)); return m
         sup = ('--support-material', '--support-material-auto', '--support-material-style', 'organic', '--support-material-threshold', '40', '--support-material-contact-distance', '0.2', '--support-material-interface-layers', '2')
         c = rot([1, 0, 0], 45); c.apply_transform(trimesh.transformations.rotation_matrix(np.radians(35.26), [0, 1, 0], c.centroid))
-        jobs = [('floor_down_snap_off_fins (used)', body, ()), ('floor_down_slicer_supports', plain, sup), ('tilt45_about_width', rot([1, 0, 0], 45), sup), ('tilt45_about_length', rot([0, 1, 0], 45), sup), ('corner_down', c, sup), ('upside_down', rot([1, 0, 0], 180), sup),
+        jobs = [('floor_down (used)', body, ()), ('tilt45_about_width', rot([1, 0, 0], 45), sup), ('tilt45_about_length', rot([0, 1, 0], 45), sup), ('corner_down', c, sup), ('upside_down', rot([1, 0, 0], 180), sup),
                 ('floor_down_3_walls', body, ('--perimeters', '3')), ('floor_down_5_walls', body, ('--perimeters', '5')), ('floor_down_4_walls_30pct_infill', body, ('--fill-density', '30%'))]
         with ThreadPoolExecutor(4) as ex: rep['body_study'] = dict(ex.map(study, jobs))
         for n, s in rep['body_study'].items(): print(n, json.dumps(s))

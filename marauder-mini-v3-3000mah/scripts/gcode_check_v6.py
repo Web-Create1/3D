@@ -1,6 +1,6 @@
 """Check the v6 SD-card G-code for the Creality CR-5 Pro H before it goes on the card.
 Reads the G-code itself (not the slicer's summary): bed limits, start order, temperatures, fan, end, no supports, layers complete,
-part count on the plate, the bay floor's bridges resting on the snap-off fins, screws solid, zip identical.
+part count on the plate, no line laid in mid-air, zip identical.
 Writes versions/v6-capital-i/gcode_check.txt and gcode-cr5proh/toolpaths.png.
 Run: python3 scripts/gcode_check_v6.py   (after slice_v6.py; about 20 s)"""
 import os, re, json, zipfile, hashlib
@@ -15,10 +15,9 @@ from shapely.strtree import STRtree
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); SD = os.path.join(V6, 'sd-card'); G = os.path.join(V6, 'gcode-cr5proh')
 BED = (5, 295, 5, 220, 380)                                   # CR-5 Pro H usable XY and max Z
-EXPECT = {'V6TEST': 3, 'V6ALL': 8, 'V6BODY': 1, 'V6LID': 7}   # separate parts on each plate
-TOP = {'V6ALL': 21.15, 'V6BODY': 21.15, 'V6TEST': 11.0, 'V6LID': 4.25}     # tallest part, mm
+EXPECT = {'V6TEST': 3, 'V6ALL': 9, 'V6BODY': 1, 'V6REST': 8}   # separate parts on each plate
+TOP = {'V6ALL': 21.15, 'V6BODY': 21.15, 'V6TEST': 11.0, 'V6REST': 9.15}     # tallest part, mm
 NOZ, BEDT, FAN_MAX = {240, 245}, 100, 64
-BAY_Z = 12.2                                                  # first layer of the finger bay's floor
 
 def parse(path):
     """every extruding XY move after the purge line: x0, y0, x1, y1, z, type index, width, E"""
@@ -70,13 +69,12 @@ def one(name):
     a1, a5 = blobs(0.2), blobs(1.0)
     ck(len(a5) == n_parts, 'separate parts on the plate, counted at 1 mm', f'{len(a5)}; plastic on the bed {sum(a1):.0f} mm2, smallest part {min(a5):.0f} mm2')
     br = S[S[:, 5] == types.index('Skirt/Brim')]; ck(np.abs(br[:, 4] - 0.2).max() < 0.01 and len(br) > 50, 'brim on the first layer', f'{br[:, 7].sum():.0f} mm of filament')
-    # follow every continuous line of plastic: how far does it run with nothing under it? "Under it" = the layer below, or a snap-off fin 0.2 mm lower
+    # follow every continuous line of plastic: how far does it run with nothing under it?
     lay = {float(z): S[(np.abs(S[:, 4] - z) < 0.01) & solid] for z in zs}
     trees = {z: STRtree([LineString([q[:2], q[2:4]]) for q in s]) for z, s in lay.items()}
-    fl = float(zs[np.argmin(np.abs(zs - BAY_Z))]) if 'BODY' in name or 'ALL' in name else None
     lost, span, at = [], 0.0, None
     for k in range(1, len(zs)):
-        z, s = float(zs[k]), lay[float(zs[k])]; below = [trees[float(zs[k-1])]] + ([trees[float(zs[k-2])]] if z == fl else [])
+        z, s = float(zs[k]), lay[float(zs[k])]; below = [trees[float(zs[k-1])]]
         cut = np.r_[True, np.hypot(*(s[1:, :2] - s[:-1, 2:4]).T) > 0.01]; ln = np.hypot(*(s[:, 2:4] - s[:, :2]).T)
         m = np.maximum(1, np.ceil(ln / 0.4).astype(int)); idx = np.repeat(np.arange(len(s)), m); f = np.concatenate([(np.arange(q) + 0.5) / q for q in m])
         pts = points(s[idx, :2] + (s[idx, 2:4] - s[idx, :2]) * f[:, None]); ok = np.zeros(len(pts), bool)
@@ -87,12 +85,12 @@ def one(name):
             run = run + d[q] if last is not None and q == last + 1 and leg[q] == leg[last] else d[q]; last = q; free[path[q]] = free.get(path[q], 0) + d[q]
             if run > span: span, at = run, (z, round(float(pts[q].x), 1), round(float(pts[q].y), 1))
         tot = np.bincount(path, weights=d)
-        lost += [(z, round(float(v), 1)) for p, v in free.items() if v > tot[p] - 0.01 and v > 1.0]
-    ck(not lost, 'no line of plastic is laid with nothing at all under it', lost[:6] or 'none')
+        lost += [(z, round(float(v), 1), *np.round(np.array([pts[int(np.argmax(path == p))].x, pts[int(np.argmax(path == p))].y]), 1).tolist()) for p, v in free.items() if v > tot[p] - 0.01 and v > 1.0]
+    ck(not lost, 'no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y)', lost[:6] or 'none')
     ck(span <= 10, 'longest straight stretch with nothing under it (mm), an easy bridge up to 10', f'{span:.1f} at z, bed X, bed Y = {at}')
     r = json.load(open(os.path.join(G, 'slice_report.json')))['plates'][name]
     info = f"   filament {r['grams']} g ({r['metres']} m), print time {r['time']}"
-    pic = S[np.isin(np.round(S[:, 4], 1), [0.2, 6.0, 12.2, 20.0])] if name == 'V6ALL' else None
+    pic = S[np.isin(np.round(S[:, 4], 1), [0.2, 6.0, 12.4, 20.0])] if name == 'V6ALL' else None
     return name, out, info, pic, types
 
 if __name__ == '__main__':
@@ -104,7 +102,7 @@ if __name__ == '__main__':
         lines.append(info)
         if pic is not None:
             fig, axs = plt.subplots(2, 2, figsize=(13, 9.2)); col = {'External perimeter': '#5b2c96', 'Perimeter': '#9a68d6', 'Bridge infill': '#d9482b', 'Skirt/Brim': '#c9c4d2', 'Overhang perimeter': '#d9482b'}
-            for ax, (z, ttl) in zip(axs.flat, ((0.2, 'First layer with brim. LAPUTA reads mirrored here'), (6.0, '6 mm: ribs, thin skins and the battery room'), (12.2, '12.2 mm: the bay floor (red) bridges between 7 snap-off fins'), (20.0, '20 mm: board seats and threaded screw holes'))):
+            for ax, (z, ttl) in zip(axs.flat, ((0.2, 'First layer with brim. LAPUTA reads mirrored here'), (6.0, '6 mm: ribs, thin skins, battery room; the cover on the right'), (12.4, '12.4 mm: above the battery only the two ends go on, so it can drop in'), (20.0, '20 mm: board seats and threaded screw holes'))):
                 s = pic[np.abs(pic[:, 4] - z) < 0.06]; ax.add_collection(LineCollection([[q[:2], q[2:4]] for q in s], colors=[col.get(types[int(q[5])], '#e0a92f') for q in s], linewidths=1.1))
                 ax.set_aspect('equal'); ax.autoscale(); ax.set_title(ttl, fontsize=11); ax.set_xlabel('bed X (mm)'); ax.set_ylabel('bed Y (mm)')
             fig.suptitle('V6ALL.gcode, four layers read back from the file', fontsize=13); fig.tight_layout(); fig.savefig(os.path.join(G, 'toolpaths.png'), dpi=130)
@@ -115,7 +113,7 @@ if __name__ == '__main__':
         lines.append(f"{'PASS' if ok else 'FAIL'} MMv6-sd-card.zip holds exactly the 4 SD files, byte for byte: {z.namelist()}")
     st = json.load(open(os.path.join(G, 'slice_report.json'))).get('body_study')
     if st:
-        lines.append('\n== body sliced other ways (same ABS settings; tilted and upside-down rows need slicer supports) ==')
+        lines.append('\n== body sliced other ways (same ABS settings; tilted and upside-down rows with automatic supports) ==')
         for k, v in st.items(): lines.append(f"   {k:32s} {v['grams']:6.2f} g  support {v['support_g']:5.2f} g  {v['time']:>12s}  height {v['height_mm']:5.1f} mm  on the bed {v['bed_contact_mm2']:5.0f} mm2")
     lines.append(f'\nSUMMARY {npass} pass, {nfail} fail')
     open(os.path.join(V6, 'gcode_check.txt'), 'w').write('\n'.join(lines).lstrip() + '\n'); print('\n'.join(lines))

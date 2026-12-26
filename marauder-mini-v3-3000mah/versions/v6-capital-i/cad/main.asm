@@ -3,16 +3,19 @@ partdown 3
 // Redrawn from upload a02abe331faf
 assembly "Marauder Mini case, v6" {
   use body = part("body.part")
+  use cover = part("cover.part")
   use battery = part("battery.part")
   use board = part("board.part")
   use card = part("microsd.part")
-  use antenna = part("sma.part", copies: 2, panel: body.web + body.proud + 2.83 mm)
+  use antenna = part("sma.part", copies: 2, panel: 4.63 mm)
   use lid = part("lid.part")
   use screws = part("screw.part", copies: 4)
 
   joint body_place = fixed(world, body.base_frame, same_way: true)
   // The battery lies between its stops, 0.45 mm free at each end
   joint battery_place = fixed(body.pack_seat, battery.underside, same_way: true)
+  // The cover drops in over the battery, and the lid holds it down
+  joint cover_place = fixed(body.cover_seat, cover.seat, same_way: true)
   // The board drops onto the four pegs
   joint board_place = fixed(body.board_seat, board.underside, same_way: true)
   joint card_place = fixed(board.card_slot, card.outer_end, same_way: true)

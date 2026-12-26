@@ -1,0 +1,58 @@
+partdown 3
+part "Battery cover" {
+  material "ABS"
+  color "#7b4fc4"
+  made by print(walls: 4, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  use pack = part("battery.part")
+  use board = part("board.part")
+  use shell = part("shell.part")
+  use body = part("body.part")
+  param gap = 0.2 mm "Gap to the body, at each end"
+  param side_play = 0.15 mm "Gap each side of the tongue"
+  param bar = 2 mm "Width of the cross bars"
+  param bar_h = 2.4 mm "Height of the cross bars"
+
+  // The same heights as in the shell
+  let pack_top = shell.floor_t + pack.height
+  let split_z = pack_top + shell.top_gap
+  let board_z = pack_top + shell.under_board
+  let seam_z = board_z + board.thick
+
+  whole = import("shell.part")
+  // The waist, its shoulders and the finger bay: all that lies over the battery. It prints on its flat underside, with no supports
+  lower_part = cut(below: xy(split_z))
+  sketch ends_plan on xy(seam_z + 1 mm) {
+    all = rect(100 mm, 100 mm)
+    kept = polygon([[26.5 mm - gap, -29.35 mm + gap], [26.5 mm - gap, -27 mm + gap], [40 mm, -27 mm + gap], [40 mm, 23 mm - gap], [-40 mm, 23 mm - gap], [-40 mm, -27 mm + gap], [-26.5 mm + gap, -27 mm + gap], [-26.5 mm + gap, -29.35 mm + gap]])
+    outline = all - kept
+  }
+  ends = cut(ends_plan, depth: seam_z + 2 mm - split_z)
+  // The same 45 degree slopes as in the body, a gap away
+  let off = gap * sqrt(2)
+  sketch back_slope_plan on yz(41 mm) { outline = polygon([[body.slope_back - off - 0.2 mm, split_z - 0.2 mm], [body.slope_back - off + 5 mm, split_z + 5 mm], [body.slope_back - off + 5 mm, split_z - 0.2 mm]]) }
+  back_slope = cut(back_slope_plan, depth: 41 mm - 25.55 mm + gap)
+  sketch front_slope_plan on yz(41 mm) { outline = polygon([[body.slope_front + off + 0.2 mm, split_z - 0.2 mm], [body.slope_front + off - 5 mm, split_z + 5 mm], [body.slope_front + off - 5 mm, split_z - 0.2 mm]]) }
+  front_slope = cut(front_slope_plan, depth: 41 mm - 26.5 mm + gap)
+  other_slopes = mirror(back_slope + front_slope, across: yz)
+  // Two bars tie the sides together. The battery's wires come up between them
+  sketch bar_plan on xy(split_z) {
+    back = rect(50.7 mm, bar, center: [0, 23 mm - gap - bar / 2])
+    front = rect(50.7 mm, bar, center: [0, -29.35 mm + gap + bar / 2])
+    outline = back + front
+  }
+  bars = extrude(bar_plan, bar_h)
+  // Slots over the body's tongues. Short, so each slot's roof is an easy bridge
+  sketch groove_plan on xy(split_z + body.tongue_h + 0.2 mm) {
+    one = repeat(rect(body.tongue + 2 * side_play, body.tongue_l + 0.4 mm, center: [26.3 mm + body.tongue / 2, 0]), at: row(from: [0, -20 mm], to: [0, 16 mm], count: 3))
+    outline = one + mirror(one, across: y)
+  }
+  grooves = cut(groove_plan, depth: body.tongue_h + 0.4 mm)
+  // why: a layer lower than the seats in the body, so the board always rests on those four and can't rock
+  sketch ledge_plan on xy(board_z) { outline = rect(board.width + 0.9 mm, 60 mm) }
+  ledges = cut(ledge_plan, depth: 0.2 mm)
+
+  frame seat = place(origin: [0, 0, split_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, split_z], z: [0, 0, -1])
+}

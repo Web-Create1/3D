@@ -1,18 +1,19 @@
 == 1. meshes ==
 PASS body: watertight, one body: (True, 1)
+PASS battery cover: watertight, one body: (True, 1)
 PASS lid: watertight, one body: (True, 1)
 PASS printed screw: watertight, one body: (True, 1)
 PASS outer size W x L x H (mm): (np.float64(62.0), np.float64(76.86), np.float64(24.75))  -- v5 was 55.1 x 75.86 x 24.85. The ends are 62 wide, the waist 41 (top) and 56.1 (round the battery)
 
 == 2. battery: JCMK 3000 mAh, 51 x 51 x 10 mm ==
-PASS battery vs body / lid (mm3): (0.0, 0.0)
+PASS battery vs body / cover / lid (mm3): [0.0, 0.0, 0.0]
 PASS 0.4 mm clearance shell round the pack: +Z end (rib) (mm3): 0.0
 PASS 0.4 mm clearance shell round the pack: -Z end (rib) (mm3): 0.0
-PASS 0.4 mm clearance shell round the pack: top, under the bay floors (mm3): 0.0
+PASS 0.4 mm clearance shell round the pack: top, under the cover (mm3): 0.0
 PASS 0.4 mm clearance shell round the pack: sides, to the walls (mm3): 0.0
 PASS cavity width at Y=-2 (mm) for the 51.0 pack: [52.5, 52.5, 52.5, 52.5]
 PASS length between the end stops at X=22, Y=-5 (mm) for the 51.0 pack: 51.9
-PASS height: floor top / underside of the bay floors / gap over the 10.0 pack (mm): (-7.2, 3.4, 0.6)
+PASS height: floor top / underside of the cover / gap over the 10.0 pack (mm): (-7.2, np.float64(3.4), np.float64(0.6))
 
 == 3. ABS shrink (XY of the print = design X, Z) ==
    Every part is ABS and sliced at +0.7 % (typical ABS shrink in an enclosure). Rows: real shrink -> fit. The pack and the FR4 board do not shrink.
@@ -35,17 +36,18 @@ PASS seated screw vs case and lid (mm3): [0.0, 0.0, 0.0, 0.0]
 PASS the thread really holds: screw pulled up half a pitch without turning hits the thread (mm3): [7.6, 7.6, 7.6, 7.6]  -- v5 printed screws had 0.0 here: 2.9 mm thread in a 3.0 mm hole
 PASS head bears on the lid: pushed 0.15 mm deeper it presses on the countersink (mm3): [0.31, 0.31, 0.31, 0.31]
 PASS thread inside the case (mm / turns) and overlap of the threads across the radius (mm): (8.55, 4.8, 0.5)
-PASS plastic outside the thread at Y=4.6 (mm): [1.44, 1.44, 1.44, 1.44]
-PASS plastic outside the thread at Y=7.0 (mm): [1.44, 1.44, 1.44, 1.44]
-PASS plastic outside the thread at Y=10.0 (mm): [1.44, 1.44, 1.44, 1.44]
-PASS plastic outside the thread at Y=12.0 (mm): [1.44, 1.44, 1.44, 1.44]
+PASS plastic outside the thread at Y=4.6 (mm): [1.3, 1.44, 1.3, 1.44]
+PASS plastic outside the thread at Y=7.0 (mm): [1.3, 1.44, 1.3, 1.44]
+PASS plastic outside the thread at Y=10.0 (mm): [1.3, 1.44, 1.3, 1.44]
+PASS plastic outside the thread at Y=12.0 (mm): [1.3, 1.44, 1.3, 1.44]
 PASS screw holes are blind (solid at Y=2.6 under each): [True, True, True, True]
    hand estimate: core 11.9 mm2 at 20-30 MPa along the lines = 239-358 N per screw in tension; twisting it off takes about 0.14-0.20 N m, so drive by hand, snug only
 
 == 5. assembly ==
-PASS lid vs body (mm3): 0.0
-PASS PCB (2.2 holes) vs body / lid (mm3): (0.077, 0.0)
-PASS PCB support under it at Y=10.98 / lid face pressing on it (mm2): (102.1, 1343.8)
+PASS lid vs body and cover / cover vs body (mm3): (0.0, 0.0)
+PASS PCB (2.2 holes) vs body / cover / lid (mm3): [0.077, 0.0, 0.0]
+PASS PCB support under it at Y=10.98 / lid face pressing on it (mm2): (98.8, 1343.8)
+PASS screen: a 25.5 x 26.5 mm picture (1.44 inch), centred in the window, clears the rounded corners by (mm): 0.06  -- the size is typical for a 1.44 inch screen, not measured
 PASS PCB locating pegs (count, dia): [(16.51, -34.29, np.float64(1.89)), (-16.51, -34.29, np.float64(1.89)), (-16.51, 34.29, np.float64(1.89)), (16.51, 34.29, np.float64(1.89))]
 PASS SMA +14: thread/nut/rear vs body, battery, PCB, lid (mm3): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 PASS SMA +14: panel nut held against turning (nut turned 30 deg hits the pocket, mm3): 2.5
@@ -57,12 +59,21 @@ PASS right-wall pin hole Z=0.81: 1.2 mm pin path: 0.0
 PASS right-wall pin hole Z=7.42: 1.2 mm pin path: 0.0
 PASS right-wall pin hole Z=14.03: 1.2 mm pin path: 0.0
 
+== 6. can it be put together? every part goes in along a straight path, in this order ==
+PASS 1. SMA +14: connector pushed out through its port from inside (worst mm3, at mm from seated): (0.0, 20.0)
+PASS 1. SMA -14: connector pushed out through its port from inside (worst mm3, at mm from seated): (0.0, 20.0)
+PASS 2. battery lowered into the body: (0.0, 32.0)  -- every version from v4 to v5 fails this: 1300 to 1800 mm3 of plastic sits above the pack
+PASS 3. cover lowered over the battery: (0.0, 32.0)
+PASS 4. board, with its switch lever, lowered onto the pegs: (0.077, 0.0)  -- the 0.08 mm3 is the peg fit
+PASS 5. lid lowered on: (0.0, 32.0)
+PASS the way in for the battery (mm): 51.0 x 51.0 needed: (52.5, 51.9)  -- open all the way up
+PASS cover and body end level at the top, so the lid holds the cover down (mm): [np.float64(0.0)]
+
 == PRINT: body (floor down) ==
 PASS body: fits the CR-5 Pro H bed 290 x 215 x 380 (usable): (np.float64(62.43), np.float64(77.4), np.float64(21.15))
-PASS body: first-layer contact (mm2): 4147.7
+PASS body: first-layer contact (mm2): 4164.3
 PASS body: islands starting in mid-air (z, design xyz, area): none
-   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 19, total 397.6 mm2
-     z= 12.11  area= 261.04  size 6.6 x 43.6 mm  at design (x,y,z)=(-22.3, 3.5, 7.1)
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 15, total 134.6 mm2
      z=  0.71  area=  22.69  size 7.2 x 7.5 mm  at design (x,y,z)=(12.5, -7.9, -27.9)
      z=  0.71  area=  22.69  size 7.2 x 7.5 mm  at design (x,y,z)=(-18.0, -7.9, -27.9)
      z=  0.71  area=  22.30  size 6.1 x 7.5 mm  at design (x,y,z)=(-2.9, -7.9, -28.0)
@@ -72,12 +83,30 @@ PASS body: islands starting in mid-air (z, design xyz, area): none
      z= 19.91  area=   6.01  size 0.8 x 7.5 mm  at design (x,y,z)=(-0.1, 11.3, 37.8)
      z= 19.11  area=   1.88  size 1.0 x 1.9 mm  at design (x,y,z)=(14.4, 10.5, -32.8)
      z= 19.11  area=   1.88  size 1.0 x 1.9 mm  at design (x,y,z)=(-14.4, 10.5, -32.8)
+     z=  3.51  area=   1.69  size 1.7 x 1.7 mm  at design (x,y,z)=(-28.1, -5.1, 35.6)
 PASS body: walls thinner than 0.4 mm (dropped by the slicer): none
 PASS body: walls 0.4-0.8 mm (one extrusion line): 0 spots []
 
+== PRINT: cover (on its flat underside) ==
+PASS cover: fits the CR-5 Pro H bed 290 x 215 x 380 (usable): (np.float64(59.62), np.float64(52.31), np.float64(9.15))
+PASS cover: first-layer contact (mm2): 687.0
+PASS cover: islands starting in mid-air (z, design xyz, area): none
+   overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 9, total 19.7 mm2
+     z=  0.91  area=   2.97  size 0.5 x 5.8 mm  at design (x,y,z)=(26.9, 4.3, 20.1)
+     z=  0.91  area=   2.97  size 0.5 x 5.8 mm  at design (x,y,z)=(26.9, 4.3, 2.0)
+     z=  0.91  area=   2.97  size 0.5 x 5.8 mm  at design (x,y,z)=(26.9, 4.3, -16.1)
+     z=  0.91  area=   2.97  size 0.5 x 5.8 mm  at design (x,y,z)=(-26.9, 4.3, 20.1)
+     z=  0.91  area=   2.97  size 0.5 x 5.8 mm  at design (x,y,z)=(-26.9, 4.3, 2.0)
+     z=  0.91  area=   2.97  size 0.5 x 5.8 mm  at design (x,y,z)=(-26.9, 4.3, -16.1)
+     z=  8.11  area=   0.64  size 0.6 x 1.2 mm  at design (x,y,z)=(20.1, 11.5, 14.1)
+     z=  8.11  area=   0.64  size 0.6 x 1.2 mm  at design (x,y,z)=(20.1, 11.5, 7.5)
+     z=  8.11  area=   0.64  size 0.6 x 1.2 mm  at design (x,y,z)=(20.1, 11.5, 0.8)
+PASS cover: walls thinner than 0.4 mm (dropped by the slicer): none
+PASS cover: walls 0.4-0.8 mm (one extrusion line): 0 spots []
+
 == PRINT: lid (outer face down) ==
 PASS lid: fits the CR-5 Pro H bed 290 x 215 x 380 (usable): (np.float64(62.43), np.float64(77.4), np.float64(3.6))
-PASS lid: first-layer contact (mm2): 2356.8
+PASS lid: first-layer contact (mm2): 2359.9
 PASS lid: islands starting in mid-air (z, design xyz, area): none
    overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 8, total 57.1 mm2
      z=  0.51  area=  36.48  size 18.2 x 34.3 mm  at design (x,y,z)=(0.0, 15.6, 14.9)
@@ -93,28 +122,25 @@ WARN lid: walls 0.4-0.8 mm (one extrusion line): 11 spots [(np.float64(0.3), (-2
 
 == PRINT: screw (lying on its flat) ==
 PASS screw: fits the CR-5 Pro H bed 290 x 215 x 380 (usable): (np.float64(12.08), np.float64(7.45), np.float64(4.25))
-PASS screw: first-layer contact (mm2): 39.3
+PASS screw: first-layer contact (mm2): 40.7
 PASS screw: islands starting in mid-air (z, design xyz, area): none
    overhang regions > 0.4 mm2 beyond a 0.3 mm/layer step: 0, total 0.0 mm2
 PASS screw: walls thinner than 0.4 mm (dropped by the slicer): none
 PASS screw: walls 0.4-0.8 mm (one extrusion line): 0 spots []
-PASS body: the only large flat ceiling is the finger bay floor: [(261.04, (-22.3, 3.5, 7.1))]
-PASS longest free span between the snap-off fins (mm): 6.3  -- an easy bridge in ABS
-PASS snap-off fins touch the battery floor (mm3): 0.0  -- their stubs stay on the wall, not under the pack
-PASS fins: area to break at the wall, all 7 (mm2) / plastic (g): (18.2, 0.16)
+PASS no flat ceiling over 40 mm2 on any part, so no supports: none  -- the largest are the letters of LAPUTA and the edge of the screen pocket
 
 == ERGONOMICS (bare fingertip, PCB in place) ==
-PASS SD push-in (card tail X=-20.45) with 1 mm of nail: reachable poses: 9 of 100; elevations [60, 70, 80]  -- no pen or pick needed
+PASS SD push-in (card tail X=-20.45) with 1 mm of nail: reachable poses: 6 of 100; elevations [70, 80]  -- no pen or pick needed
 PASS SD push-in (card tail X=-20.45) with 0 mm of nail: reachable poses: 3 of 100; elevations [80]  -- flesh only, no nail
-PASS power switch: nail on the actuator at Z=15.6 (slide range 15.6..18.2): 11 of 200 poses; elevations [10, 20, 60, 70, 80]
-PASS power switch: nail on the actuator at Z=18.2 (slide range 15.6..18.2): 9 of 200 poses; elevations [10, 20, 60, 70, 80]
-   (reach sweep took 3 s)
+PASS power switch: nail on the actuator at Z=15.6 (slide range 15.6..18.2): 9 of 200 poses; elevations [20, 60, 70, 80]
+PASS power switch: nail on the actuator at Z=18.2 (slide range 15.6..18.2): 7 of 200 poses; elevations [20, 60, 70, 80]
+   (reach sweep took 2 s)
 PASS ejected card: clear above it to pull it out (solid mm3): 0.0
 PASS pin hole Z=0.81: 1.0 mm paperclip from 40 mm out: 0.0
 PASS pin hole Z=7.42: 1.0 mm paperclip from 40 mm out: 0.0
 PASS pin hole Z=14.03: 1.0 mm paperclip from 40 mm out: 0.0
 PASS SMA: two 10 mm antenna couplings vs case (mm3) / gap between them (mm): (0.0, 18.0)
 
-SUMMARY 64 pass, 1 warn, 0 fail of 65
+SUMMARY 76 pass, 1 warn, 0 fail of 77
 FAILS []
 WARNS ['lid: walls 0.4-0.8 mm (one extrusion line)']

@@ -1,15 +1,16 @@
 # Changelog
 ## v6-capital-i
+- **The battery now has a way in.** Above the 51 mm battery, v4 and both v5s narrow to about 38 mm, so it fits its place but can't get into it. **Don't print v4 or either v5 for the JCMK 3000 mAh battery.** In v6 everything over the battery is a separate cover that drops in after it, and the check moves every part in along its path
 - New shape: a capital I. 62 mm wide at the two ends, about 41 mm at the waist, 56 mm round the battery. 62.0 x 76.86 x 24.75 mm with the lid on
 - Truss ribs on the sides, ends and between the antennas (1.8 mm ribs, 0.95 mm skin). "LAPUTA" on the back, "GPS" and "WIFI" on the lid
-- All purple ABS, screws included. New printed screw (5.4 mm, 1.8 mm pitch, 12 mm) with matching threads in the case. v5-finger-bays-abs's printed M3 screws had no thread to grip: use steel M3 with v5
-- No slicer supports: 45 degree shoulders, brackets and port roofs, plus 7 snap-off fins (0.16 g) under the finger bay's floor
-- 29.9 g and 4 h 54 m for everything (v5: 32.2 g, 5 h 17 m)
-- Stress tested next to v5, closed case: lowest factor 2.61 bend, 3.29 sideways, 2.59 twist (v5: 1.67 at most, 1.72, 2.03), and it bends 3-12 % less. Estimates from a model, see `stress_test.txt`
+- All purple ABS, screws included. New printed screw (5.4 mm, 1.8 mm pitch, 12 mm, smooth neck through the lid) with matching threads in the case. v5-finger-bays-abs's printed M3 screws had no thread to grip
+- No supports on any part: 45 degree shoulders, brackets and port roofs, and the cover prints on its flat underside
+- 31.0 g and 5 h 08 m for everything (v5: 32.2 g, 5 h 17 m)
+- Stress model of the closed case, target 2: lowest factor 2.15 bend, 3.16 sideways, 2.14 twist. Estimates, see `stress_test.txt`
 - One finger bay on the left for the microSD card and power switch, with finger notches in the lid
 - V6TEST plate (22 minutes) proves the screw fit before the big print
 - Designed in Partdown, the text format of Claude's 3D Builds designer (`cad/`), exported to STEP and STL
-- Checks: `final_check_v6.py` 64 pass, 1 warning, 0 fail; `gcode_check_v6.py` 53/53
+- Checks: `final_check_v6.py` 76 pass, 1 warning, 0 fail; `gcode_check_v6.py` 53/53
 ## v5-finger-bays-abs
 - Body 3.7 mm taller, with the battery at Y -7.2..2.8. The left bay floor is lowered to Y 3.3..4.5 and the bay runs Z -13..26. The lid now stops at JCMK's edge along the bay. Result: a bare fingertip seats the microSD (5 of 100 poses with 1 mm of nail) and slides the switch (5–8 of 200 poses); no pen needed
 - SMA ports: v4's 0.28 mm slit is filled. Each bore, recess and hex nut pocket now has a 45° roof, so nothing starts printing in mid-air

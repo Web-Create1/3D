@@ -4,28 +4,27 @@ A new shape around the parts of v5: wide ends, a narrow waist, truss ribs on the
 
 ![preview](preview_v6.png)
 
-| | v6 | v5-finger-bays-abs |
-|---|---|---|
-| Size, lid on | 62.0 x 76.9 x 24.75 mm at the ends, about 41 mm wide at the waist | 55.1 x 75.9 x 24.85 mm |
-| Plastic for everything, 6 screws included | **29.9 g** | 32.2 g |
-| Print time (slicer estimate) | **4 h 54 m** | 5 h 17 m |
-| Supports | 0.16 g of snap-off fins | 4.4 g |
-| Printed screws | hold: matching threads in the case | nothing to grip, use steel M3 with v5 |
-| Stress test, lowest factor (bend / sideways / twist) | **2.61 / 3.29 / 2.59** | 1.67 at most / 1.72 / 2.03 |
+| | |
+|---|---|
+| Size, lid on | 62.0 x 76.9 x 24.75 mm at the ends, about 41 mm wide at the waist |
+| Printed parts | body, battery cover, lid, 4 screws (and 2 spares) |
+| Plastic | **31.0 g** for everything |
+| Print time (slicer estimate) | **5 h 08 m**, one plate |
+| Supports | none, on any part |
 
-> **If you still print v5:** its printed M3 screws are 2.9 mm thick in 3.0 mm holes, so they have no thread to hold. Use steel M3 x 12 flat-head screws with v5.
+> **Don't print v4 or either v5 for this battery.** In all three, the case narrows to about 38 mm above the 51 mm battery, so the battery fits its place but can't get into it. The older checks only looked at the battery in its final position. v6 has a separate battery cover for this, and its check now lowers every part in, step by step.
 
 ## Print it
 1. Print **`V6TEST`** first: 22 minutes, 1.6 g. It is one threaded corner, a piece of lid and one screw.
 2. Turn the screw into the corner by hand, through the piece of lid. It should go in smoothly, stop with its head level with the lid, and not pull out.
-3. If it does, print **`V6ALL`**: body, lid and 6 screws in one go (4 needed, 2 spare).
+3. If it does, print **`V6ALL`**: body, battery cover, lid and 6 screws in one go (4 needed, 2 spare).
 
 | File on the card | What it prints | ABS | Time |
 |---|---|---|---|
 | `V6TEST.gcode` | screw-fit test | 1.6 g | 22 m |
-| `V6ALL.gcode` | **everything** | 29.9 g | 4 h 54 m |
-| `V6BODY.gcode` | body alone | 21.4 g | 3 h 37 m |
-| `V6LID.gcode` | lid and 6 screws | 8.6 g | 1 h 18 m |
+| `V6ALL.gcode` | **everything** | 31.0 g | 5 h 08 m |
+| `V6BODY.gcode` | body alone | 19.5 g | 3 h 19 m |
+| `V6REST.gcode` | battery cover, lid and 6 screws | 11.7 g | 1 h 49 m |
 
 If the test screw is **too tight**, scale the screw to 98 % in Y and Z in your slicer. If it is **loose**, use 102 %. Leave X (its length) at 100 %, or the thread's pitch no longer matches. Then print the test again.
 
@@ -47,9 +46,9 @@ If the test screw is **too tight**, scale the screw to 98 % in Y and Z in your s
 | Bed | 100 °C |
 | Fan | off, up to 25 % on bridges and very short layers |
 | Layers and walls | 0.2 mm, 4 walls (0.45 mm lines), 4 top and 4 bottom layers |
-| Infill | 15 % gyroid. The body has no room for any: its walls are solid |
+| Infill | 15 % gyroid. The body hardly uses any: its walls are solid |
 | Brim | 4 mm |
-| Supports | off |
+| Supports | off. Leave them off |
 | Shrink | parts are already 0.7 % larger in X and Y. Don't scale them again |
 
 ### ABS checklist
@@ -63,11 +62,13 @@ If the test screw is **too tight**, scale the screw to 98 % in Y and Z in your s
 ## Put it together
 You need: the printed parts, the Marauder Mini v3 board, the JCMK 3000 mAh battery (51 x 51 x 10 mm), two SMA pigtails with nuts, two antennas, a small flat screwdriver.
 
-1. **Snap out the 7 fins** under the finger bay (left side, inside the body). Push each one sideways with pliers. **Then run a finger along that wall and cut or sand off every stub.** The battery is a soft pouch that sits 0.75 mm from it, and a sharp stub could pierce it.
-2. **Antenna pigtails.** Put one in each port. The hexagon pocket inside holds the nut still. With the screen facing you and the antennas up, left is **GPS** and right is **WIFI**, as marked on the lid.
-3. **Battery.** Lay it flat between the four low stops. It should drop in with no force. Don't use a swollen battery.
-4. **Board.** Plug in the battery and pigtails, then lower the board onto its four pegs.
-5. **Lid.** Put it on, start all four screws by hand, then turn them **snug, not tight**. They are plastic: by hand calculation one twists off at roughly 0.14-0.20 N m, about a firm two-finger turn.
+Everything goes in from the top, in this order. Run a finger round the battery room first and trim any sharp strings or blobs: the battery is a soft pouch.
+
+1. **Antenna pigtails.** Put one in each port. The hexagon pocket inside holds the nut still. With the screen facing you and the antennas up, left is **GPS** and right is **WIFI**, as marked on the lid.
+2. **Battery.** Lay it flat between the four low stops, wires toward the antennas, where there is room for them to come up. It should drop in with no force. Don't use a swollen battery.
+3. **Battery cover.** Lower it over the battery: the wide shelf goes on the left. The six slots in its underside sit over the six low tongues on the body. Check that no wire is caught under it.
+4. **Board.** Plug in the battery and pigtails, then lower the board onto its four pegs, over the cover.
+5. **Lid.** It holds the cover and board down. Start all four screws by hand, then turn them **snug, not tight**. They are plastic: by hand calculation one twists off at roughly 0.14-0.20 N m, about a firm two-finger turn.
 6. **Antennas.** Screw them on.
 
 The **microSD card** and **power switch** sit in the finger bay on the left, under two notches in the lid. The three holes on the right take a paperclip for the board's side buttons.
@@ -76,81 +77,83 @@ The **microSD card** and **power switch** sit in the finger bay on the left, und
 | You want to | Use |
 |---|---|
 | Print from the card | `MMv6-sd-card.zip`, or `sd-card/` |
-| Slice it yourself (Creality Print, Cura, Orca) | `print-ready-stl/`: right way up, already scaled for shrink, fins included. Supports **off** |
+| Slice it yourself (Creality Print, Cura, Orca) | `print-ready-stl/`: right way up, already scaled for shrink. Supports **off** |
 | Slice again in PrusaSlicer | `gcode-cr5proh/` |
 | Edit the design | `cad/*.step` in any CAD program. `cad/*.part` and `main.asm` are the source, for Claude's 3D Builds designer |
-| Use the plain shapes | `MarauderMiniv3-{Bottom,Top}-3000mAh-v6.stl`, `MarauderMiniv3-Screw-P5.4x1.8x12-v6.stl` (not scaled, no fins) |
+| Use the plain shapes | `MarauderMiniv3-{Bottom,BatteryCover,Top}-3000mAh-v6.stl`, `MarauderMiniv3-Screw-P5.4x1.8x12-v6.stl` (not scaled) |
 
 ![plates](plate_v6.png)
 
 ## Does everything fit?
 | Check | Result |
 |---|---|
+| Way in | pigtails, battery, cover, board and lid each go in along a straight path without touching |
 | Battery 51 x 51 x 10 mm | no overlap. **0.75 mm** free each side, **0.45 mm** each end, **0.6 mm** on top |
 | Battery with 0.4-1.0 % ABS shrink | 0.67-0.83 mm each side, 0.37-0.53 mm each end |
-| Board | on four pegs, held down by the lid |
+| Board | on four pegs in the body, held down by the lid |
 | Two SMA ports, 28 mm apart | thread and nut fit, the nut can't turn |
-| microSD card | slides in and out clear. A model fingertip reaches it in 9 of 100 positions (v5: 5) |
-| Power switch | reached in 9-11 of 200 positions (v5: 5-8) |
+| microSD card | slides in and out clear. A model fingertip reaches it in 6 of 100 positions |
+| Power switch | reached in 7 to 9 of 200 positions |
+| Screen | same 27 x 28 mm window as v1 to v5, now with rounded corners. A 25.5 x 26.5 mm picture still shows whole if it sits centred |
 | Printed screws | 4.8 turns engaged, no clash when seated. Pulled without turning, the threads block |
 
 Your battery fits if it is no bigger than about 51.7 x 51.7 x 10.4 mm. Measure it first.
 
 ## Strong for its weight
-The closed case was stress tested next to v5 with the same loads: about 4 kg down on one end, 4 kg sideways, and a 1 N m twist. The target, set beforehand, was a factor of 2: twice the load before a typical print breaks or buckles. Full figures: [`stress_test.txt`](stress_test.txt).
+The closed case was tested in a stress model with about 4 kg down on one end, 4 kg sideways, and a 1 N m twist. The target, set beforehand, was a factor of 2: twice the load before a typical print breaks or buckles. Body and lid hold together only through the four printed screws, as in the real case, so tighten all four. The battery cover, board and battery count for no help. Full figures: [`stress_test.txt`](stress_test.txt).
 
-| Load | v6 factor | v5 factor | v6 bends | v5 bends |
-|---|---|---|---|---|
-| Down on one end | **2.61** | 1.67 at most | 0.67 mm | 0.75 mm |
-| Sideways | **3.29** | 1.72 | 0.26 mm | 0.27 mm |
-| Twist | **2.59** | 2.03 | 0.37 mm | 0.42 mm |
+| Load | Lowest factor | Bends |
+|---|---|---|
+| Down on one end | **2.15** | 0.95 mm |
+| Sideways | **3.16** | 0.30 mm |
+| Twist | **2.14** | 0.48 mm |
 
 These are estimates from a computer model, not a test of a real print. They leave out drops, heat and repeated bending. Have someone qualified check the design before you rely on it for more than an ordinary handheld case.
 
-The tests showed that a narrow waist bends most at the corner where it meets the antenna end, so that is where the plastic went.
-
 **What saves plastic**
-- **Shape instead of supports.** The shoulders over the battery, the brackets and the port roofs all lean at 45 degrees, so they carry themselves. Seven thin fins (0.16 g) hold up the one flat ceiling.
+- **Shape instead of supports.** The shoulders, brackets and port roofs lean at 45 degrees, so they carry themselves. The cover prints on its flat underside, so the finger bay's floor starts on the bed.
 - **Ribs with a thin skin.** The sides are 0.95 mm skin with 1.8 mm ribs in a truss, like a row of small I-beams.
 - **A narrow top.** Only the battery needs 51 mm. The board above it needs 38, so the case narrows there.
-- **Walls, not infill.** Slicing the body with 3, 4 or 5 walls, or with 30 % infill, changes the weight by 0.2 g at most, because its walls are solid either way.
+- **Walls, not infill.** Slicing the body with 3, 4 or 5 walls, or with 30 % infill, changes its weight by 0.1 g at most, because its walls are solid either way.
 
 **What adds strength**
 - 1.75 mm shoulders
-- a curved bracket and a filled inner corner at the antenna end
-- rounded corners at the feet of the bay's rails and in the screen window
-- screws printed lying down, so the layers run along them
+- hips and waist that both flare out in a curve toward the antenna end, where the case bends most
+- 45 degree slopes where the ends rise from the hips, in place of a square step
+- rounded corners at the feet of the bay's rails and in the screen window (2.4 mm)
+- screws printed lying down, so the layers run along them, with a smooth, full-width neck where they cross the lid
 
 ### Which way up to print the body
 | Orientation | ABS | Supports | Time | On the bed |
 |---|---|---|---|---|
-| **Floor down, own fins (used)** | **21.4 g** | none | **3 h 37 m** | 4144 mm² |
-| Floor down, slicer supports | 22.4 g | 1.1 g | 3 h 57 m | 4144 mm² |
-| Tilted 45° on its length | 25.2 g | 4.4 g | 5 h 07 m | 17 mm² |
-| Tilted 45° on its width | 25.9 g | 5.0 g | 5 h 06 m | 75 mm² |
-| Standing on a corner | 28.3 g | 7.6 g | 5 h 50 m | 1 mm² |
-| Upside down | 25.1 g | 3.4 g | 4 h 40 m | 566 mm² |
+| **Floor down (used)** | 19.5 g | none | 3 h 19 m | 4161 mm² |
+| Upside down | 23.5 g | 3.7 g | 4 h 28 m | 433 mm² |
+| Tilted 45° on its length | 23.6 g | 4.4 g | 4 h 56 m | 18 mm² |
+| Tilted 45° on its width | 23.7 g | 4.5 g | 4 h 35 m | 75 mm² |
+| Standing on a corner | 25.9 g | 6.9 g | 5 h 27 m | 1 mm² |
 
 ## Changes from v5
 | Area | v5 | v6 |
 |---|---|---|
+| Battery | can't be put in | drops in from the top, under its own cover |
 | Shape | rounded box | capital I with truss ribs |
-| Lid screws | M3 x 12 | printed 5.4 mm screws, 1.8 mm pitch, with matching threads in the case. **Steel M3 screws don't fit** |
+| Lid screws | M3 x 12. The printed ones have no thread to grip | printed 5.4 mm screws, 1.8 mm pitch, with matching threads in the case. **Steel M3 screws don't fit** |
 | Finger bays | both sides | left side only, where the card and switch are |
-| Supports | slicer supports under two bay floors | 7 fins that are part of the body |
+| Supports | slicer supports under two bay floors | none |
 | Back | plain | LAPUTA |
 | Lid | plain | GPS and WIFI labels, finger notches over the card and switch |
 
 ## Checks
-- [`final_check.txt`](final_check.txt): 64 pass, 1 warning, 0 fail. The warning: 11 spots in the lid's first layers are one line wide, at the bevelled edge and around the lettering.
+- [`final_check.txt`](final_check.txt): 76 pass, 1 warning, 0 fail. It also moves every part in along its path, in order. The warning: 11 spots in the lid's first layers are one line wide, at the bevelled edge and around the lettering.
 - [`gcode_check.txt`](gcode_check.txt): 53 pass, 0 fail. It reads the files back: bed limits, temperatures, layers, part count, and that no line is laid in mid-air. `gcode-cr5proh/toolpaths.png` shows four layers.
-- PrusaSlicer still warns about "floating bridge anchors" on the body. That is the bay floor resting on the fins, and the check above followed those lines: the longest straight stretch with nothing under it anywhere is 8 mm.
-
+- PrusaSlicer warns about "long bridging extrusions" on the body. That is the 7.7 mm lintel over the USB-C opening, an easy bridge.
 ## Not verified until you print it
 - Nothing here has been printed yet. `V6TEST` is the first real proof.
 - How much *your* ABS shrinks, which is why you measure the lid.
-- Part heights on the underside of the board. There is 8.2 mm between battery and board.
+- Part heights on the underside of the board. There is 8.2 mm between battery and board, and 5.2 mm over the cover's two cross bars.
+- Where your battery's wires leave the pack. They need to face the antenna end.
 - Thread length of your SMA pigtails.
+- Your screen's picture size and position. 25.5 x 26.5 mm is typical for a 1.44 inch screen, not measured.
 - Finger reach comes from a model fingertip (16 x 12 mm, with 1 mm of nail).
 
 ## Build it again

@@ -1,14 +1,14 @@
 {
  "plates": {
   "V6TEST": {
-   "grams": 1.58,
+   "grams": 1.59,
    "metres": 0.63,
-   "time": "22m 16s",
+   "time": "22m 22s",
    "grams_by_type": {
     "Perimeter": 0.86,
     "External perimeter": 0.41,
     "Skirt/Brim": 0.13,
-    "Solid infill": 0.09,
+    "Solid infill": 0.1,
     "Custom": 0.08,
     "Top solid infill": 0.01,
     "Overhang perimeter": 0.0
@@ -26,23 +26,24 @@
    ]
   },
   "V6ALL": {
-   "grams": 29.85,
-   "metres": 11.93,
-   "time": "4h 54m 30s",
+   "grams": 31.04,
+   "metres": 12.41,
+   "time": "5h 7m 40s",
    "grams_by_type": {
-    "Perimeter": 11.2,
-    "Solid infill": 8.08,
-    "External perimeter": 7.03,
-    "Top solid infill": 1.35,
-    "Bridge infill": 0.84,
-    "Skirt/Brim": 0.75,
+    "Perimeter": 11.69,
+    "Solid infill": 8.33,
+    "External perimeter": 7.16,
+    "Top solid infill": 1.38,
+    "Skirt/Brim": 1.09,
+    "Bridge infill": 0.79,
     "Internal infill": 0.5,
     "Custom": 0.08,
-    "Overhang perimeter": 0.04
+    "Overhang perimeter": 0.02
    },
    "parts": [
     "body",
     "lid",
+    "cover",
     "screw1",
     "screw2",
     "screw3",
@@ -51,6 +52,7 @@
     "screw6"
    ],
    "slicer_notes": [
+    "65 => Searching support spots",
     "65 => Searching support spots",
     "65 => Searching support spots",
     "65 => Searching support spots",
@@ -65,18 +67,18 @@
    ]
   },
   "V6BODY": {
-   "grams": 21.36,
-   "metres": 8.54,
-   "time": "3h 36m 59s",
+   "grams": 19.46,
+   "metres": 7.78,
+   "time": "3h 18m 46s",
    "grams_by_type": {
-    "Perimeter": 8.03,
-    "Solid infill": 6.14,
-    "External perimeter": 5.61,
-    "Top solid infill": 0.94,
-    "Bridge infill": 0.27,
+    "Perimeter": 7.13,
+    "Solid infill": 6.11,
+    "External perimeter": 4.77,
+    "Top solid infill": 0.91,
     "Skirt/Brim": 0.25,
+    "Bridge infill": 0.2,
     "Custom": 0.08,
-    "Overhang perimeter": 0.03
+    "Overhang perimeter": 0.01
    },
    "parts": [
     "body"
@@ -88,23 +90,24 @@
     "Consider enabling supports."
    ]
   },
-  "V6LID": {
-   "grams": 8.57,
-   "metres": 3.43,
-   "time": "1h 17m 45s",
+  "V6REST": {
+   "grams": 11.67,
+   "metres": 4.66,
+   "time": "1h 48m 35s",
    "grams_by_type": {
-    "Perimeter": 3.16,
-    "Solid infill": 1.94,
-    "External perimeter": 1.41,
-    "Bridge infill": 0.57,
-    "Skirt/Brim": 0.5,
+    "Perimeter": 4.57,
+    "External perimeter": 2.39,
+    "Solid infill": 2.22,
+    "Skirt/Brim": 0.85,
+    "Bridge infill": 0.59,
     "Internal infill": 0.5,
-    "Top solid infill": 0.41,
+    "Top solid infill": 0.47,
     "Custom": 0.08,
-    "Overhang perimeter": 0.0
+    "Overhang perimeter": 0.01
    },
    "parts": [
     "lid",
+    "cover",
     "screw1",
     "screw2",
     "screw3",
@@ -120,81 +123,74 @@
     "65 => Searching support spots",
     "65 => Searching support spots",
     "65 => Searching support spots",
+    "65 => Searching support spots",
     "69 => Alert if supports needed"
    ]
   }
  },
  "body_study": {
-  "floor_down_snap_off_fins (used)": {
-   "grams": 21.36,
-   "metres": 8.54,
-   "time": "3h 37m 2s",
+  "floor_down (used)": {
+   "grams": 19.46,
+   "metres": 7.78,
+   "time": "3h 18m 43s",
    "height_mm": 21.1,
-   "bed_contact_mm2": 4144,
+   "bed_contact_mm2": 4161,
    "support_g": 0
   },
-  "floor_down_slicer_supports": {
-   "grams": 22.35,
-   "metres": 8.93,
-   "time": "3h 56m 59s",
-   "height_mm": 21.1,
-   "bed_contact_mm2": 4144,
-   "support_g": 1.13
-  },
   "tilt45_about_width": {
-   "grams": 25.88,
-   "metres": 10.35,
-   "time": "5h 6m 2s",
+   "grams": 23.66,
+   "metres": 9.46,
+   "time": "4h 35m 27s",
    "height_mm": 69.1,
    "bed_contact_mm2": 75,
-   "support_g": 5.01
+   "support_g": 4.48
   },
   "tilt45_about_length": {
-   "grams": 25.2,
-   "metres": 10.07,
-   "time": "5h 6m 58s",
+   "grams": 23.58,
+   "metres": 9.43,
+   "time": "4h 56m 14s",
    "height_mm": 58.5,
-   "bed_contact_mm2": 17,
-   "support_g": 4.36
+   "bed_contact_mm2": 18,
+   "support_g": 4.44
   },
   "corner_down": {
-   "grams": 28.3,
-   "metres": 11.31,
-   "time": "5h 49m 31s",
+   "grams": 25.9,
+   "metres": 10.35,
+   "time": "5h 26m 41s",
    "height_mm": 89.8,
    "bed_contact_mm2": 1,
-   "support_g": 7.59
+   "support_g": 6.88
   },
   "upside_down": {
-   "grams": 25.07,
-   "metres": 10.02,
-   "time": "4h 39m 49s",
+   "grams": 23.53,
+   "metres": 9.41,
+   "time": "4h 28m 28s",
    "height_mm": 21.1,
-   "bed_contact_mm2": 566,
-   "support_g": 3.38
+   "bed_contact_mm2": 433,
+   "support_g": 3.68
   },
   "floor_down_3_walls": {
-   "grams": 21.48,
-   "metres": 8.59,
-   "time": "3h 30m 59s",
+   "grams": 19.56,
+   "metres": 7.82,
+   "time": "3h 14m 8s",
    "height_mm": 21.1,
-   "bed_contact_mm2": 4144,
+   "bed_contact_mm2": 4161,
    "support_g": 0
   },
   "floor_down_5_walls": {
-   "grams": 21.28,
-   "metres": 8.51,
-   "time": "3h 33m 51s",
+   "grams": 19.38,
+   "metres": 7.75,
+   "time": "3h 15m 20s",
    "height_mm": 21.1,
-   "bed_contact_mm2": 4144,
+   "bed_contact_mm2": 4161,
    "support_g": 0
   },
   "floor_down_4_walls_30pct_infill": {
-   "grams": 21.36,
-   "metres": 8.54,
-   "time": "3h 37m 2s",
+   "grams": 19.46,
+   "metres": 7.78,
+   "time": "3h 18m 46s",
    "height_mm": 21.1,
-   "bed_contact_mm2": 4144,
+   "bed_contact_mm2": 4161,
    "support_g": 0
   }
  }

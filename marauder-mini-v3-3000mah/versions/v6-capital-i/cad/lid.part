@@ -6,13 +6,13 @@ part "Lid" {
   or made by print(process: "SLS"), material "PA12"
 
   use board = part("board.part")
-  use body = part("body.part")
+  use shell = part("shell.part")
   use screw = part("screw.part")
 
   param thick = 3.6 mm "Thickness"
   param window_w = 27 mm "Screen window, across"
   param window_l = 28 mm "Screen window, along"
-  param window_r = 1.5 mm "Screen window, corner rounding"
+  param window_r = 2.4 mm "Screen window, corner rounding"
   param window_y = 15.93 mm "Screen window, from the middle"
   param button_d = 5 mm "Button hole"
   param button_y = -14.83 mm "Button hole, from the middle"
@@ -21,14 +21,14 @@ part "Lid" {
   param head_sink = 0.15 mm "Screw heads, below the face"
 
   // The same capital I as the body's upper half
-  let end_x = body.end_x
-  let waist_x = body.waist_x
-  let in_y = board.length / 2 + body.board_gap - 0.5 mm
-  let out_y = in_y + body.web + body.proud
+  let end_x = shell.end_x
+  let waist_x = shell.waist_x
+  let in_y = board.length / 2 + shell.board_gap - 0.5 mm
+  let out_y = in_y + shell.web + shell.proud
   let screw_at = [end_x - 4.8 mm, out_y - 4.83 mm]
 
   sketch plate_plan on xy {
-    outline = polygon([[-end_x, -out_y], [end_x, -out_y], [end_x, -29.3 mm], [waist_x, -26 mm], [waist_x, body.flare_y], [body.flare_x, 26.6 mm], [end_x, 29.3 mm], [end_x, out_y], [-end_x, out_y], [-end_x, 29.3 mm], [-body.flare_x, 26.6 mm], [-waist_x, body.flare_y], [-waist_x, -26 mm], [-end_x, -29.3 mm]], corner: [4 mm, 4 mm, 1.6 mm, 3.5 mm, 10 mm, 6 mm, 1.6 mm, 4 mm, 4 mm, 1.6 mm, 6 mm, 10 mm, 3.5 mm, 1.6 mm])
+    outline = polygon([[-end_x, -out_y], [end_x, -out_y], [end_x, -29.3 mm], [waist_x, -26 mm], [waist_x, shell.flare_y], [shell.flare_x, 26.6 mm], [end_x, 29.3 mm], [end_x, out_y], [-end_x, out_y], [-end_x, 29.3 mm], [-shell.flare_x, 26.6 mm], [-waist_x, shell.flare_y], [-waist_x, -26 mm], [-end_x, -29.3 mm]], corner: [4 mm, 4 mm, 1.6 mm, 3.5 mm, 10 mm, 6 mm, 1.6 mm, 4 mm, 4 mm, 1.6 mm, 6 mm, 10 mm, 3.5 mm, 1.6 mm])
   }
   plate = extrude(plate_plan, thick)
   // A bevel all round the face, which lies on the print bed
@@ -75,8 +75,8 @@ part "Lid" {
 
   // Which antenna goes where
   sketch label_plan on plate.top {
-    gps = text("GPS", height: 4.2 mm, font: bold, at: [-body.sma_x, 32.6 mm], align: center)
-    wifi = text("WIFI", height: 4.2 mm, font: bold, at: [body.sma_x, 32.6 mm], align: center)
+    gps = text("GPS", height: 4.2 mm, font: bold, at: [-shell.sma_x, 32.6 mm], align: center)
+    wifi = text("WIFI", height: 4.2 mm, font: bold, at: [shell.sma_x, 32.6 mm], align: center)
   }
   labels = cut(label_plan, depth: 0.6 mm)
   // A shallow truss joint round the button, like the X between the antennas

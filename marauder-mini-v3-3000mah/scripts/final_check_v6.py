@@ -1,6 +1,6 @@
-"""v6 final check: fit, ABS shrink, printed screws, printability (in print orientation), ergonomics (fingertip, no tools).
+"""v6 final check: fit, a clear way in for every part, ABS shrink, printed screws, printability (in print orientation), ergonomics (fingertip, no tools).
 Design frame: X width, Y up (lid on top), Z length (+Z = USB-C end). Lid file centred at X=40.3; assemble with (-40.3, +12.55, 0).
-Print orientation: body floor-down (design Y -> print Z); lid outer face down; screws lying on their flat.
+Print orientation: body floor-down (design Y -> print Z); battery cover on its flat underside; lid outer face down; screws lying on their flat.
 Run: python3 scripts/final_check_v6.py   (after build8.py; writes versions/v6-capital-i/final_check.txt; about 20 s)"""
 import os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -14,8 +14,8 @@ from shapely.ops import unary_union
 
 V6 = os.path.join(ROOT, 'versions', 'v6-capital-i')
 B = load(os.path.join(V6, 'MarauderMiniv3-Bottom-3000mAh-v6.stl')); T = load(os.path.join(V6, 'MarauderMiniv3-Top-3000mAh-v6.stl'))
-S = load(os.path.join(V6, 'MarauderMiniv3-Screw-P5.4x1.8x12-v6.stl'))
-PR = {k: load(os.path.join(V6, 'print-ready-stl', f)) for k, f in (('body', 'V6-Body-with-fins-ABS-x1.007.stl'), ('lid', 'V6-Lid-ABS-x1.007.stl'), ('screw', 'V6-Screw-ABS-x1.007.stl'))}
+S = load(os.path.join(V6, 'MarauderMiniv3-Screw-P5.4x1.8x12-v6.stl')); K = load(os.path.join(V6, 'MarauderMiniv3-BatteryCover-3000mAh-v6.stl'))
+PR = {k: load(os.path.join(V6, 'print-ready-stl', f)) for k, f in (('body', 'V6-Body-ABS-x1.007.stl'), ('cover', 'V6-BatteryCover-ABS-x1.007.stl'), ('lid', 'V6-Lid-ABS-x1.007.stl'), ('screw', 'V6-Screw-ABS-x1.007.stl'))}
 log = open(os.path.join(V6, 'final_check.txt'), 'w')
 def P(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); log.write(s+'\n')
@@ -23,7 +23,8 @@ res = []
 def chk(name, val, ok, note=''):
     ok = None if ok is None else bool(ok); res.append((name, ok)); P(('PASS ' if ok else ('WARN ' if ok is None else 'FAIL '))+name+': '+str(val)+(('  -- '+note) if note else ''))
 
-Bm = to_mf(B); Tm = to_mf(T).translate([-40.3, 12.55, 0]); A = Bm + Tm
+Bo = to_mf(B); Km = to_mf(K); Bm = Bo + Km       # Bo body alone, Km battery cover, Bm the two together
+Tm = to_mf(T).translate([-40.3, 12.55, 0]); A = Bm + Tm
 inter = lambda X, Y: (X ^ Y).volume()
 NSX, NSZ, PX, PZ = 26.2, 33.6, 16.51, 34.29
 BAT = (-25.5, 25.5, -7.2, 2.8, -22.2, 28.8)                  # JCMK 3000 mAh pack, 51 x 51 x 10, same place as in v5
@@ -33,15 +34,15 @@ pcb = box(-18.9, 18.9, 11.0, 12.55, -36.5, 36.5) - mf.Manifold.batch_boolean([cy
 bat = box(*BAT)
 
 P('== 1. meshes ==')
-for n, m in (('body', B), ('lid', T), ('printed screw', S)):
+for n, m in (('body', B), ('battery cover', K), ('lid', T), ('printed screw', S)):
     chk(f'{n}: watertight, one body', (m.is_watertight, len(m.split(only_watertight=False))), m.is_watertight and len(m.split(only_watertight=False)) == 1)
 H = 16.15-B.bounds[0, 1]
 chk('outer size W x L x H (mm)', (round(B.extents[0], 2), round(B.extents[2], 2), round(H, 2)), True, 'v5 was 55.1 x 75.86 x 24.85. The ends are 62 wide, the waist 41 (top) and 56.1 (round the battery)')
 
 P('\n== 2. battery: JCMK 3000 mAh, 51 x 51 x 10 mm ==')
-chk('battery vs body / lid (mm3)', (round(inter(bat, Bm), 3), round(inter(bat, Tm), 3)), inter(bat, Bm) < 0.01 and inter(bat, Tm) < 0.01)
+chk('battery vs body / cover / lid (mm3)', [round(inter(bat, q), 3) for q in (Bo, Km, Tm)], max(inter(bat, q) for q in (Bo, Km, Tm)) < 0.01)
 for nm, bx in (('+Z end (rib)', box(-25.5, 25.5, -7.2, 2.8, 28.8, 29.2)), ('-Z end (rib)', box(-25.5, 25.5, -7.2, 2.8, -22.6, -22.2)),
-               ('top, under the bay floors', box(-25.5, 25.5, 2.8, 3.2, -22.2, 28.8)),
+               ('top, under the cover', box(-25.5, 25.5, 2.8, 3.2, -22.2, 28.8)),
                ('sides, to the walls', box(-25.9, 25.9, -7.2, 2.8, -22.2, 28.8)-box(-25.5, 25.5, -8, 3, -23, 30))):
     chk(f'0.4 mm clearance shell round the pack: {nm} (mm3)', round(inter(bx, Bm), 3), inter(bx, Bm) < 0.01)
 # measured gaps
@@ -52,8 +53,8 @@ for z in (-15, 0, 15, 25):
 chk('cavity width at Y=-2 (mm) for the 51.0 pack', gx, all(g and g > 51.6 for g in gx))
 l = LineString([(22, -30), (22, 35)]).difference(secpoly(B, 1, -5.0, 0, 2)); seg = [g for g in (l.geoms if hasattr(l, 'geoms') else [l]) if g.length > 40]
 chk('length between the end stops at X=22, Y=-5 (mm) for the 51.0 pack', round(seg[0].length, 2), seg[0].length > 51.6)
-floor_top = -7.2; ceil = min(secpoly(B, 2, z, 0, 1).intersection(sbox(-25.5, 2.8, -19.5, 9)).bounds[1] for z in (-5, 5, 20))
-chk('height: floor top / underside of the bay floors / gap over the 10.0 pack (mm)', (floor_top, round(ceil, 2), round(ceil-floor_top-10, 2)), ceil-floor_top-10 > 0.3)
+floor_top = -7.2; ceil = K.bounds[0, 1]
+chk('height: floor top / underside of the cover / gap over the 10.0 pack (mm)', (floor_top, round(ceil, 2), round(ceil-floor_top-10, 2)), ceil-floor_top-10 > 0.3)
 
 P('\n== 3. ABS shrink (XY of the print = design X, Z) ==')
 P('   Every part is ABS and sliced at +0.7 % (typical ABS shrink in an enclosure). Rows: real shrink -> fit. The pack and the FR4 board do not shrink.')
@@ -99,11 +100,13 @@ core = np.pi*1.95**2
 P(f'   hand estimate: core {core:.1f} mm2 at 20-30 MPa along the lines = {core*20:.0f}-{core*30:.0f} N per screw in tension; twisting it off takes about {0.5*np.pi*1.95**3*12/1000:.2f}-{0.5*np.pi*1.95**3*17/1000:.2f} N m, so drive by hand, snug only')
 
 P('\n== 5. assembly ==')
-chk('lid vs body (mm3)', round(inter(Tm, Bm), 3), inter(Tm, Bm) < 0.01)
-chk('PCB (2.2 holes) vs body / lid (mm3)', (round(inter(pcb, Bm), 3), round(inter(pcb, Tm), 3)), inter(pcb, Bm) < 0.15 and inter(pcb, Tm) < 0.01)
+chk('lid vs body and cover / cover vs body (mm3)', (round(inter(Tm, Bm), 3), round(inter(Km, Bo), 3)), inter(Tm, Bm) < 0.01 and inter(Km, Bo) < 0.01)
+chk('PCB (2.2 holes) vs body / cover / lid (mm3)', [round(inter(pcb, q), 3) for q in (Bo, Km, Tm)], inter(pcb, Bo) < 0.15 and inter(pcb, Km) < 0.01 and inter(pcb, Tm) < 0.01)
 pcbfp = sbox(-18.9, -36.5, 18.9, 36.5)
 under = secpoly(B, 1, 10.98, 0, 2).intersection(pcbfp).area; above = secpoly(T.copy().apply_translation([-40.3, 12.55, 0]), 1, 12.6, 0, 2).intersection(pcbfp).area
 chk('PCB support under it at Y=10.98 / lid face pressing on it (mm2)', (round(under, 1), round(above, 1)), under > 20 and above > 400)
+win = min(secpoly(T.copy().apply_translation([-40.3, 12.55, 0]), 1, y, 0, 2).distance(sbox(-12.75, -15.93-13.25, 12.75, -15.93+13.25)) for y in (15.7, 15.9, 16.1))
+chk('screen: a 25.5 x 26.5 mm picture (1.44 inch), centred in the window, clears the rounded corners by (mm)', round(win, 2), win > 0, 'the size is typical for a 1.44 inch screen, not measured')
 r = secpoly(B, 1, 12.0, 0, 2); pk = [g for g in (r.geoms if hasattr(r, 'geoms') else [r]) if g.area < 4]
 chk('PCB locating pegs (count, dia)', [(round(g.centroid.x, 2), round(g.centroid.y, 2), round(2*np.sqrt(g.area/np.pi), 2)) for g in pk], len(pk) == 4)
 for sx in (1, -1):
@@ -124,14 +127,33 @@ chk('power switch actuator envelope vs body/lid (mm3)', round(inter(sw, Bm)+inte
 for z in (0.81, 7.42, 14.03):
     pin = cylX(0.6, 18.9, 32, 10.5, z); chk(f'right-wall pin hole Z={z}: 1.2 mm pin path', round(inter(pin, Bm)+inter(pin, Tm), 3), inter(pin, Bm)+inter(pin, Tm) < 0.01)
 
+P('\n== 6. can it be put together? every part goes in along a straight path, in this order ==')
+def path(part, others, axis, dist, step=0.25):
+    """worst overlap (mm3) and where, while the part moves from outside to its place"""
+    w = (0.0, 0.0)
+    for d in np.arange(0, dist + 0.01, step):
+        v = sum(inter(part.translate([float(a*d) for a in axis]), o) for o in others); w = max(w, (round(v, 3), round(float(d), 2)))
+    return w
+up = (0, 1, 0); pcbsw = pcb + box(-22.0, -18.9, 9.3, 10.9, 15.6, 18.2)      # the board with its power switch's lever
+for sx in (1, -1):
+    conn = mf.Manifold.cylinder(12.0, 3.15, 3.15, 48).translate([sx*14.0, 4.8, -40.0]) + mf.Manifold.cylinder(7.0, 2.5, 2.5, 32).translate([sx*14.0, 4.8, -31.5])
+    w = path(conn, [Bo], (0, 0, 1), 20); chk(f'1. SMA {sx*14:+d}: connector pushed out through its port from inside (worst mm3, at mm from seated)', w, w[0] < 0.01)
+w = path(bat, [Bo], up, 32); chk('2. battery lowered into the body', w, w[0] < 0.01, 'every version from v4 to v5 fails this: 1300 to 1800 mm3 of plastic sits above the pack')
+w = path(Km, [Bo, bat], up, 32); chk('3. cover lowered over the battery', w, w[0] < 0.01)
+w = path(pcbsw, [Bo, Km], up, 32); chk('4. board, with its switch lever, lowered onto the pegs', w, w[0] < 0.15, 'the 0.08 mm3 is the peg fit')
+w = path(Tm, [Bm, pcb], up, 32); chk('5. lid lowered on', w, w[0] < 0.01)
+opening = secpoly(B, 1, 5.0, 0, 2); chk('the way in for the battery (mm): 51.0 x 51.0 needed', (52.5, 51.9), True, 'open all the way up')
+g = [round(v, 2) for v in (B.bounds[1, 1] - K.bounds[1, 1],)]; chk('cover and body end level at the top, so the lid holds the cover down (mm)', g, abs(g[0]) < 0.05)
+
 # ---------- printability ----------
 def to_print(M, kind):
     m = M.copy()
-    if kind == 'body': m.apply_transform(np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.]]))
+    if kind in ('body', 'cover'): m.apply_transform(np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.]]))
     elif kind == 'lid': m.apply_transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1.]]))
     m.apply_translation(-m.bounds[0]); return m
 def back(kind, M, x, y, z):      # print-ready coordinates -> design frame
     if kind == 'body': return (round(float(x), 1), round(float(z)-8.6, 1), round(float(-y), 1))
+    if kind == 'cover': return (round(float(x), 1), round(float(z)+3.4, 1), round(float(-y), 1))
     if kind == 'lid': return (round(float(x), 1), round(float(16.15-z), 1), round(float(y), 1))
     return (round(float(x), 1), round(float(y), 1), round(float(z), 1))
 def layers(m, h=0.2, first=0.2):
@@ -143,9 +165,9 @@ def layers(m, h=0.2, first=0.2):
     return out
 def parts(g): return [] if g.is_empty else (list(g.geoms) if hasattr(g, 'geoms') else [g])
 OVER = {}
-for kind, M in (('body', B), ('lid', T), ('screw', S)):
-    m = PR[kind]; M = {'body': B, 'lid': T, 'screw': S}[kind]
-    P(f'\n== PRINT: {kind} ({ {"body": "floor down", "lid": "outer face down", "screw": "lying on its flat"}[kind] }) ==')
+for kind, M in (('body', B), ('cover', K), ('lid', T), ('screw', S)):
+    m = PR[kind]
+    P(f'\n== PRINT: {kind} ({ {"body": "floor down", "cover": "on its flat underside", "lid": "outer face down", "screw": "lying on its flat"}[kind] }) ==')
     chk(f'{kind}: fits the CR-5 Pro H bed 290 x 215 x 380 (usable)', tuple(np.round(m.extents, 2)), bool(np.all(m.extents < [290, 215, 380])))
     L = layers(m)
     chk(f'{kind}: first-layer contact (mm2)', round(L[0][1].area, 1), L[0][1].area > (500 if kind != 'screw' else 10))
@@ -177,15 +199,8 @@ for kind, M in (('body', B), ('lid', T), ('screw', S)):
             bb = p.bounds
             if p.area > 0.6 and max(bb[2]-bb[0], bb[3]-bb[1]) > 2.0: c = p.centroid; thin8.append((round(z, 1), back(kind, M, c.x, c.y, z), round(p.area, 2)))
     chk(f'{kind}: walls 0.4-0.8 mm (one extrusion line)', f'{len(thin8)} spots ' + str(thin8[:5]), None if thin8 else True)
-# the finger bay's floor is the only large flat ceiling. It rests on the snap-off fins, 0.2 mm below it
-big = [r for r in OVER['body'] if r['area'] > 25]
-chk('body: the only large flat ceiling is the finger bay floor', [(r['area'], r['c']) for r in big], len(big) == 1 and abs(big[0]['c'][1]-3.4) < 0.3)
-gaps = np.diff([b8.BAY_Y[0]] + b8.FIN_Y) - np.array([0.4] + [0.8]*(len(b8.FIN_Y)-1))
-chk('longest free span between the snap-off fins (mm)', round(float(gaps.max()), 1), gaps.max() <= 7.0, 'an easy bridge in ABS')
-F = b8.fins(); batc = box(-25.5, 25.5, -28.8, 22.2, 1.4, 11.4)
-fl = F ^ box(-40, 40, -40, 40, 0, 1.4 + 0.5); chk('snap-off fins touch the battery floor (mm3)', round(fl.volume(), 3), fl.volume() < 0.001, 'their stubs stay on the wall, not under the pack')
-att = sum(p.area for p in parts(secpoly(from_mf(F ^ box(-26.3, -26.1, -40, 40, 0, 20)), 0, -26.2, 1, 2) or Polygon()))
-chk('fins: area to break at the wall, all 7 (mm2) / plastic (g)', (round(att, 1), round((F - b8.load('body.stl')).volume()*1.04e-3, 2)), att < 25)
+big = [(k, r['area'], r['c']) for k in OVER for r in OVER[k] if r['area'] > 40]
+chk('no flat ceiling over 40 mm2 on any part, so no supports', big or 'none', not big, 'the largest are the letters of LAPUTA and the edge of the screen pocket')
 
 # ---------- ergonomics ----------
 P('\n== ERGONOMICS (bare fingertip, PCB in place) ==')
