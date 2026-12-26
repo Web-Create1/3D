@@ -1,0 +1,39 @@
+partdown 3
+part "Printed lid screw" {
+  material "ABS"
+  color "#7b4fc4"
+  made by print(walls: 4, infill: 100)
+
+  param length = 12 mm "Length with the head"
+  param thread_d = 5.4 mm "Thread, outside"
+  param pitch = 1.8 mm "Thread pitch"
+  param thread_h = 0.75 mm "Thread depth"
+  param head_d = 7.4 mm "Head"
+  param head_edge = 0.4 mm "Straight edge of the head"
+  param flat_at = 1.85 mm "Flats, from the axis"
+  param play = 0.25 mm "Gap all round, in the case's thread"
+
+  let head_cone = (head_d - thread_d) / 2
+  let core_r = thread_d / 2 - thread_h
+
+  // The shank and its flat head, on one axis. The head's top is at 0
+  sketch half_section on xz {
+    half = polygon([[0, -length], [core_r - 0.2 mm, -length], [thread_d / 2, -length + thread_h + 0.2 mm], [thread_d / 2, -head_edge - head_cone], [head_d / 2, -head_edge], [head_d / 2, 0], [0, 0]])
+  }
+  screw = revolve(half_section, axis: y)
+  // why: a coarse 90 degree thread that a 0.4 mm nozzle can draw. The case has the same thread, so both must keep one pitch and depth
+  turns = thread(screw.side(half.edge[2]), pitch: pitch, depth: thread_h, angle: 90 deg, root: 0.15 mm)
+  // For a flat screwdriver, or a coin
+  sketch slot_plan on xy { slot = rect(1.2 mm, head_d + 1 mm) }
+  slot = cut(slot_plan, depth: 1.3 mm)
+  // Printed lying on this flat, so the plastic lines run along the shank and not across it
+  bed_flat = cut(above: xz(flat_at))
+  // Takes the knife edge off the thread's top, which would be too thin to print
+  crest = cut(below: xz(-2.4 mm))
+  // The same flat on the other side of the head, so it looks meant and grips with pliers
+  sketch top_flat_plan on xy(1 mm) { beyond = rect(head_d + 2 mm, 4 mm, center: [0, flat_at + 2 mm]) }
+  top_flat = cut(top_flat_plan, depth: 1 mm + head_edge + head_cone)
+
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -flat_at, -length / 2], z: [0, -1, 0])
+}

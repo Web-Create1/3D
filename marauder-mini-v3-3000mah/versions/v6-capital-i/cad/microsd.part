@@ -1,0 +1,12 @@
+partdown 3
+part "microSD card" {
+  material "Card plastic" (density: 1800 kg/m3)
+  color "#b3261e"
+  bought
+
+  // The seated card, which a fingertip has to reach from the left bay
+  sketch card_plan on xy { outline = rect(15 mm, 11 mm, center: [7.5 mm, 0], corner: 0.8 mm) }
+  card = extrude(card_plan, 1 mm)
+
+  frame outer_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

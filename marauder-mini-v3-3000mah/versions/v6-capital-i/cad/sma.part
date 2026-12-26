@@ -1,0 +1,24 @@
+partdown 3
+part "SMA antenna connector" {
+  material "360 brass"
+  color "#d4a93a"
+  bought
+
+  param thread_d = 6.3 mm "Thread, outside"
+  param nut_af = 7.93 mm "Nut, across flats"
+  param nut_t = 2 mm "Nut thickness"
+  param panel = 4.13 mm "Panel between the nut and the outside"
+  param rear_l = 7 mm "Body behind the nut"
+
+  // The threaded barrel, drawn without its thread. Z points out of the case
+  sketch barrel_plan on xy(-9.93 mm) { outline = circle(d: thread_d) }
+  barrel = extrude(barrel_plan, 12 mm)
+  // The nut that sits in the case's hex pocket, points to the left and right
+  sketch nut_plan on xy(-panel) { outline = ngon(6, across: nut_af) }
+  nut = extrude(nut_plan, nut_t, down: true)
+  // rough: the crimp body behind the nut, the longest that the case was checked for
+  sketch rear_plan on xy(-panel - nut_t - 0.3 mm) { outline = circle(d: 5 mm) }
+  rear = extrude(rear_plan, rear_l, down: true)
+
+  frame outside_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

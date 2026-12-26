@@ -1,0 +1,16 @@
+partdown 3
+part "JCMK 3000 mAh battery" {
+  material "LiPo pack" (density: 2100 kg/m3)
+  color "#c9a227"
+  bought
+
+  param width = 51 mm "Width of the pack"
+  param length = 51 mm "Length of the pack"
+  param height = 10 mm "Thickness of the pack"
+
+  // The flat pack that the whole case is built around
+  sketch pack_plan on xy { outline = rect(width, length, corner: 0.5 mm) }
+  pack = extrude(pack_plan, height)
+
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
