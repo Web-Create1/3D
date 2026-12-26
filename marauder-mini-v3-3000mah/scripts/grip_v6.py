@@ -5,6 +5,8 @@ Why (V6TEST, 2026-12-26): the parts got knocked, then the threaded column snappe
 3. slow: no layer above the first takes less than 30 s (ABS), so it can set before the next one lands. Never under 10 mm/s.
 4. test plate: the column was cut out of the case with a loose sliver of outer wall beside it, 0.4 mm thick. That is left out, and the column is
    printed twice, 20 mm apart, so each one rests while the other prints.
+5. no cooling fan (ABS): the slicer turned it on for layers under 15 s, in V6TEST from layer 20 to the top, and the column snapped at about layer 20.
+   With 30 s a layer it is not needed. It stays at 25 % on the bridge lines only.
 Every other line of plastic stays as sliced. check() proves it."""
 import math, re
 from collections import Counter
@@ -12,7 +14,7 @@ import numpy as np
 from contourpy import contour_generator
 from scipy import ndimage as nd
 
-W, H, BRIM, HOP, TMIN, DX = 0.5, 0.2, 8.0, 0.4, 30.0, -20.0          # brim line, layer, brim width, hop, shortest layer (s), second column
+W, H, BRIM, HOP, TMIN, DX, BRIDGE = 0.5, 0.2, 8.0, 0.4, 30.0, -20.0, 63.75   # brim line, layer, brim width, hop, shortest layer (s), second column, bridge fan (25 %)
 STEP = W - H * (1 - math.pi / 4); FLOW = ((W - H) * H + math.pi * H * H / 4) / (math.pi * 1.75 ** 2 / 4)
 BLADE, COLUMN = 124.9, 137.0                                          # test plate: all plastic left of this X is the sliver, or the column
 XY = re.compile(r'G1 X(-?[\d.]+) Y(-?[\d.]+)(?: E(-?[\d.]+))?(?: F(\d+))?$')
@@ -135,6 +137,7 @@ def grip(L, test, slow):
     for i in range(len(L) - 4, 1, -1):                                # some layers start with a slide and no lift: lift there too
         if L[i - 2] == ';AFTER_LAYER_CHANGE' and XY.match(L[i]): assert L[i + 1:i + 3] == [f'G1 Z{L[i - 1][1:]}'.replace('Z0.', 'Z.'), 'G1 E3 F2400']; L.insert(i, f'G1 Z{num(float(L[i - 1][1:]) + .2)}')
     if test: L = test_plate(L)
+    if slow: L = [l for l in L if not (m := re.fullmatch(r'M106 S([\d.]+)', l)) or float(m[1]) in (0, BRIDGE)]
     L = L[:a + 1] + brim_code(brim([m[1:5] for m in moves(L) if m[0] == 1 and lays(m)]), feed) + L[a + 1:]
     at = [i for i, l in enumerate(L) if l == ';LAYER_CHANGE'] + [L.index('; CR-5 Pro H end')]; M = moves(L); by = {}
     for m in M: by.setdefault(m[0], []).append(m)
@@ -147,7 +150,7 @@ def grip(L, test, slow):
         for q in range(i, j):
             if L[q].split(' F')[0] == up: L[q] = L[q].replace(up, f'G1 Z{num(z + HOP)}')
             elif cap and (m := re.fullmatch(r'G1 F(\d+)', L[q])) and L[q - 1] != ';WIPE_START': L[q] = f'G1 F{min(int(m[1]), cap)}'
-    note = {'brim_width': '8', 'brim_separation': '0', 'skirts': '0', 'retract_lift': '0.4'} | ({'slowdown_below_layer_time': '30'} if slow else {})
+    note = {'brim_width': '8', 'brim_separation': '0', 'skirts': '0', 'retract_lift': '0.4'} | ({'slowdown_below_layer_time': '30', 'max_fan_speed': '0'} if slow else {})
     return [f'; {m[1]} = {note[m[1]]}' if (m := re.match(r'; (\w+) = ', l)) and m[1] in note else l for l in L]
 
 def check(A, B, test, slow):

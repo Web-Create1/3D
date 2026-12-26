@@ -5,7 +5,7 @@ The finished G-code is in `../sd-card/` (ABS) and `../sd-card-pla/` (PLA). This 
 | File | What it is |
 |---|---|
 | `cr5proh_base.ini` | Printer and print settings: 0.2 mm layers, 4 walls, 4 top and bottom layers, 15 % gyroid, **supports off** |
-| `abs_purple.ini` | ABS: 235 °C, bed 100 °C, first layer 10 mm/s, fan 0-25 %, 8 mm brim touching the parts, at least 30 s a layer |
+| `abs_purple.ini` | ABS: 235 °C, bed 100 °C, first layer 10 mm/s, fan off except 25 % on bridges, 8 mm brim touching the parts, at least 30 s a layer |
 | `pla.ini` | PLA: 210/205 °C, bed 60 °C, fan 100 % from the second layer, 3 mm brim |
 | `plates/*.3mf` | The 4 plates, already the right way up and scaled for shrink |
 | `plates-pla/*.3mf` | The same 4 plates, scaled for PLA |

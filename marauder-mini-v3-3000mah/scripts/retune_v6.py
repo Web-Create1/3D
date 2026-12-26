@@ -3,13 +3,13 @@ ABS: nozzle 235 C (was 245/240), bed 100 C under every line of plastic, first la
 150 with the bed held hot (2026-12-26), so the start code in abs_purple.ini rests the bed heater while the nozzle climbs, then waits for bed 100 again.
 The nozzle climbs in steps with a 1 mm lift after each, because the printer saves its place in BIN on the card at every lift: BIN then shows how hot it got.
 No G4 pauses: a 5 min heat soak looked like a frozen printer at bed 110 / nozzle 150 and was taken out (2026-12-26).
-PLA: the warm-up waits at the full 60 C (was 57). The same values are in abs_purple.ini and cr5proh_base.ini for the next slice.
+PLA: the warm-up waits at the full 60 C (was 57), with the part fan turned off first. The same values are in abs_purple.ini and cr5proh_base.ini for the next slice.
 Always starts from the files as sliced (commit BASE), so it can be run again. After a new slice it is not needed: the .ini files have the values (but not the second test column).
-Then, ABS only, grip_v6.py adds a wide brim that touches the parts, higher lifts, 30 s for each small layer and a second test column (why: see there).
+Then, ABS only, grip_v6.py adds a wide brim that touches the parts, higher lifts, 30 s for each small layer, no cooling fan and a second test column (why: see there).
 Writes sd-card/, sd-card-pla/, both zips and gcode_retune_check.txt.   Run: python scripts/retune_v6.py   (about 1 min, needs numpy, scipy, contourpy)"""
 import os, re, subprocess, zipfile
 from concurrent.futures import ProcessPoolExecutor
-from grip_v6 import grip, check
+from grip_v6 import grip, check, BRIDGE
 HERE = os.path.dirname(os.path.abspath(__file__)); V6 = os.path.join(os.path.dirname(HERE), 'versions', 'v6-capital-i')
 BASE = '96d0c2a'
 WAIT = ' ; wait for the bed (3 C under target so a 100 C bed never stalls)'
@@ -28,7 +28,8 @@ def retune(L, abs_):
         if l == ';LAYER_CHANGE': layer += 1
         if l.startswith('; start_gcode = '): l = '; start_gcode = ' + ini('abs_purple.ini' if abs_ else 'cr5proh_base.ini', 'start_gcode')
         elif not abs_:
-            if l == 'M190 S57' + WAIT: l = 'M190 S60 ; wait for the bed at its full temperature'
+            if l == '; CR-5 Pro H start': out.append(l); l = 'M107 ; part fan off'
+            elif l == 'M190 S57' + WAIT: l = 'M190 S60 ; wait for the bed at its full temperature'
         elif l == 'M104 S240 ; set temperature': l = 'M104 S235 ; set temperature'
         elif l == '; first_layer_temperature = 245': l = '; first_layer_temperature = 235'
         elif l == '; temperature = 240': l = '; temperature = 235'
@@ -86,7 +87,7 @@ def one(job):
     if abs_:
         was, new = new, grip(new, n == 'V6TEST.gcode', True); r, dt, _ = check(was, new, n == 'V6TEST.gcode', True); res += r; more += dt; c = replay(new)
         ck({h[1:3] for h in c[1]} == {(235.0, 100.0)} and c[2] == b[2] and c[3] == c[4] == 0 and new[-2:] == old[-2:], 'after the brim and speed changes: same start, still nozzle 235 / bed 100 at every line, heaters end at 0')
-        ck({(h[0], h[3]) for h in c[1]} == {(h[0], h[3]) for h in b[1]}, 'after the brim and speed changes: fan is the same on every layer')
+        on = lambda r: {h[0] for h in r[1] if h[3] == BRIDGE}; ck({h[3] for h in c[1]} <= {0.0, BRIDGE} and on(c) == on(b), f'fan is off, except 25 % on the bridges of {len(on(c))} layers (sliced file: also on {len({h[0] for h in b[1] if h[3]} - on(b))} layers for cooling)')
     data = '\n'.join(new).encode('ascii'); open(os.path.join(V6, d, n), 'wb').write(data)
     return n, res, more, len(data)
 
@@ -96,7 +97,6 @@ if __name__ == '__main__':
     for n, res, more, size in R: lines += [f'\n== {n} ({size} bytes, about {more:.0f} min longer) ==' if more else f'\n== {n} ({size} bytes, same print time) =='] + [f"{'PASS' if ok else 'FAIL'} {m}" for ok, m in res]
     for d, zn in (('sd-card', 'MMv6-sd-card.zip'), ('sd-card-pla', 'MMv6-sd-card-PLA.zip')):
         with zipfile.ZipFile(os.path.join(V6, zn), 'w', zipfile.ZIP_DEFLATED) as z:
-            for q, n in JOBS:
-                if q == d: z.write(os.path.join(V6, d, n), n)
+            for n in sorted(os.listdir(os.path.join(V6, d))): z.write(os.path.join(V6, d, n), n)
     bad = sum(not ok for r in R for ok, _ in r[1]); lines.append(f'\nSUMMARY {sum(len(r[1]) for r in R) - bad} pass, {bad} fail')
     open(os.path.join(V6, 'gcode_retune_check.txt'), 'w', newline='\n').write('\n'.join(lines) + '\n'); print('\n'.join(lines)); raise SystemExit(bool(bad))

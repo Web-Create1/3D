@@ -1,0 +1,19 @@
+scripts/tune_abs.py: V6TUNE.gcode, 141 layers, 28.2 mm tall, about 103 min plus warm-up, 4.5 m of filament
+PASS same start as the other ABS files: fan off first, bed 100, probe, nozzle up in steps, bed back to 100, no pauses
+PASS nozzle at every line: 235 for the first layers, then 240 from Z 0.6, 245 from Z 1.4, 245 from Z 7.8, 240 from Z 11.0, 235 from Z 14.2, 230 from Z 17.4, 225 from Z 20.6; bed 100, fan off
+PASS nozzle target moves 5 C at a time and never goes above 245
+PASS both heaters end at 0
+PASS only the patch marked -1 runs at 0.1 mm, everything else at its layer height; the nozzle never goes under 0.1
+PASS filament is pushed back in full before every line, and pulled back for every move over 1 mm
+PASS all 575 moves over 1 mm clear the layer by 0.4 mm
+PASS no layer takes less than 30 s; the tested layers take 30 to 33 s
+PASS lines run at 10 to 40 mm/s, the first layer at 10
+PASS all plastic is on the bed: X 95 to 210, Y 31 to 144
+PASS every layer matches the drawing: 0.00 mm2 outside it, at most 0.01 mm2 of it empty
+PASS every line rests on the layer below
+PASS plastic in the parts is 100.0% of the drawing
+PASS every tested layer feels the same pull: 0.71 MPa for each newton at the edge (1 kg on a kitchen scale = 7.0 MPa)
+PASS the brim joins the three fins and the box
+PASS plain G-code, no pauses, nothing that changes printer settings
+
+SUMMARY 16 pass, 0 fail

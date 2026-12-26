@@ -17,16 +17,47 @@ A new shape around the parts of v5: wide ends, a narrow waist, truss ribs on the
 > **Printing in PLA?** Use the `PLA-...` files and see [PLA version](#pla-version). The steps and settings just below are for ABS.
 
 ## Print it
-1. Print **`V6TEST`** first: about 45 minutes, 2.7 g. It is one threaded corner (printed twice), a piece of lid and one screw, all on one wide brim. Set the [Z-axis compensation](#what-to-set-on-the-printer) before you start.
-2. Turn the screw into the corner by hand, through the piece of lid. It should go in smoothly, stop with its head level with the lid, and not pull out.
-3. If it does, print **`V6ALL`**: body, battery cover, lid and 6 screws in one go (4 needed, 2 spare).
+1. Print **`V6TUNE`** first: about 1 h 45 m, 11 g. It tests the filament and the nozzle height, not the case. Read it with the [table below](#read-the-filament-test).
+2. Then print **`V6TEST`**: about 45 minutes, 2.7 g. It is one threaded corner (printed twice), a piece of lid and one screw, all on one wide brim. Set the [Z-axis compensation](#what-to-set-on-the-printer) before you start.
+3. Turn the screw into the corner by hand, through the piece of lid. It should go in smoothly, stop with its head level with the lid, and not pull out.
+4. If it does, print **`V6ALL`**: body, battery cover, lid and 6 screws in one go (4 needed, 2 spare).
 
 | File on the card | What it prints | ABS | Time |
 |---|---|---|---|
+| `V6TUNE.gcode` | **filament test, print this first** | 11 g | 1 h 45 m |
 | `V6TEST.gcode` | screw-fit test | 2.7 g | 42 m |
 | `V6ALL.gcode` | **everything** | 31.8 g | 5 h 50 m |
 | `V6BODY.gcode` | body alone | 19.7 g | 3 h 37 m |
 | `V6REST.gcode` | battery cover, lid and 6 screws | 12.3 g | 2 h 18 m |
+
+### Read the filament test
+`V6TUNE` prints two flat patches, three fins and an open box. The first layer takes about 20 minutes: the patches come first, so look at them while the brim prints.
+
+| Look at | What you see | What to do |
+|---|---|---|
+| Patches `0` and `-1` (`-1` is printed 0.1 mm lower) | `0` is flat and its lines touch, `-1` is thin or rough | Height is right. Leave Z alone |
+| | `0` has round lines with gaps, `-1` is flat | Press `Z-` once, during the brim |
+| | both are round, loose lines | Stop. Set the height with paper again |
+| | `0` scrapes the glass | Stop before `-1` starts, press `+Z` once, start again |
+| | `0` is thin or rough, `-1` has almost no plastic | Press `+Z` once |
+| Strings between the fins | fewest strings at one height | That is the cleanest temperature. From the foot up, 3.2 mm each: 245, 240, 235, 230, 225 °C |
+| Snap the three fins | Hold the foot, push the narrow edge down on a kitchen scale, read the peak. **Wear glasses** | The height where it breaks is the weakest temperature. Every tested layer feels the same pull: 1 kg = 7 MPa |
+| | all three snap under 1.5 kg | Temperature is not the cause. Dry the filament, and check the box wall |
+| | they hold past 3 kg | Joints are good. Keep 235 °C |
+| Box wall | 0.8 to 0.9 mm with a caliper | Right amount of plastic. Under 0.75 mm: too little comes out |
+| Height of a fin | 28 mm | Much taller: the nozzle was raised during the print |
+
+The lowest fin layers also get heat from the bed, so 245 °C has a small advantage. The 3 kg is a stress model's estimate for a typical ABS print (3.3 kg, with a range of 1.7 to 6.6), not a measurement.
+
+**Why the first tests split.** From `scripts/abs_model.py`, estimates for a 7 mm column like the one that snapped:
+
+| | Top as the next layer lands | Time a joint stays soft enough to weld |
+|---|---|---|
+| as printed, 12 s a layer | 112 °C: still soft, gets dragged | 240 s |
+| as printed, fan on from layer 20 | 87 °C | 48 s |
+| now, 30 s a layer, no fan | 81 °C: firm | 54 s |
+
+Raising the nozzle by one press (0.1 mm) during a print leaves that joint about 14 % of its contact. Raising it by 3.5 mm that way spoils about 35 of 46 joints. **That is the main cause**, and no setting in the file can prevent it. In a [2021 study](https://www.torontomu.ca/content/dam/frames/publications/Foppiano_Saluja_Fayazbakhsh_2021.pdf) with clear ABS in a closed printer, joints were strongest at a 231 °C nozzle and weaker at 240 and above, so 235 stays the default until the fins say otherwise.
 
 If the test screw is **too tight**, scale the screw to 98 % in Y and Z in your slicer. If it is **loose**, use 102 %. Leave X (its length) at 100 %, or the thread's pitch no longer matches. Then print the test again.
 
@@ -61,7 +92,7 @@ Nothing by hand for temperature, speed or fan: the file sets them. On the printe
 |---|---|
 | Nozzle | 235 °C, 0.4 mm |
 | Bed | 100 °C under every line of plastic. It rests for a minute or two while the nozzle climbs, so the screen shows a target of 80 °C, then it goes back to 100 °C |
-| Fan | off, up to 25 % on bridges and very short layers |
+| Fan | off, 25 % on bridges only |
 | Layers and walls | 0.2 mm, 4 walls (0.45 mm lines), 4 top and 4 bottom layers |
 | Infill | 15 % gyroid. The body hardly uses any: its walls are solid |
 | Brim | 8 mm, touching the parts and joining them all. Trim it off with a knife, also inside the lid's window and along the screws |
@@ -109,7 +140,7 @@ Checks: [`final_check_pla.txt`](final_check_pla.txt) 82 pass, 1 warning (the sam
 | 2026-12-26 | `V6TEST` again | Sat at about bed 110 °C and nozzle 150 °C and never started. The file had a 5 minute heat soak there, with nothing moving. The soak is out of all the ABS files |
 | 2026-12-26 | `V6TEST`, no soak | Homed and probed the bed, then stopped with "Heating Failed". The printer's record shows the nozzle about to go from 150 to 245 °C, with the bed set to 110 °C. The bed was then set to 100 °C. The cause is not proven. The bed set to 110 °C adds load, but a healthy nozzle heater and power supply should cope with it, so check the hardware too: the red 115/230 V switch on the side (printer off and unplugged), then nozzle alone, bed alone, and **both together** from the screen. A weak power supply only shows with both on |
 | 2026-12-26 | `V6TEST`, bed 100 °C | Failed during warm-up again. A photo shows the nozzle at 214 of 245 °C with the bed steady at 100 °C. The ABS files now heat the nozzle with the bed heater resting, to 235 °C instead of 245. That is a way round the weak spot, not a proven cure: if the nozzle still stops below 235 °C, look at its heater, sensor and wires |
-| 2026-12-26 | `V6TEST`, nozzle 235, warm-up in steps | **Warm-up worked** and both heaters held (screen: 234 and 99 °C). Stringy, parts got knocked, and the threaded corner snapped off. Stopped at layer 47 of 55. The screen shows a Z-axis compensation of 4.0, and in the photos the parts are 3 to 4 mm too tall: the nozzle was raised during the print and laid its lines from too high. The files made it worse: small separate brims, 10 to 15 s a layer on the corner, and a loose 0.4 mm sliver beside it. Those three are fixed, see `scripts/grip_v6.py`. Not printed since |
+| 2026-12-26 | `V6TEST`, nozzle 235, warm-up in steps | **Warm-up worked** and both heaters held (screen: 234 and 99 °C). Stringy, parts got knocked, and the threaded corner snapped off. Stopped at layer 47 of 55. The screen shows a Z-axis compensation of 4.0, and in the photos the parts are 3 to 4 mm too tall: the nozzle was raised during the print and laid its lines from too high. The files made it worse: small separate brims, 10 to 15 s a layer on the corner, and a loose 0.4 mm sliver beside it. Also, the fan came on at layer 20, about where the corner snapped. All four are fixed, see `scripts/grip_v6.py`. Not printed since |
 
 ## Put it together
 You need: the printed parts, the Marauder Mini v3 board, the JCMK 3000 mAh battery (51 x 51 x 10 mm), two SMA pigtails with nuts, two antennas, a small flat screwdriver.
@@ -204,10 +235,11 @@ These are estimates from a computer model, not a test of a real print. They leav
 ## Checks
 - [`final_check.txt`](final_check.txt): 76 pass, 1 warning, 0 fail. It also moves every part in along its path, in order. The warning: 11 spots in the lid's first layers are one line wide, at the bevelled edge and around the lettering.
 - [`gcode_check.txt`](gcode_check.txt): 53 pass, 0 fail. It reads the files back: bed limits, temperatures, layers, part count, and that no line is laid in mid-air. `gcode-cr5proh/toolpaths.png` shows four layers. This ran on the files as first sliced.
-- [`gcode_retune_check.txt`](gcode_retune_check.txt): 108 pass, 0 fail. On 2026-12-26 the heat, the warm-up and the first-layer speed were changed in the sliced files (`scripts/retune_v6.py`). It compares every move with the original: same path, same plastic, same fan. Added moves: three 1 mm lifts while the nozzle heats. Then `scripts/grip_v6.py` changes the ABS files only: a wide brim, higher lifts, at least 30 s a layer, and a second corner on `V6TEST`. Every other line of the parts is still exactly as sliced.
+- [`gcode_retune_check.txt`](gcode_retune_check.txt): 108 pass, 0 fail. On 2026-12-26 the heat, the warm-up and the first-layer speed were changed in the sliced files (`scripts/retune_v6.py`). It compares every move with the original: same path, same plastic. Added moves: three 1 mm lifts while the nozzle heats. Then `scripts/grip_v6.py` changes the ABS files only: a wide brim, higher lifts, at least 30 s a layer, no fan except on bridges, and a second corner on `V6TEST`. Every other line of the parts is still exactly as sliced.
+- [`gcode_tune_check.txt`](gcode_tune_check.txt): 16 pass, 0 fail. `scripts/tune_abs.py` writes `V6TUNE` without a slicer and compares every layer with the drawing.
 - PrusaSlicer warns about "long bridging extrusions" on the body. That is the 7.7 mm lintel over the USB-C opening, an easy bridge.
 ## Not verified until you print it
-- Nothing here has printed successfully yet: see [First prints](#first-prints). `V6TEST` is the first real proof.
+- Nothing here has printed successfully yet: see [First prints](#first-prints). `V6TUNE` and `V6TEST` are the first real proof.
 - How much *your* ABS shrinks, which is why you measure the lid.
 - Part heights on the underside of the board. There is 8.2 mm between battery and board, and 5.2 mm over the cover's two cross bars.
 - Where your battery's wires leave the pack. They need to face the antenna end.

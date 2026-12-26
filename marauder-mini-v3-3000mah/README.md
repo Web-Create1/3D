@@ -28,7 +28,7 @@ The two v5 variants are compared in `versions/v5-finger-bays-abs/README.md`. Wit
 - 62.0 x 76.9 x 24.75 mm, about 41 mm at the waist. Body, battery cover, lid and 6 screws: 31.0 g, 5 h 08 m
 - JCMK 3000 mAh pack (51 x 51 x 10) with 0.75 mm free each side, 0.45 mm each end, 0.6 mm on top. It drops in from the top, under its own cover
 - microSD card and power switch in a finger bay on the left; two SMA ports for GPS and WiFi antennas
-- `sd-card/`: print `V6TEST` first (22 minutes, screw fit), then `V6ALL`
+- `sd-card/`: print `V6TUNE` first (filament test, about 1 h 45 m), then `V6TEST` (screw fit, 42 minutes), then `V6ALL`
 - Checks: 76 of 77 pass with 1 warning; G-code 53/53. Stress model: at least 2 times a 4 kg push or a 1 N m twist. No good print yet: two test prints failed
 
 ## v5-finger-bays-abs at a glance (ABS, CR-5 Pro H)

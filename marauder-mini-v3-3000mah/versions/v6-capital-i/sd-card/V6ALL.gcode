@@ -412510,7 +412510,7 @@ M84 X Y E
 ; machine_max_jerk_z = 0.2,0.4
 ; machine_min_extruding_rate = 0,0
 ; machine_min_travel_rate = 0,0
-; max_fan_speed = 25
+; max_fan_speed = 0
 ; max_layer_height = 0
 ; max_print_height = 380
 ; max_print_speed = 80

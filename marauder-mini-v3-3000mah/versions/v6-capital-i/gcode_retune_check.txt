@@ -1,6 +1,6 @@
 scripts/retune_v6.py: each file compared move by move with the file as sliced (commit 96d0c2a)
 
-== V6TEST.gcode (1977873 bytes, about 20 min longer) ==
+== V6TEST.gcode (1977850 bytes, about 20 min longer) ==
 PASS added moves: three 1 mm lifts in the corner while the nozzle heats, no plastic
 PASS all 38502 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 2215 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
@@ -19,9 +19,9 @@ PASS brim: 3.5 m of line at first-layer speed, right amount of plastic for a 0.5
 PASS no layer takes less than 30 s, slowest line 12 mm/s
 PASS no line of the parts is faster than sliced
 PASS after the brim and speed changes: same start, still nozzle 235 / bed 100 at every line, heaters end at 0
-PASS after the brim and speed changes: fan is the same on every layer
+PASS fan is off, except 25 % on the bridges of 0 layers (sliced file: also on 35 layers for cooling)
 
-== V6ALL.gcode (10011169 bytes, about 42 min longer) ==
+== V6ALL.gcode (10011168 bytes, about 42 min longer) ==
 PASS added moves: three 1 mm lifts in the corner while the nozzle heats, no plastic
 PASS all 334269 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 13815 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
@@ -40,9 +40,9 @@ PASS brim: 19.8 m of line at first-layer speed, right amount of plastic for a 0.
 PASS no layer takes less than 47 s, slowest line 20 mm/s
 PASS no line of the parts is faster than sliced
 PASS after the brim and speed changes: same start, still nozzle 235 / bed 100 at every line, heaters end at 0
-PASS after the brim and speed changes: fan is the same on every layer
+PASS fan is off, except 25 % on the bridges of 16 layers (sliced file: also on 0 layers for cooling)
 
-== V6BODY.gcode (6452141 bytes, about 18 min longer) ==
+== V6BODY.gcode (6452140 bytes, about 18 min longer) ==
 PASS added moves: three 1 mm lifts in the corner while the nozzle heats, no plastic
 PASS all 217084 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 2525 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
@@ -61,9 +61,9 @@ PASS brim: 5.0 m of line at first-layer speed, right amount of plastic for a 0.5
 PASS no layer takes less than 47 s, slowest line 20 mm/s
 PASS no line of the parts is faster than sliced
 PASS after the brim and speed changes: same start, still nozzle 235 / bed 100 at every line, heaters end at 0
-PASS after the brim and speed changes: fan is the same on every layer
+PASS fan is off, except 25 % on the bridges of 12 layers (sliced file: also on 0 layers for cooling)
 
-== V6REST.gcode (3693254 bytes, about 29 min longer) ==
+== V6REST.gcode (3693253 bytes, about 29 min longer) ==
 PASS added moves: three 1 mm lifts in the corner while the nozzle heats, no plastic
 PASS all 117329 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 11333 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
@@ -82,9 +82,9 @@ PASS brim: 15.1 m of line at first-layer speed, right amount of plastic for a 0.
 PASS no layer takes less than 30 s, slowest line 10 mm/s
 PASS no line of the parts is faster than sliced
 PASS after the brim and speed changes: same start, still nozzle 235 / bed 100 at every line, heaters end at 0
-PASS after the brim and speed changes: fan is the same on every layer
+PASS fan is off, except 25 % on the bridges of 5 layers (sliced file: also on 0 layers for cooling)
 
-== PLA-TEST.gcode (1171820 bytes, same print time) ==
+== PLA-TEST.gcode (1171861 bytes, same print time) ==
 PASS no moves added
 PASS all 38118 moves go to the same place with the same plastic as the sliced file
 PASS no speed changed
@@ -94,7 +94,7 @@ PASS start: bed 60, home, probe, nozzle 210, purge
 PASS purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60
 PASS both heaters end at 0 and the file is complete
 
-== PLA-ALL.gcode (9670657 bytes, same print time) ==
+== PLA-ALL.gcode (9670698 bytes, same print time) ==
 PASS no moves added
 PASS all 331338 moves go to the same place with the same plastic as the sliced file
 PASS no speed changed
@@ -104,7 +104,7 @@ PASS start: bed 60, home, probe, nozzle 210, purge
 PASS purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60
 PASS both heaters end at 0 and the file is complete
 
-== PLA-BODY.gcode (6359578 bytes, same print time) ==
+== PLA-BODY.gcode (6359619 bytes, same print time) ==
 PASS no moves added
 PASS all 215599 moves go to the same place with the same plastic as the sliced file
 PASS no speed changed
@@ -114,7 +114,7 @@ PASS start: bed 60, home, probe, nozzle 210, purge
 PASS purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60
 PASS both heaters end at 0 and the file is complete
 
-== PLA-REST.gcode (3417576 bytes, same print time) ==
+== PLA-REST.gcode (3417617 bytes, same print time) ==
 PASS no moves added
 PASS all 115626 moves go to the same place with the same plastic as the sliced file
 PASS no speed changed

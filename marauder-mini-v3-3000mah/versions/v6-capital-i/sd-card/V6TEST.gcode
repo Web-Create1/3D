@@ -39933,7 +39933,6 @@ G1 X126.622 Y115.602 E-.06484
 G1 X126.972 Y115.418 E-.14087
 ;WIPE_END
 G1 E-1.88568 F2700
-M106 S25.5
 ;LAYER_CHANGE
 ;Z:4.2
 ;HEIGHT:0.2
@@ -41140,7 +41139,6 @@ G1 X126.52 Y115.862 E-.18561
 G1 X126.275 Y115.425 E-.17848
 ;WIPE_END
 G1 E-1.78423 F2700
-M106 S61.2
 ;LAYER_CHANGE
 ;Z:4.4
 ;HEIGHT:0.2
@@ -78895,7 +78893,7 @@ M84 X Y E
 ; machine_max_jerk_z = 0.2,0.4
 ; machine_min_extruding_rate = 0,0
 ; machine_min_travel_rate = 0,0
-; max_fan_speed = 25
+; max_fan_speed = 0
 ; max_layer_height = 0
 ; max_print_height = 380
 ; max_print_speed = 80
