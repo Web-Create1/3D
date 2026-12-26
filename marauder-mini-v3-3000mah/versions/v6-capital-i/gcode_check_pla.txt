@@ -1,0 +1,72 @@
+== PLA-TEST.gcode (PLA) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): PLA-TEST.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..182.4, Y 20.0..210.0, Z max 11.2
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S57', 'G28', 'G29', 'M109 S210', 'M190 S60']
+PASS PLA: nozzle 210 then 205 C, bed 60 C (57 while waiting): ([205, 210], [57, 60])
+PASS PLA: at every line of plastic the fan is off on the first layer and at 100 % (255) above it: first layer [0.0], the other 54 layers [255.0]
+PASS sliced as PLA, and the word ABS is nowhere in the file: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Overhang perimeter', 'Top solid infill']
+PASS layers run from 0.2 mm to the top with none missing: 55 layers, 0.2 to 11.0 mm (part 11.0)
+PASS separate parts on the plate, counted at 1 mm: 3; plastic on the bed 156 mm2, smallest part 55 mm2
+PASS brim on the first layer: 38 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 0.1 at z, bed X, bed Y = (0.6, 126.8, 116.1)
+   filament 1.83 g (0.61 m), print time 21m 29s
+
+== PLA-ALL.gcode (PLA) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): PLA-ALL.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..257.7, Y 20.0..210.0, Z max 21.4
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S57', 'G28', 'G29', 'M109 S210', 'M190 S60']
+PASS PLA: nozzle 210 then 205 C, bed 60 C (57 while waiting): ([205, 210], [57, 60])
+PASS PLA: at every line of plastic the fan is off on the first layer and at 100 % (255) above it: first layer [0.0], the other 105 layers [255.0]
+PASS sliced as PLA, and the word ABS is nowhere in the file: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Bridge infill', 'Top solid infill', 'Overhang perimeter', 'Internal infill']
+PASS layers run from 0.2 mm to the top with none missing: 106 layers, 0.2 to 21.2 mm (part 21.15)
+PASS separate parts on the plate, counted at 1 mm: 9; plastic on the bed 7157 mm2, smallest part 55 mm2
+PASS brim on the first layer: 318 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 7.7 at z, bed X, bed Y = (20.0, 75.6, 73.9)
+   filament 36.38 g (12.2 m), print time 5h 3m 1s
+
+== PLA-BODY.gcode (PLA) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): PLA-BODY.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..186.7, Y 20.0..210.0, Z max 21.4
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S57', 'G28', 'G29', 'M109 S210', 'M190 S60']
+PASS PLA: nozzle 210 then 205 C, bed 60 C (57 while waiting): ([205, 210], [57, 60])
+PASS PLA: at every line of plastic the fan is off on the first layer and at 100 % (255) above it: first layer [0.0], the other 105 layers [255.0]
+PASS sliced as PLA, and the word ABS is nowhere in the file: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Bridge infill', 'Top solid infill', 'Overhang perimeter']
+PASS layers run from 0.2 mm to the top with none missing: 106 layers, 0.2 to 21.2 mm (part 21.15)
+PASS separate parts on the plate, counted at 1 mm: 1; plastic on the bed 4070 mm2, smallest part 4493 mm2
+PASS brim on the first layer: 75 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 7.7 at z, bed X, bed Y = (20.0, 146.2, 75.0)
+   filament 22.94 g (7.69 m), print time 3h 17m 3s
+
+== PLA-REST.gcode (PLA) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): PLA-REST.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..221.7, Y 20.0..210.0, Z max 10.0
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S57', 'G28', 'G29', 'M109 S210', 'M190 S60']
+PASS PLA: nozzle 210 then 205 C, bed 60 C (57 while waiting): ([205, 210], [57, 60])
+PASS PLA: at every line of plastic the fan is off on the first layer and at 100 % (255) above it: first layer [0.0], the other 45 layers [255.0]
+PASS sliced as PLA, and the word ABS is nowhere in the file: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Top solid infill', 'Bridge infill', 'Overhang perimeter', 'Internal infill']
+PASS layers run from 0.2 mm to the top with none missing: 46 layers, 0.2 to 9.2 mm (part 9.15)
+PASS separate parts on the plate, counted at 1 mm: 8; plastic on the bed 3088 mm2, smallest part 55 mm2
+PASS brim on the first layer: 247 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 6.8 at z, bed X, bed Y = (3.0, 97.2, 138.4)
+   filament 13.55 g (4.54 m), print time 1h 45m 30s
+
+== SD card bundle ==
+PASS MMv6-sd-card-PLA.zip holds exactly the 4 SD files, byte for byte: ['PLA-TEST.gcode', 'PLA-ALL.gcode', 'PLA-BODY.gcode', 'PLA-REST.gcode']
+
+SUMMARY 57 pass, 0 fail

@@ -1,0 +1,131 @@
+{
+ "plates": {
+  "PLA-TEST": {
+   "grams": 1.83,
+   "metres": 0.61,
+   "time": "21m 29s",
+   "grams_by_type": {
+    "Perimeter": 1.02,
+    "External perimeter": 0.48,
+    "Solid infill": 0.12,
+    "Skirt/Brim": 0.11,
+    "Custom": 0.09,
+    "Top solid infill": 0.01,
+    "Overhang perimeter": 0.0
+   },
+   "parts": [
+    "column",
+    "lidpiece",
+    "screw1"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "69 => Alert if supports needed"
+   ]
+  },
+  "PLA-ALL": {
+   "grams": 36.38,
+   "metres": 12.2,
+   "time": "5h 3m 1s",
+   "grams_by_type": {
+    "Perimeter": 13.84,
+    "Solid infill": 9.83,
+    "External perimeter": 8.5,
+    "Top solid infill": 1.63,
+    "Skirt/Brim": 0.95,
+    "Bridge infill": 0.93,
+    "Internal infill": 0.59,
+    "Custom": 0.09,
+    "Overhang perimeter": 0.02
+   },
+   "parts": [
+    "body",
+    "lid",
+    "cover",
+    "screw1",
+    "screw2",
+    "screw3",
+    "screw4",
+    "screw5",
+    "screw6"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "69 => Alert if supports needed",
+    "print warning: Detected print stability issues:",
+    "Consider enabling supports."
+   ]
+  },
+  "PLA-BODY": {
+   "grams": 22.94,
+   "metres": 7.69,
+   "time": "3h 17m 3s",
+   "grams_by_type": {
+    "Perimeter": 8.43,
+    "Solid infill": 7.21,
+    "External perimeter": 5.66,
+    "Top solid infill": 1.08,
+    "Bridge infill": 0.24,
+    "Skirt/Brim": 0.22,
+    "Custom": 0.09,
+    "Overhang perimeter": 0.01
+   },
+   "parts": [
+    "body"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "69 => Alert if supports needed",
+    "print warning: Detected print stability issues:",
+    "Consider enabling supports."
+   ]
+  },
+  "PLA-REST": {
+   "grams": 13.55,
+   "metres": 4.54,
+   "time": "1h 45m 30s",
+   "grams_by_type": {
+    "Perimeter": 5.41,
+    "External perimeter": 2.84,
+    "Solid infill": 2.62,
+    "Skirt/Brim": 0.74,
+    "Bridge infill": 0.7,
+    "Internal infill": 0.59,
+    "Top solid infill": 0.55,
+    "Custom": 0.09,
+    "Overhang perimeter": 0.01
+   },
+   "parts": [
+    "lid",
+    "cover",
+    "screw1",
+    "screw2",
+    "screw3",
+    "screw4",
+    "screw5",
+    "screw6"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "69 => Alert if supports needed"
+   ]
+  }
+ }
+}

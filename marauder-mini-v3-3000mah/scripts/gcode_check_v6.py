@@ -1,9 +1,9 @@
 """Check the v6 SD-card G-code for the Creality CR-5 Pro H before it goes on the card.
 Reads the G-code itself (not the slicer's summary): bed limits, start order, temperatures, fan, end, no supports, layers complete,
 part count on the plate, no line laid in mid-air, zip identical.
-Writes versions/v6-capital-i/gcode_check.txt and gcode-cr5proh/toolpaths.png.
-Run: python3 scripts/gcode_check_v6.py   (after slice_v6.py; about 20 s)"""
-import os, re, json, zipfile, hashlib
+Writes versions/v6-capital-i/gcode_check.txt and gcode-cr5proh/toolpaths.png, or gcode_check_pla.txt and toolpaths-pla.png with --pla.
+Run: python3 scripts/gcode_check_v6.py [--pla]   (after slice_v6.py with the same option; about 20 s)"""
+import os, sys, re, json, zipfile, hashlib
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -13,11 +13,15 @@ from shapely.geometry import LineString
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); SD = os.path.join(V6, 'sd-card'); G = os.path.join(V6, 'gcode-cr5proh')
+V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); G = os.path.join(V6, 'gcode-cr5proh'); PLA = '--pla' in sys.argv; SD = os.path.join(V6, 'sd-card-pla' if PLA else 'sd-card')
 BED = (5, 295, 5, 220, 380)                                   # CR-5 Pro H usable XY and max Z
 EXPECT = {'V6TEST': 3, 'V6ALL': 9, 'V6BODY': 1, 'V6REST': 8}   # separate parts on each plate
 TOP = {'V6ALL': 21.15, 'V6BODY': 21.15, 'V6TEST': 11.0, 'V6REST': 9.15}     # tallest part, mm
 NOZ, BEDT, FAN_MAX = {240, 245}, 100, 64
+ZIP, REPORT, OUT, PIC, ALL = 'MMv6-sd-card.zip', 'slice_report.json', 'gcode_check.txt', 'toolpaths.png', 'V6ALL'
+if PLA:
+    EXPECT, TOP = ({k.replace('V6', 'PLA-'): v for k, v in d.items()} for d in (EXPECT, TOP)); NOZ, BEDT, FAN_MAX = {205, 210}, 60, 255
+    ZIP, REPORT, OUT, PIC, ALL = 'MMv6-sd-card-PLA.zip', 'slice_report_pla.json', 'gcode_check_pla.txt', 'toolpaths-pla.png', 'PLA-ALL'
 
 def parse(path):
     """every extruding XY move after the purge line: x0, y0, x1, y1, z, type index, width, E"""
@@ -52,10 +56,24 @@ def one(name):
     ck(b[0] >= BED[0] - 0.01 and b[1] <= BED[1] and b[2] >= BED[2] - 0.01 and b[3] <= BED[3] and b[4] <= BED[4], 'every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380',
        f'X {b[0]:.1f}..{b[1]:.1f}, Y {b[2]:.1f}..{b[3]:.1f}, Z max {b[4]:.1f}')
     o = [h for i, h in heads if i < first]
-    ck(o[:1] == ['M190 S97'] and 'G28' in o and 'G29' in o and o.index('G28') < o.index('G29') < o.index('M109 S245'), 'start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic', o)
+    ck(o[:1] == [f'M190 S{BEDT-3}'] and 'G28' in o and 'G29' in o and o.index('G28') < o.index('G29') < o.index(f'M109 S{max(NOZ)}') < o.index(f'M190 S{BEDT}'), 'start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic', o)
     noz = {int(v) for v in re.findall(r'^M10[49] S(\d+)', t, re.M)} - {0, 150}; bed = {int(v) for v in re.findall(r'^M1[49]0 S(\d+)', t, re.M)} - {0}; fan = max([int(float(v)) for v in re.findall(r'^M106 S([\d.]+)', t, re.M)] or [0])
-    ck(noz == NOZ and max(bed) == BEDT and fan <= FAN_MAX, 'ABS: nozzle 245 then 240 C, bed 100 C, fan never over 25 % (64 of 255)', (sorted(noz), sorted(bed), fan))
-    ck('; filament_type = ABS' in t, 'sliced as ABS', 'yes')
+    if PLA:
+        ck(noz == NOZ and bed == {57, 60}, 'PLA: nozzle 210 then 205 C, bed 60 C (57 while waiting)', (sorted(noz), sorted(bed)))
+        at, now, zf, typ = {}, 0.0, 0.0, 'Custom'           # fan setting at every line of plastic, by height
+        for l in t.splitlines():
+            if l.startswith(';TYPE:'): typ = l[6:].strip()
+            elif l.startswith('M106'): now = float(re.search(r'S([\d.]+)', l).group(1))
+            elif l.startswith('M107'): now = 0.0
+            elif l.startswith('G1 '):
+                if (m := re.search(r' Z([\d.]+)', l)): zf = float(m.group(1))
+                if typ != 'Custom' and re.search(r' [XY]', l) and re.search(r' E\.?\d', l): at.setdefault(zf, set()).add(now)
+        one_, rest = at.pop(0.2), set().union(*at.values())
+        ck(one_ == {0.0} and rest == {255.0}, 'PLA: at every line of plastic the fan is off on the first layer and at 100 % (255) above it', f'first layer {sorted(one_)}, the other {len(at)} layers {sorted(rest)}')
+        ck('; filament_type = PLA' in t and not re.search(r'\bABS\b', t), 'sliced as PLA, and the word ABS is nowhere in the file', 'yes')
+    else:
+        ck(noz == NOZ and max(bed) == BEDT and fan <= FAN_MAX, 'ABS: nozzle 245 then 240 C, bed 100 C, fan never over 25 % (64 of 255)', (sorted(noz), sorted(bed), fan))
+        ck('; filament_type = ABS' in t, 'sliced as ABS', 'yes')
     ck(t.rstrip().endswith('; prusaslicer_config = end') and re.search(r'^M104 S0', t, re.M) and re.search(r'^M140 S0', t, re.M) and 'M84' in t, 'file is complete: the end turns both heaters and the motors off', '')
     cf = lambda k: re.search(r'^; %s = (.+)' % k, t, re.M).group(1)
     ck((cf('first_layer_height'), cf('layer_height'), cf('perimeters'), cf('support_material')) == ('0.2', '0.2', '4', '0'), 'first layer / layer / walls / supports', (cf('first_layer_height'), cf('layer_height'), cf('perimeters'), 'off'))
@@ -88,16 +106,16 @@ def one(name):
         lost += [(z, round(float(v), 1), *np.round(np.array([pts[int(np.argmax(path == p))].x, pts[int(np.argmax(path == p))].y]), 1).tolist()) for p, v in free.items() if v > tot[p] - 0.01 and v > 1.0]
     ck(not lost, 'no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y)', lost[:6] or 'none')
     ck(span <= 10, 'longest straight stretch with nothing under it (mm), an easy bridge up to 10', f'{span:.1f} at z, bed X, bed Y = {at}')
-    r = json.load(open(os.path.join(G, 'slice_report.json')))['plates'][name]
+    r = json.load(open(os.path.join(G, REPORT)))['plates'][name]
     info = f"   filament {r['grams']} g ({r['metres']} m), print time {r['time']}"
-    pic = S[np.isin(np.round(S[:, 4], 1), [0.2, 6.0, 12.4, 20.0])] if name == 'V6ALL' else None
+    pic = S[np.isin(np.round(S[:, 4], 1), [0.2, 6.0, 12.4, 20.0])] if name == ALL else None
     return name, out, info, pic, types
 
 if __name__ == '__main__':
     lines, npass, nfail = [], 0, 0
     with ProcessPoolExecutor(4) as ex: R = list(ex.map(one, EXPECT))
     for name, out, info, pic, types in R:
-        lines.append(f'\n== {name}.gcode (purple ABS) ==')
+        lines.append(f'\n== {name}.gcode ({"PLA" if PLA else "purple ABS"}) ==')
         for ok, m, v in out: npass += ok; nfail += not ok; lines.append(f"{'PASS' if ok else 'FAIL'} {m}: {v}")
         lines.append(info)
         if pic is not None:
@@ -105,15 +123,15 @@ if __name__ == '__main__':
             for ax, (z, ttl) in zip(axs.flat, ((0.2, 'First layer with brim. LAPUTA reads mirrored here'), (6.0, '6 mm: ribs, thin skins, battery room; the cover on the right'), (12.4, '12.4 mm: above the battery only the two ends go on, so it can drop in'), (20.0, '20 mm: board seats and threaded screw holes'))):
                 s = pic[np.abs(pic[:, 4] - z) < 0.06]; ax.add_collection(LineCollection([[q[:2], q[2:4]] for q in s], colors=[col.get(types[int(q[5])], '#e0a92f') for q in s], linewidths=1.1))
                 ax.set_aspect('equal'); ax.autoscale(); ax.set_title(ttl, fontsize=11); ax.set_xlabel('bed X (mm)'); ax.set_ylabel('bed Y (mm)')
-            fig.suptitle('V6ALL.gcode, four layers read back from the file', fontsize=13); fig.tight_layout(); fig.savefig(os.path.join(G, 'toolpaths.png'), dpi=130)
+            fig.suptitle(ALL + '.gcode, four layers read back from the file', fontsize=13); fig.tight_layout(); fig.savefig(os.path.join(G, PIC), dpi=130)
     lines.append('\n== SD card bundle ==')
-    with zipfile.ZipFile(os.path.join(V6, 'MMv6-sd-card.zip')) as z:
+    with zipfile.ZipFile(os.path.join(V6, ZIP)) as z:
         h = lambda b: hashlib.sha256(b).hexdigest(); same = all(h(z.read(n)) == h(open(os.path.join(SD, n), 'rb').read()) for n in z.namelist())
         ok = sorted(z.namelist()) == sorted(n + '.gcode' for n in EXPECT) and same; npass += ok; nfail += not ok
-        lines.append(f"{'PASS' if ok else 'FAIL'} MMv6-sd-card.zip holds exactly the 4 SD files, byte for byte: {z.namelist()}")
-    st = json.load(open(os.path.join(G, 'slice_report.json'))).get('body_study')
+        lines.append(f"{'PASS' if ok else 'FAIL'} {ZIP} holds exactly the 4 SD files, byte for byte: {z.namelist()}")
+    st = json.load(open(os.path.join(G, REPORT))).get('body_study')
     if st:
         lines.append('\n== body sliced other ways (same ABS settings; tilted and upside-down rows with automatic supports) ==')
         for k, v in st.items(): lines.append(f"   {k:32s} {v['grams']:6.2f} g  support {v['support_g']:5.2f} g  {v['time']:>12s}  height {v['height_mm']:5.1f} mm  on the bed {v['bed_contact_mm2']:5.0f} mm2")
     lines.append(f'\nSUMMARY {npass} pass, {nfail} fail')
-    open(os.path.join(V6, 'gcode_check.txt'), 'w').write('\n'.join(lines).lstrip() + '\n'); print('\n'.join(lines))
+    open(os.path.join(V6, OUT), 'w').write('\n'.join(lines).lstrip() + '\n'); print('\n'.join(lines))

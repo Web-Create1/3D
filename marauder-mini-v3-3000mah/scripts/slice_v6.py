@@ -1,21 +1,25 @@
-"""Slice v6 for the Creality CR-5 Pro H, everything in purple ABS, with PrusaSlicer 2.7 (command line).
-Plates (print orientation, X/Y x1.007 for ABS shrink, supports off: no part needs any):
+"""Slice v6 for the Creality CR-5 Pro H with PrusaSlicer 2.7 (command line). Everything in ABS, or everything in PLA with --pla.
+Plates (print orientation, X/Y x1.007 for ABS shrink or x1.003 for PLA, supports off: no part needs any):
   V6TEST   screw-fit test: 1 threaded corner, 1 piece of lid, 1 screw     (print this first)
   V6ALL    body + battery cover + lid + 6 screws, one print               (4 screws needed, 2 spares)
   V6BODY   body alone
   V6REST   battery cover + lid + 6 screws
 Writes sd-card/*.gcode, MMv6-sd-card.zip, gcode-cr5proh/plates/*.3mf, gcode-cr5proh/slice_report.json.
+With --pla: the same four plates as PLA-TEST, PLA-ALL, PLA-BODY and PLA-REST, in sd-card-pla/, MMv6-sd-card-PLA.zip, gcode-cr5proh/plates-pla/ and slice_report_pla.json. No ABS file is touched.
 With --study it also slices the body in other orientations and with 3 / 5 walls (numbers only), and adds them to the report.
-Run: python3 scripts/slice_v6.py [--study]   (after build8.py; needs prusa-slicer on PATH)"""
+Run: python3 scripts/slice_v6.py [--study | --pla]   (after build8.py; needs prusa-slicer on PATH)"""
 import os, sys, re, json, zipfile, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 import numpy as np, trimesh
-V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); G = os.path.join(V6, 'gcode-cr5proh'); PL = os.path.join(G, 'plates'); SD = os.path.join(V6, 'sd-card'); PR = os.path.join(V6, 'print-ready-stl')
+V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); G = os.path.join(V6, 'gcode-cr5proh')
+PLA = '--pla' in sys.argv; tail = '-pla' if PLA else ''; K = 'PLA-x1.003' if PLA else 'ABS-x1.007'; INI = 'pla.ini' if PLA else 'abs_purple.ini'
+PL = os.path.join(G, 'plates' + tail); SD = os.path.join(V6, 'sd-card' + tail); PR = os.path.join(V6, 'print-ready-stl' + tail)
+ZIP = 'MMv6-sd-card-PLA.zip' if PLA else 'MMv6-sd-card.zip'; REPORT = 'slice_report_pla.json' if PLA else 'slice_report.json'
 for d in (PL, SD): os.makedirs(d, exist_ok=True)
 rd = lambda n: trimesh.load(os.path.join(PR, n))
-body, cover, lid, screw = rd('V6-Body-ABS-x1.007.stl'), rd('V6-BatteryCover-ABS-x1.007.stl'), rd('V6-Lid-ABS-x1.007.stl'), rd('V6-Screw-ABS-x1.007.stl')
-tcol, tlid = rd('V6-ScrewTest-Column-ABS-x1.007.stl'), rd('V6-ScrewTest-Lid-ABS-x1.007.stl')
+body, cover, lid, screw = (rd(f'V6-{n}-{K}.stl') for n in ('Body', 'BatteryCover', 'Lid', 'Screw'))
+tcol, tlid = rd(f'V6-ScrewTest-Column-{K}.stl'), rd(f'V6-ScrewTest-Lid-{K}.stl')
 def place(m, x, y):
     m = m.copy(); m.apply_translation([x - m.bounds[0, 0], y - m.bounds[0, 1], -m.bounds[0, 2]]); return m
 PLATES = {
@@ -24,6 +28,7 @@ PLATES = {
     'V6BODY': [('body', place(body, 0, 0))],
     'V6REST': [('lid', place(lid, 0, 0)), ('cover', place(cover, 72, 0))] + [(f'screw{i+1}', place(screw, 74 + 20.0*(i % 3), 60 + 12.0*(i//3))) for i in range(6)],
 }
+if PLA: PLATES = {n.replace('V6', 'PLA-'): p for n, p in PLATES.items()}
 def write_3mf(path, objects, centre=(150.0, 112.5)):
     """PrusaSlicer 3MF, one object per part; parts keep their relative places and the plate is centred on the bed"""
     b = trimesh.util.concatenate([m for _, m in objects]).bounds; off = (centre[0] - b[:, 0].mean(), centre[1] - b[:, 1].mean(), -b[0, 2])
@@ -39,7 +44,7 @@ def write_3mf(path, objects, centre=(150.0, 112.5)):
         z.writestr('3D/3dmodel.model', '<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06"><metadata name="slic3rpe:Version3mf">1</metadata><resources>' + ''.join(res) + '</resources><build>' + ''.join(items) + '</build></model>')
         z.writestr('Metadata/Slic3r_PE_model.config', '<?xml version="1.0" encoding="UTF-8"?>\n<config>' + ''.join(cfg) + '</config>')
 def run(src, out, extra=()):
-    r = subprocess.run(['prusa-slicer', '--export-gcode', '--load', os.path.join(G, 'cr5proh_base.ini'), '--load', os.path.join(G, 'abs_purple.ini'), *extra, '--dont-arrange', src, '--output', out], capture_output=True, text=True)
+    r = subprocess.run(['prusa-slicer', '--export-gcode', '--load', os.path.join(G, 'cr5proh_base.ini'), '--load', os.path.join(G, INI), *extra, '--dont-arrange', src, '--output', out], capture_output=True, text=True)
     if r.returncode: raise SystemExit(f'slice failed: {src}\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
     return [l for l in (r.stdout + r.stderr).splitlines() if 'warn' in l.lower() or 'stab' in l.lower() or 'support' in l.lower()]
 def stats(path):
@@ -61,10 +66,10 @@ def study(a):
     sec = m.copy(); sec.apply_translation([0, 0, -sec.bounds[0, 2]]); q = sec.section(plane_origin=[0, 0, 0.1], plane_normal=[0, 0, 1])
     s.update(height_mm=round(float(m.extents[2]), 1), bed_contact_mm2=round(float(q.to_2D()[0].area)) if q is not None else 0, support_g=round(sum(v for k, v in s['grams_by_type'].items() if k.startswith('Support')), 2)); s.pop('grams_by_type'); return n, s
 if __name__ == '__main__':
-    rp = os.path.join(G, 'slice_report.json'); rep = json.load(open(rp)) if os.path.exists(rp) else {}
+    rp = os.path.join(G, REPORT); rep = json.load(open(rp)) if os.path.exists(rp) else {}
     with ThreadPoolExecutor(4) as ex: rep['plates'] = dict(ex.map(plate, PLATES))
     for n, s in rep['plates'].items(): print(n, json.dumps(s))
-    if '--study' in sys.argv:
+    if '--study' in sys.argv and not PLA:
         def rot(ax, deg): m = body.copy(); m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(deg), ax, m.centroid)); return m
         sup = ('--support-material', '--support-material-auto', '--support-material-style', 'organic', '--support-material-threshold', '40', '--support-material-contact-distance', '0.2', '--support-material-interface-layers', '2')
         c = rot([1, 0, 0], 45); c.apply_transform(trimesh.transformations.rotation_matrix(np.radians(35.26), [0, 1, 0], c.centroid))
@@ -73,5 +78,5 @@ if __name__ == '__main__':
         with ThreadPoolExecutor(4) as ex: rep['body_study'] = dict(ex.map(study, jobs))
         for n, s in rep['body_study'].items(): print(n, json.dumps(s))
     json.dump(rep, open(rp, 'w'), indent=1)
-    with zipfile.ZipFile(os.path.join(V6, 'MMv6-sd-card.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(os.path.join(V6, ZIP), 'w', zipfile.ZIP_DEFLATED) as z:
         for n in PLATES: z.write(os.path.join(SD, n + '.gcode'), n + '.gcode')

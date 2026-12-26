@@ -3,7 +3,7 @@
 The shape itself is drawn in versions/v6-capital-i/cad/*.part (Partdown, the text format of Claude's 3D Builds designer);
 cad/body.stl, cover.stl, lid.stl and screw.stl are exports of those files. This script
   1. checks them and writes them in the project's design frame (X width, Y up, Z length, +Z = USB-C end; lid file centred at X=40.3),
-  2. writes print-ready STLs: oriented for the bed, X/Y pre-scaled x1.007 for ABS shrink,
+  2. writes print-ready STLs: oriented for the bed, X/Y pre-scaled for shrink: x1.007 for ABS (print-ready-stl/), x1.003 for PLA (print-ready-stl-pla/),
   3. writes a small screw-fit test (one threaded corner + a piece of lid).
 No part needs supports: the cover lies on its flat underside, so the finger bay's floor is on the bed.
 Frames: CAD = print frame of the body: X width, Y length (+Y = antennas), Z up, floor at Z=0.
@@ -16,7 +16,8 @@ import numpy as np, trimesh, manifold3d as mf
 from mf import to_mf, from_mf, box
 
 V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); CAD = os.path.join(V6, 'cad'); PR = os.path.join(V6, 'print-ready-stl')
-ABS_K = 1.007
+ABS_K, PLA_K = 1.007, 1.003
+SETS = (('ABS', ABS_K, PR), ('PLA', PLA_K, PR + '-pla'))
 # numbers the print helpers need, as in cad/shell.part, body.part and screw.part
 SEAM, Z0 = 21.15, 8.6
 SCREW = (26.2, 33.6); SCREW_FLAT = 1.85                    # flat_at in cad/screw.part
@@ -41,7 +42,7 @@ def fit_test(B, L):
     return from_mf(b), from_mf(l)
 
 if __name__ == '__main__':
-    os.makedirs(PR, exist_ok=True)
+    for _, _, d in SETS: os.makedirs(d, exist_ok=True)
     B, C, L, S = load('body.stl'), load('cover.stl'), load('lid.stl'), load('screw.stl')
     say = lambda n, m: print(f'{n:34s} watertight={m.is_watertight} bodies={len(m.split(only_watertight=False))} volume={m.volume:8.1f} mm3 size={np.round(m.extents, 2).tolist()}')
     bd = from_mf(B); bd.apply_transform(DESIGN); cd = from_mf(C); cd.apply_transform(DESIGN)
@@ -51,6 +52,6 @@ if __name__ == '__main__':
         m.export(os.path.join(V6, n)); say(n, m)
     body, cover, lid, screw = from_mf(B), from_mf(C), lid_down(from_mf(L)), screw_down(sd)      # kxy puts each on the bed
     tb, tl = fit_test(B, L)
-    for n, m in (('V6-Body-ABS-x1.007.stl', kxy(body, ABS_K)), ('V6-BatteryCover-ABS-x1.007.stl', kxy(cover, ABS_K)), ('V6-Lid-ABS-x1.007.stl', kxy(lid, ABS_K)), ('V6-Screw-ABS-x1.007.stl', kxy(screw, ABS_K)),
-                 ('V6-ScrewTest-Column-ABS-x1.007.stl', kxy(tb, ABS_K)), ('V6-ScrewTest-Lid-ABS-x1.007.stl', kxy(lid_down(tl), ABS_K))):
-        m.export(os.path.join(PR, n)); say(n, m)
+    for mat, k, d in SETS:
+        for n, m in (('Body', body), ('BatteryCover', cover), ('Lid', lid), ('Screw', screw), ('ScrewTest-Column', tb), ('ScrewTest-Lid', lid_down(tl))):
+            n = f'V6-{n}-{mat}-x{k:.3f}.stl'; m = kxy(m, k); m.export(os.path.join(d, n)); say(n, m)

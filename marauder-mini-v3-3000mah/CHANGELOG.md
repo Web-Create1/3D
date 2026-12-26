@@ -1,5 +1,6 @@
 # Changelog
 ## v6-capital-i
+- **PLA files added** next to the ABS ones, which are unchanged: `sd-card-pla/`, `MMv6-sd-card-PLA.zip`, `print-ready-stl-pla/` (X/Y x1.003), `gcode-cr5proh/pla.ini` and `plates-pla/`. Same design and plates. 36.4 g and 5 h 03 m for everything. Checks with `--pla`: `final_check_v6.py` 82 pass, 1 warning, 0 fail; `gcode_check_v6.py` 57/57
 - **The battery now has a way in.** Above the 51 mm battery, v4 and both v5s narrow to about 38 mm, so it fits its place but can't get into it. **Don't print v4 or either v5 for the JCMK 3000 mAh battery.** In v6 everything over the battery is a separate cover that drops in after it, and the check moves every part in along its path
 - New shape: a capital I. 62 mm wide at the two ends, about 41 mm at the waist, 56 mm round the battery. 62.0 x 76.86 x 24.75 mm with the lid on
 - Truss ribs on the sides, ends and between the antennas (1.8 mm ribs, 0.95 mm skin). "LAPUTA" on the back, "GPS" and "WIFI" on the lid

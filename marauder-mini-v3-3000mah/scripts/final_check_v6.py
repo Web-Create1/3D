@@ -1,7 +1,8 @@
 """v6 final check: fit, a clear way in for every part, ABS shrink, printed screws, printability (in print orientation), ergonomics (fingertip, no tools).
 Design frame: X width, Y up (lid on top), Z length (+Z = USB-C end). Lid file centred at X=40.3; assemble with (-40.3, +12.55, 0).
 Print orientation: body floor-down (design Y -> print Z); battery cover on its flat underside; lid outer face down; screws lying on their flat.
-Run: python3 scripts/final_check_v6.py   (after build8.py; writes versions/v6-capital-i/final_check.txt; about 20 s)"""
+Run: python3 scripts/final_check_v6.py   (after build8.py; writes versions/v6-capital-i/final_check.txt; about 20 s)
+     --pla does the same for the PLA parts and writes final_check_pla.txt"""
 import os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -12,11 +13,11 @@ import manifold3d as mf
 from shapely.geometry import Polygon, Point, box as sbox
 from shapely.ops import unary_union
 
-V6 = os.path.join(ROOT, 'versions', 'v6-capital-i')
+V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); PLA = '--pla' in sys.argv
 B = load(os.path.join(V6, 'MarauderMiniv3-Bottom-3000mAh-v6.stl')); T = load(os.path.join(V6, 'MarauderMiniv3-Top-3000mAh-v6.stl'))
 S = load(os.path.join(V6, 'MarauderMiniv3-Screw-P5.4x1.8x12-v6.stl')); K = load(os.path.join(V6, 'MarauderMiniv3-BatteryCover-3000mAh-v6.stl'))
-PR = {k: load(os.path.join(V6, 'print-ready-stl', f)) for k, f in (('body', 'V6-Body-ABS-x1.007.stl'), ('cover', 'V6-BatteryCover-ABS-x1.007.stl'), ('lid', 'V6-Lid-ABS-x1.007.stl'), ('screw', 'V6-Screw-ABS-x1.007.stl'))}
-log = open(os.path.join(V6, 'final_check.txt'), 'w')
+PR = {k: load(os.path.join(V6, 'print-ready-stl-pla' if PLA else 'print-ready-stl', f'V6-{n}-' + ('PLA-x1.003.stl' if PLA else 'ABS-x1.007.stl'))) for k, n in (('body', 'Body'), ('cover', 'BatteryCover'), ('lid', 'Lid'), ('screw', 'Screw'))}
+log = open(os.path.join(V6, 'final_check_pla.txt' if PLA else 'final_check.txt'), 'w')
 def P(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); log.write(s+'\n')
 res = []
@@ -56,22 +57,25 @@ chk('length between the end stops at X=22, Y=-5 (mm) for the 51.0 pack', round(s
 floor_top = -7.2; ceil = K.bounds[0, 1]
 chk('height: floor top / underside of the cover / gap over the 10.0 pack (mm)', (floor_top, round(ceil, 2), round(ceil-floor_top-10, 2)), ceil-floor_top-10 > 0.3)
 
-P('\n== 3. ABS shrink (XY of the print = design X, Z) ==')
-P('   Every part is ABS and sliced at +0.7 % (typical ABS shrink in an enclosure). Rows: real shrink -> fit. The pack and the FR4 board do not shrink.')
+MAT, COMPS, SHR = ('PLA', (0.003, 0.0), (0.0, 0.002, 0.003, 0.004, 0.006)) if PLA else ('ABS', (0.007, 0.0), (0.004, 0.007, 0.010, 0.015))
+P(f'\n== 3. {MAT} shrink (XY of the print = design X, Z) ==')
+P('   Every part is PLA and sliced at +0.3 % (typical PLA shrink is 0.2 to 0.4 %). Rows: real shrink -> fit. The pack and the FR4 board do not shrink.' if PLA else
+  '   Every part is ABS and sliced at +0.7 % (typical ABS shrink in an enclosure). Rows: real shrink -> fit. The pack and the FR4 board do not shrink.')
 worst = []
-for comp in (0.007, 0.0):
+for comp in COMPS:
     P(f'   pre-scaled by {comp*100:.1f} %:')
-    for sa in (0.004, 0.007, 0.010, 0.015):
+    for sa in SHR:
         f = (1+comp)*(1-sa); side = (52.5*f-51.0)/2; end = (51.9*f-51.0)/2; peg = np.hypot(PX, PZ)*abs(f-1); play = 0.25*f
         ok = side > 0.3 and end > 0.15 and peg < 0.155; worst.append(ok)
-        P(f'     ABS shrink {sa*100:.1f} %: battery side gap {side:.2f}, end gap {end:.2f}, PCB peg offset {peg:.3f} (limit 0.155), thread gap {play:.2f} (screw and case shrink together)  {"ok" if ok else "TIGHT"}')
-chk('pre-scaled prints fit for ABS shrink 0.4..1.0 % (battery and PCB pegs)', worst[:4], all(worst[:3]), 'at 1.5 % the PCB pegs get tight: measure the lid first (62.0 wide) and rescale if it is under 61.7')
+        P(f'     {MAT} shrink {sa*100:.1f} %: battery side gap {side:.2f}, end gap {end:.2f}, PCB peg offset {peg:.3f} (limit 0.155), thread gap {play:.2f} (screw and case shrink together)  {"ok" if ok else "TIGHT"}')
+if PLA: chk('pre-scaled prints fit for PLA shrink 0.2..0.4 % (battery and PCB pegs)', worst[1:4], all(worst[1:4]), f'at 0 % and 0.6 % too: {worst[0]}, {worst[4]}')
+else: chk('pre-scaled prints fit for ABS shrink 0.4..1.0 % (battery and PCB pegs)', worst[:4], all(worst[:3]), 'at 1.5 % the PCB pegs get tight: measure the lid first (62.0 wide) and rescale if it is under 61.7')
 
 P('\n== 4. printed screws (P5.4 x 1.8, 90 degree thread) ==')
 # screw file: axis along +X with the head at X = max, lying on its flat (print pose) -> axis +Y, head up
 Sm = to_mf(S); bb = Sm.bounding_box()
 Sm = Sm.translate([-bb[3], 0, -b8.SCREW_FLAT]).transform(np.array([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, -1, 0]], float))   # (x,y,z) -> (y, x, -z): proper rotation
-HT = 16.15 - 0.15
+HT = 16.15 - 0.15; Z_FLOOR = 8.6
 def seated(sx, sz, turn, dy=0.0): return Sm.rotate([0, turn, 0]).translate([sx*NSX, HT+dy, sz*NSZ])
 w = [Sm ^ box(-9, 9, y, y+0.3, -9, 9) for y in (-0.35, -11.0)]
 chk('screw is the right way up: head (top 0.35 mm) wider than the tip (mm)', [round(q.bounding_box()[3]-q.bounding_box()[0], 2) for q in w], w[0].bounding_box()[3]-w[0].bounding_box()[0] > 7 and w[1].bounding_box()[3]-w[1].bounding_box()[0] < 5.6)
@@ -98,6 +102,14 @@ for y in (4.6, 7.0, 10.0, 12.0):
 r = secpoly(B, 1, 2.6, 0, 2); chk('screw holes are blind (solid at Y=2.6 under each)', [r.contains(Point(sx*NSX, sz*NSZ).buffer(1.5)) for sx, sz in corners], all(r.contains(Point(sx*NSX, sz*NSZ).buffer(1.5)) for sx, sz in corners))
 core = np.pi*1.95**2
 P(f'   hand estimate: core {core:.1f} mm2 at 20-30 MPa along the lines = {core*20:.0f}-{core*30:.0f} N per screw in tension; twisting it off takes about {0.5*np.pi*1.95**3*12/1000:.2f}-{0.5*np.pi*1.95**3*17/1000:.2f} N m, so drive by hand, snug only')
+
+if PLA:         # the real thread shapes, scaled x1.003 and shrunk: bed X/Y by s, and up the layers by 0 or s. The screw prints lying down, so its length shrinks as X
+    for sa in (0.002, 0.003, 0.004):
+        for sz in (0.0, sa):
+            f, fz = 1.003*(1-sa), 1-sz; lift = lambda m: m.translate([0, Z_FLOOR, 0]).scale([f, fz, f]).translate([0, -Z_FLOOR, 0])
+            bs, ts, ss = lift(Bm), lift(Tm), Sm.scale([f, f, fz]); top = (HT+Z_FLOOR)*fz - Z_FLOOR; win = {}
+            for c in corners: win[c] = sum(10 for t in range(0, 360, 10) if inter(q := ss.rotate([0, t, 0]).translate([c[0]*NSX*f, top, c[1]*NSZ*f]), bs) < 0.01 and inter(q, ts) < 0.01)
+            chk(f'PLA screws at {sa*100:.1f} % shrink ({sz*100:.1f} % in height): seated in thread and lid with no clash, over a turn window (deg)', list(win.values()), min(win.values()) >= 40)
 
 P('\n== 5. assembly ==')
 chk('lid vs body and cover / cover vs body (mm3)', (round(inter(Tm, Bm), 3), round(inter(Km, Bo), 3)), inter(Tm, Bm) < 0.01 and inter(Km, Bo) < 0.01)

@@ -14,6 +14,8 @@ A new shape around the parts of v5: wide ends, a narrow waist, truss ribs on the
 
 > **Don't print v4 or either v5 for this battery.** In all three, the case narrows to about 38 mm above the 51 mm battery, so the battery fits its place but can't get into it. The older checks only looked at the battery in its final position. v6 has a separate battery cover for this, and its check now lowers every part in, step by step.
 
+> **Printing in PLA?** Use the `PLA-...` files and see [PLA version](#pla-version). The steps and settings just below are for ABS.
+
 ## Print it
 1. Print **`V6TEST`** first: 22 minutes, 1.6 g. It is one threaded corner, a piece of lid and one screw.
 2. Turn the screw into the corner by hand, through the piece of lid. It should go in smoothly, stop with its head level with the lid, and not pull out.
@@ -73,6 +75,27 @@ Nothing by hand for temperature, speed or fan: the file sets them. On the printe
 - [ ] After the print, leave the door shut for 20-30 minutes
 - [ ] Measure the lid across its ends: **62.0 mm**. Under 61.7 mm, your ABS shrinks more than the files expect, so the board's pegs will be tight. Re-slice at a larger scale
 
+## PLA version
+The same parts and plates, sliced for PLA. The names on the printer's screen tell them apart: **`PLA-...` is PLA, `V6...` is ABS.** Don't print one with the other material.
+
+| File | What it prints | PLA | Time | Same plate in ABS |
+|---|---|---|---|---|
+| `PLA-TEST.gcode` | screw-fit test, **print this first** | 1.8 g | 21 m | `V6TEST` |
+| `PLA-ALL.gcode` | **everything** | 36.4 g | 5 h 03 m | `V6ALL` |
+| `PLA-BODY.gcode` | body alone | 22.9 g | 3 h 17 m | `V6BODY` |
+| `PLA-REST.gcode` | battery cover, lid and 6 screws | 13.6 g | 1 h 46 m | `V6REST` |
+
+They are in [`MMv6-sd-card-PLA.zip`](MMv6-sd-card-PLA.zip) and `sd-card-pla/`.
+
+- **Open the enclosure's door and top.** In a closed, warm box PLA can soften too early and jam the nozzle. This is the opposite of ABS.
+- **Settings in the files:** nozzle 210 °C for the first layer, then 205 °C. Bed 60 °C. Fan off for the first layer, then 100 %. 3 mm brim. Layers, walls, infill and speeds are the same as for ABS, and supports are off.
+- **Changing from ABS:** heat the nozzle to 240 °C, push PLA through until no ABS colour is left, then let it cool to 210 °C.
+- **Shrink:** parts are already 0.3 % larger in X and Y. Don't scale them again. The battery, board pegs and printed screws fit at 0.2 to 0.4 % shrink. Print the body, cover, lid and screws all in the same material.
+- **Heat:** PLA softens at about 55-60 °C. Don't leave a PLA case in a hot car or in strong sun. ABS is the better choice there.
+- **Strength:** the figures under [Strong for its weight](#strong-for-its-weight) were worked out for ABS, not PLA. PLA is stiffer but more brittle, so go easy on the screws and avoid drops.
+
+Checks: [`final_check_pla.txt`](final_check_pla.txt) 82 pass, 1 warning (the same thin lines in the lid as in ABS), 0 fail. [`gcode_check_pla.txt`](gcode_check_pla.txt) 57 pass, 0 fail. Nothing has been printed yet.
+
 ## Put it together
 You need: the printed parts, the Marauder Mini v3 board, the JCMK 3000 mAh battery (51 x 51 x 10 mm), two SMA pigtails with nuts, two antennas, a small flat screwdriver.
 
@@ -90,8 +113,9 @@ The **microSD card** and **power switch** sit in the finger bay on the left, und
 ## Which file is which
 | You want to | Use |
 |---|---|
-| Print from the card | `MMv6-sd-card.zip`, or `sd-card/` |
-| Slice it yourself (Creality Print, Cura, Orca) | `print-ready-stl/`: right way up, already scaled for shrink. Supports **off** |
+| Print from the card in ABS | `MMv6-sd-card.zip`, or `sd-card/` |
+| Print from the card in PLA | `MMv6-sd-card-PLA.zip`, or `sd-card-pla/` |
+| Slice it yourself (Creality Print, Cura, Orca) | `print-ready-stl/` for ABS, `print-ready-stl-pla/` for PLA: right way up, already scaled for shrink. Supports **off** |
 | Slice again in PrusaSlicer | `gcode-cr5proh/` |
 | Edit the design | `cad/*.step` in any CAD program. `cad/*.part` and `main.asm` are the source, for Claude's 3D Builds designer |
 | Use the plain shapes | `MarauderMiniv3-{Bottom,BatteryCover,Top}-3000mAh-v6.stl`, `MarauderMiniv3-Screw-P5.4x1.8x12-v6.stl` (not scaled) |
@@ -177,7 +201,7 @@ These are estimates from a computer model, not a test of a real print. They leav
 - Finger reach comes from a model fingertip (16 x 12 mm, with 1 mm of nail).
 
 ## Build it again
-From `marauder-mini-v3-3000mah/`: `scripts/build8.py`, `final_check_v6.py`, `slice_v6.py --study`, `gcode_check_v6.py`, `render_v6.py`. Needs Python with numpy, trimesh, manifold3d, shapely, matplotlib and Pillow, plus PrusaSlicer 2.7 and gcc.
+From `marauder-mini-v3-3000mah/`: `scripts/build8.py`, `final_check_v6.py`, `slice_v6.py --study`, `gcode_check_v6.py`, `render_v6.py`. For PLA, run `slice_v6.py`, `final_check_v6.py` and `gcode_check_v6.py` with `--pla`. Needs Python with numpy, trimesh, manifold3d, shapely, matplotlib and Pillow, plus PrusaSlicer 2.7 and gcc.
 
 ## Sources
 Found by web search and read as search summaries only: the pages themselves could not be opened from the workspace, so check them before you quote them. v5's README lists more.
