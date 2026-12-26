@@ -60,17 +60,11 @@
 
 ;TYPE:Custom
 ; CR-5 Pro H start
-M140 S105 ; bed heating
+M140 S100 ; bed heating
 M104 S150 ; nozzle warm, not oozing
 G90
 M83
-M190 S105 ; wait for the bed
-M140 S110 ; first layer bed temperature, reached during the soak
-G4 S60 ; heat soak
-G4 S60 ; heat soak
-G4 S60 ; heat soak
-G4 S60 ; heat soak
-G4 S60 ; heat soak
+M190 S100 ; wait for the bed
 G28 ; home
 G29 ; probe the hot bed (BLTouch)
 G1 Z10 F600
@@ -14793,7 +14787,6 @@ G1 Z.4 F9000
 ;AFTER_LAYER_CHANGE
 ;0.4
 M104 S240 ; set temperature
-M140 S105 ; set bed temperature
 G1 Z.6
 G1 X115.219 Y130.587
 G1 Z.4
@@ -139153,7 +139146,7 @@ M84 X Y E
 ; avoid_crossing_perimeters = 0
 ; avoid_crossing_perimeters_max_detour = 0
 ; bed_shape = 5x5,295x5,295x220,5x220
-; bed_temperature = 105
+; bed_temperature = 100
 ; before_layer_gcode = ;BEFORE_LAYER_CHANGE\nG92 E0\n;{layer_z}
 ; between_objects_gcode = 
 ; binary_gcode = 0
@@ -139230,7 +139223,7 @@ M84 X Y E
 ; fill_pattern = gyroid
 ; first_layer_acceleration = 0
 ; first_layer_acceleration_over_raft = 0
-; first_layer_bed_temperature = 110
+; first_layer_bed_temperature = 100
 ; first_layer_extrusion_width = 200%
 ; first_layer_height = 0.2
 ; first_layer_speed = 10
@@ -139366,7 +139359,7 @@ M84 X Y E
 ; staggered_inner_seams = 0
 ; standby_temperature_delta = -5
 ; start_filament_gcode = "; Filament gcode\n"
-; start_gcode = ; CR-5 Pro H start\nM140 S[bed_temperature] ; bed heating\nM104 S150 ; nozzle warm, not oozing\nG90\nM83\nM190 S[bed_temperature] ; wait for the bed\nM140 S[first_layer_bed_temperature] ; first layer bed temperature, reached during the soak\nG4 S60 ; heat soak\nG4 S60 ; heat soak\nG4 S60 ; heat soak\nG4 S60 ; heat soak\nG4 S60 ; heat soak\nG28 ; home\nG29 ; probe the hot bed (BLTouch)\nG1 Z10 F600\nG1 X5 Y20 F5000\nM109 S[first_layer_temperature] ; nozzle to print temperature\nG92 E0\nG1 Z0.3 F600\nG1 X5 Y200 E15 F1500 ; purge line\nG1 X5.4 Y200 F5000\nG1 X5.4 Y20 E15 F1200\nG92 E0\nG1 Z2.0 F3000
+; start_gcode = ; CR-5 Pro H start\nM140 S[bed_temperature] ; bed heating\nM104 S150 ; nozzle warm, not oozing\nG90\nM83\nM190 S[bed_temperature] ; wait for the bed\nG28 ; home\nG29 ; probe the hot bed (BLTouch)\nG1 Z10 F600\nG1 X5 Y20 F5000\nM109 S[first_layer_temperature] ; nozzle to print temperature\nG92 E0\nG1 Z0.3 F600\nG1 X5 Y200 E15 F1500 ; purge line\nG1 X5.4 Y200 F5000\nG1 X5.4 Y20 E15 F1200\nG92 E0\nG1 Z2.0 F3000
 ; support_material = 0
 ; support_material_angle = 0
 ; support_material_auto = 0

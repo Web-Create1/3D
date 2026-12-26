@@ -1,5 +1,7 @@
 """Change heat and first-layer speed in the sliced v6 files without slicing again, and prove that nothing else changed.
-ABS: bed 110 C for the first layer then 105, a 5 min heat soak before homing, first layer at 10 mm/s (was bed 100, no soak, 20 mm/s).
+ABS: bed 100 C from start to end, waited for once, first layer at 10 mm/s (was 20 mm/s). Never raise the bed target after the wait: with the bed
+pushing for 110 (its maximum) while the nozzle went 150 to 245, the printer stopped with "Heating Failed" (2026-12-26).
+No G4 pauses: a 5 min heat soak looked like a frozen printer at bed 110 / nozzle 150 and was taken out (2026-12-26).
 PLA: the warm-up waits at the full 60 C (was 57). The same values are in abs_purple.ini and cr5proh_base.ini for the next slice.
 Always starts from the files as sliced (commit BASE), so it can be run again. After a new slice it is not needed: the .ini files have the values.
 Writes sd-card/, sd-card-pla/, both zips and gcode_retune_check.txt.   Run: python scripts/retune_v6.py   (about 30 s, no packages)"""
@@ -8,8 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); V6 = os.path.join(os.path.dirname(HERE), 'versions', 'v6-capital-i')
 BASE = '96d0c2a'
 WAIT = ' ; wait for the bed (3 C under target so a 100 C bed never stalls)'
-SOAK = 5                                                       # minutes, as G4 S60 lines: before G28, because the motors may switch off while waiting
-OK = {'G1', 'G4', 'G21', 'G28', 'G29', 'G90', 'G91', 'G92', 'M83', 'M84', 'M104', 'M106', 'M107', 'M109', 'M140', 'M190'}
+OK = {'G1', 'G21', 'G28', 'G29', 'G90', 'G91', 'G92', 'M83', 'M84', 'M104', 'M106', 'M107', 'M109', 'M140', 'M190'}
 JOBS = [('sd-card', f'V6{p}.gcode') for p in ('TEST', 'ALL', 'BODY', 'REST')] + [('sd-card-pla', f'PLA-{p}.gcode') for p in ('TEST', 'ALL', 'BODY', 'REST')]
 
 def ini_start(name):
@@ -22,12 +23,8 @@ def retune(L, abs_):
         if l.startswith('; start_gcode = '): l = '; start_gcode = ' + ini_start('abs_purple.ini' if abs_ else 'cr5proh_base.ini')
         elif not abs_:
             if l == 'M190 S57' + WAIT: l = 'M190 S60 ; wait for the bed at its full temperature'
-        elif l == 'M140 S100 ; bed heating': l = 'M140 S105 ; bed heating'
-        elif l == 'M190 S97' + WAIT: out += ['M190 S105 ; wait for the bed', 'M140 S110 ; first layer bed temperature, reached during the soak']; out += ['G4 S60 ; heat soak'] * SOAK; continue
+        elif l == 'M190 S97' + WAIT: l = 'M190 S100 ; wait for the bed'
         elif l == 'M190 S100 ; bed at target': continue
-        elif l == 'M104 S240 ; set temperature': out += [l, 'M140 S105 ; set bed temperature']; continue
-        elif l == '; bed_temperature = 100': l = '; bed_temperature = 105'
-        elif l == '; first_layer_bed_temperature = 100': l = '; first_layer_bed_temperature = 110'
         elif l == '; first_layer_speed = 20': l = '; first_layer_speed = 10'
         elif l == 'G1 F1200' and layer == 1: l = 'G1 F600'
         out.append(l)
@@ -35,7 +32,7 @@ def retune(L, abs_):
 
 def replay(L):
     """state at every G1 line: (layer, X, Y, Z, E, feed, lays plastic, distance) and, for moves that lay plastic, nozzle, bed and fan"""
-    x = y = z = f = noz = bed = fan = 0.0; ab = True; layer = 0; mv = []; heat = []; order = []; soak = 0
+    x = y = z = f = noz = bed = fan = 0.0; ab = True; layer = 0; mv = []; heat = []; order = []
     for l in L:
         if l == ';LAYER_CHANGE': layer += 1
         s = l.split(';')[0].strip()
@@ -48,7 +45,6 @@ def replay(L):
         elif c == 'M107': fan = 0.0
         elif c == 'G90': ab = True
         elif c == 'G91': ab = False
-        elif c == 'G4': assert 'G28' not in order; soak += v['S']
         if layer == 0 and c in ('M104', 'M109', 'M140', 'M190', 'G28', 'G29'): order.append(s)
         if c == 'G1':
             f = v.get('F', f); d = 0 if ab else 1
@@ -56,7 +52,7 @@ def replay(L):
             lay = v.get('E', 0) > 0 and (nx, ny) != (x, y)
             mv.append((layer, nx, ny, nz, v.get('E', 0), f, lay, ((nx - x)**2 + (ny - y)**2)**.5 + abs(nz - z))); x, y, z = nx, ny, nz
             if lay: heat.append((layer, noz, bed, fan))
-    return mv, heat, order, soak, noz, bed
+    return mv, heat, order, noz, bed
 
 def one(job):
     d, n = job; abs_ = d == 'sd-card'
@@ -71,14 +67,14 @@ def one(job):
     ck([h[3] for h in a[1]] == [h[3] for h in b[1]], 'fan is the same at every line of plastic')
     t = lambda k: {h[1:3] for h in b[1] if k(h[0])}
     if abs_:
-        ck(b[2] == ['M140 S105', 'M104 S150', 'M190 S105', 'M140 S110', 'G28', 'G29', 'M109 S245'] and b[3] == 300, 'start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge')
-        ck(t(lambda k: k < 2) == {(245.0, 110.0)} and t(lambda k: k > 1) == {(240.0, 105.0)}, 'purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105')
+        ck(b[2] == ['M140 S100', 'M104 S150', 'M190 S100', 'G28', 'G29', 'M109 S245'], 'start: bed 100, home at once, probe, nozzle 245, purge. No pauses, and the bed target never goes up again')
+        ck(t(lambda k: k < 2) == {(245.0, 100.0)} and t(lambda k: k > 1) == {(240.0, 100.0)}, 'purge line and first layer at nozzle 245 / bed 100, everything above at 240 / 100')
     else:
-        ck(b[2] == ['M140 S60', 'M104 S150', 'M190 S60', 'G28', 'G29', 'M109 S210', 'M190 S60'] and b[3] == 0, 'start: bed 60, home, probe, nozzle 210, purge')
+        ck(b[2] == ['M140 S60', 'M104 S150', 'M190 S60', 'G28', 'G29', 'M109 S210', 'M190 S60'], 'start: bed 60, home, probe, nozzle 210, purge')
         ck(t(lambda k: k < 2) == {(210.0, 60.0)} and t(lambda k: k > 1) == {(205.0, 60.0)}, 'purge line and first layer at nozzle 210 / bed 60, everything above at 205 / 60')
-    ck(b[4] == b[5] == 0 and new[-2:] == old[-2:] and new[-2] == '; prusaslicer_config = end', 'both heaters end at 0 and the file is complete')
+    ck(b[3] == b[4] == 0 and new[-2:] == old[-2:] and new[-2] == '; prusaslicer_config = end', 'both heaters end at 0 and the file is complete')
     data = '\n'.join(new).encode('ascii'); open(os.path.join(V6, d, n), 'wb').write(data)
-    more = b[3] + sum(q[7] / 10 - q[7] / 20 for p, q in slow)
+    more = sum(q[7] / 10 - q[7] / 20 for p, q in slow)
     return n, res, more / 60, len(data)
 
 if __name__ == '__main__':

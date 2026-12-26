@@ -9,7 +9,7 @@ A new shape around the parts of v5: wide ends, a narrow waist, truss ribs on the
 | Size, lid on | 62.0 x 76.9 x 24.75 mm at the ends, about 41 mm wide at the waist |
 | Printed parts | body, battery cover, lid, 4 screws (and 2 spares) |
 | Plastic | **31.0 g** for everything |
-| Print time (slicer estimate) | about **5 h 42 m** in ABS, one plate |
+| Print time (slicer estimate) | about **5 h 37 m** in ABS, one plate |
 | Supports | none, on any part |
 
 > **Don't print v4 or either v5 for this battery.** In all three, the case narrows to about 38 mm above the 51 mm battery, so the battery fits its place but can't get into it. The older checks only looked at the battery in its final position. v6 has a separate battery cover for this, and its check now lowers every part in, step by step.
@@ -17,16 +17,16 @@ A new shape around the parts of v5: wide ends, a narrow waist, truss ribs on the
 > **Printing in PLA?** Use the `PLA-...` files and see [PLA version](#pla-version). The steps and settings just below are for ABS.
 
 ## Print it
-1. Print **`V6TEST`** first: about 30 minutes, 1.6 g. It is one threaded corner, a piece of lid and one screw.
+1. Print **`V6TEST`** first: about 25 minutes, 1.6 g. It is one threaded corner, a piece of lid and one screw.
 2. Turn the screw into the corner by hand, through the piece of lid. It should go in smoothly, stop with its head level with the lid, and not pull out.
 3. If it does, print **`V6ALL`**: body, battery cover, lid and 6 screws in one go (4 needed, 2 spare).
 
 | File on the card | What it prints | ABS | Time |
 |---|---|---|---|
-| `V6TEST.gcode` | screw-fit test | 1.6 g | 29 m |
-| `V6ALL.gcode` | **everything** | 31.0 g | 5 h 42 m |
-| `V6BODY.gcode` | body alone | 19.5 g | 3 h 36 m |
-| `V6REST.gcode` | battery cover, lid and 6 screws | 11.7 g | 2 h 11 m |
+| `V6TEST.gcode` | screw-fit test | 1.6 g | 24 m |
+| `V6ALL.gcode` | **everything** | 31.0 g | 5 h 37 m |
+| `V6BODY.gcode` | body alone | 19.5 g | 3 h 31 m |
+| `V6REST.gcode` | battery cover, lid and 6 screws | 11.7 g | 2 h 06 m |
 
 If the test screw is **too tight**, scale the screw to 98 % in Y and Z in your slicer. If it is **loose**, use 102 %. Leave X (its length) at 100 %, or the thread's pitch no longer matches. Then print the test again.
 
@@ -49,15 +49,16 @@ Nothing by hand for temperature, speed or fan: the file sets them. On the printe
 | Filament | load purple ABS with the nozzle at about 240 °C, until only purple comes out |
 | Z offset | use your usual one. While `V6TEST` lays its first layer, adjust it until the lines are slightly flat and touch each other. If they look like loose round strings, the nozzle is too high: lower it one small step at a time. The bed knobs don't change this gap, because the file probes the bed |
 | Print speed, flow | leave both at 100 % |
-| Leveling | no need to run it first. The file probes the hot bed itself |
-| Temperatures | don't change them during the print |
+| Preheat (optional) | bed to 100 °C by hand (Control > Manual), nozzle off, door shut, 10 minutes. Then start the file. It warms the glass and the air in the case, and nothing looks frozen |
+| Leveling | no need to run it first. The file probes the hot bed itself. Keep **Auto leveling on** (Setting > Leveling): with it off, the manual says the probed values are not used |
+| Temperatures | don't change them, least of all while the bed heats: the printer waits for whatever bed number the screen shows, so 110 °C typed in by hand can make it wait forever or stop with "Heating Failed" |
 | Door and top | closed from the moment the bed starts to heat |
 
 ### Settings already in the files
 | Setting | Value |
 |---|---|
 | Nozzle | 245 °C first layer, then 240 °C, 0.4 mm |
-| Bed | 110 °C first layer, then 105 °C. It heats to 105 °C, then soaks for 5 minutes before homing |
+| Bed | 100 °C for the whole print. The file waits for it once, then homes at once |
 | Fan | off, up to 25 % on bridges and very short layers |
 | Layers and walls | 0.2 mm, 4 walls (0.45 mm lines), 4 top and 4 bottom layers |
 | Infill | 15 % gyroid. The body hardly uses any: its walls are solid |
@@ -100,7 +101,9 @@ Checks: [`final_check_pla.txt`](final_check_pla.txt) 82 pass, 1 warning (the sam
 | Date | File | Result |
 |---|---|---|
 | 2026-12-25 | `PLA-TEST` | Nothing came out of the nozzle. The printer's own record matched the file, so the fault was the filament feed or a blocked nozzle |
-| 2026-12-26 | `V6TEST`, YXPOLYER ABS+ | Stringy and didn't stick, stopped on the first layer. The printer's record shows nozzle 245 °C and bed 105 °C, so the heat was as set. Most likely the nozzle was too high; not proven yet. The bed heat, soak and first-layer speed were changed after this |
+| 2026-12-26 | `V6TEST`, YXPOLYER ABS+ | Stringy and didn't stick, stopped on the first layer. The printer's record shows nozzle 245 °C and bed 105 °C, so the heat was as set. Most likely the nozzle was too high; not proven yet. The bed heat and first-layer speed were changed after this |
+| 2026-12-26 | `V6TEST` again | Sat at about bed 110 °C and nozzle 150 °C and never started. The file had a 5 minute heat soak there, with nothing moving. The soak is out of all the ABS files |
+| 2026-12-26 | `V6TEST`, no soak | Homed and probed the bed, then stopped with "Heating Failed". The printer's record shows the nozzle about to go from 150 to 245 °C, with the bed set to 110 °C. The files now keep the bed at 100 °C all the way. The cause is not proven. The bed set to 110 °C adds load, but a healthy nozzle heater and power supply should cope with it, so check the hardware too: the red 115/230 V switch on the side (printer off and unplugged), then nozzle alone, bed alone, and **both together** from the screen. A weak power supply only shows with both on |
 
 ## Put it together
 You need: the printed parts, the Marauder Mini v3 board, the JCMK 3000 mAh battery (51 x 51 x 10 mm), two SMA pigtails with nuts, two antennas, a small flat screwdriver.
@@ -195,7 +198,7 @@ These are estimates from a computer model, not a test of a real print. They leav
 ## Checks
 - [`final_check.txt`](final_check.txt): 76 pass, 1 warning, 0 fail. It also moves every part in along its path, in order. The warning: 11 spots in the lid's first layers are one line wide, at the bevelled edge and around the lettering.
 - [`gcode_check.txt`](gcode_check.txt): 53 pass, 0 fail. It reads the files back: bed limits, temperatures, layers, part count, and that no line is laid in mid-air. `gcode-cr5proh/toolpaths.png` shows four layers. This ran on the files as first sliced.
-- [`gcode_retune_check.txt`](gcode_retune_check.txt): 56 pass, 0 fail. On 2026-12-26 the bed heat, soak and first-layer speed were changed in the sliced files (`scripts/retune_v6.py`). It compares every move with the original: same path, same plastic, same fan.
+- [`gcode_retune_check.txt`](gcode_retune_check.txt): 56 pass, 0 fail. On 2026-12-26 the bed heat and first-layer speed were changed in the sliced files (`scripts/retune_v6.py`). It compares every move with the original: same path, same plastic, same fan.
 - PrusaSlicer warns about "long bridging extrusions" on the body. That is the 7.7 mm lintel over the USB-C opening, an easy bridge.
 ## Not verified until you print it
 - Nothing here has printed successfully yet: see [First prints](#first-prints). `V6TEST` is the first real proof.

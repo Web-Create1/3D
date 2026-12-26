@@ -1,39 +1,39 @@
 scripts/retune_v6.py: each file compared move by move with the file as sliced (commit 96d0c2a)
 
-== V6TEST.gcode (1182506 bytes, about 7 min longer) ==
+== V6TEST.gcode (1182122 bytes, about 2 min longer) ==
 PASS all 38502 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 2215 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
 PASS every first-layer line of plastic runs at 10 mm/s
 PASS fan is the same at every line of plastic
-PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
-PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS start: bed 100, home at once, probe, nozzle 245, purge. No pauses, and the bed target never goes up again
+PASS purge line and first layer at nozzle 245 / bed 100, everything above at 240 / 100
 PASS both heaters end at 0 and the file is complete
 
-== V6ALL.gcode (9757298 bytes, about 34 min longer) ==
+== V6ALL.gcode (9756914 bytes, about 29 min longer) ==
 PASS all 334269 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 13815 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
 PASS every first-layer line of plastic runs at 10 mm/s
 PASS fan is the same at every line of plastic
-PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
-PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS start: bed 100, home at once, probe, nozzle 245, purge. No pauses, and the bed target never goes up again
+PASS purge line and first layer at nozzle 245 / bed 100, everything above at 240 / 100
 PASS both heaters end at 0 and the file is complete
 
-== V6BODY.gcode (6415830 bytes, about 17 min longer) ==
+== V6BODY.gcode (6415446 bytes, about 12 min longer) ==
 PASS all 217084 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 2525 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
 PASS every first-layer line of plastic runs at 10 mm/s
 PASS fan is the same at every line of plastic
-PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
-PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS start: bed 100, home at once, probe, nozzle 245, purge. No pauses, and the bed target never goes up again
+PASS purge line and first layer at nozzle 245 / bed 100, everything above at 240 / 100
 PASS both heaters end at 0 and the file is complete
 
-== V6REST.gcode (3462700 bytes, about 22 min longer) ==
+== V6REST.gcode (3462316 bytes, about 17 min longer) ==
 PASS all 117329 moves go to the same place with the same plastic as the sliced file
 PASS speed changed only on 11333 first-layer lines of plastic, 20 to 10 mm/s, on no travel, lift or retraction
 PASS every first-layer line of plastic runs at 10 mm/s
 PASS fan is the same at every line of plastic
-PASS start: bed 105, soak 5 min while it goes to 110, home, probe, nozzle 245, purge
-PASS purge line and first layer at nozzle 245 / bed 110, everything above at 240 / 105
+PASS start: bed 100, home at once, probe, nozzle 245, purge. No pauses, and the bed target never goes up again
+PASS purge line and first layer at nozzle 245 / bed 100, everything above at 240 / 100
 PASS both heaters end at 0 and the file is complete
 
 == PLA-TEST.gcode (1171820 bytes, same print time) ==

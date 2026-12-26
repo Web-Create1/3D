@@ -17,7 +17,7 @@ V6 = os.path.join(ROOT, 'versions', 'v6-capital-i'); G = os.path.join(V6, 'gcode
 BED = (5, 295, 5, 220, 380)                                   # CR-5 Pro H usable XY and max Z
 EXPECT = {'V6TEST': 3, 'V6ALL': 9, 'V6BODY': 1, 'V6REST': 8}   # separate parts on each plate
 TOP = {'V6ALL': 21.15, 'V6BODY': 21.15, 'V6TEST': 11.0, 'V6REST': 9.15}     # tallest part, mm
-NOZ, BEDT, FAN_MAX = {240, 245}, 105, 64
+NOZ, BEDT, FAN_MAX = {240, 245}, 100, 64
 ZIP, REPORT, OUT, PIC, ALL = 'MMv6-sd-card.zip', 'slice_report.json', 'gcode_check.txt', 'toolpaths.png', 'V6ALL'
 if PLA:
     EXPECT, TOP = ({k.replace('V6', 'PLA-'): v for k, v in d.items()} for d in (EXPECT, TOP)); NOZ, BEDT, FAN_MAX = {205, 210}, 60, 255
@@ -56,7 +56,7 @@ def one(name):
     ck(b[0] >= BED[0] - 0.01 and b[1] <= BED[1] and b[2] >= BED[2] - 0.01 and b[3] <= BED[3] and b[4] <= BED[4], 'every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380',
        f'X {b[0]:.1f}..{b[1]:.1f}, Y {b[2]:.1f}..{b[3]:.1f}, Z max {b[4]:.1f}')
     o = [h for i, h in heads if i < first]
-    ck(o == ([f'M140 S{BEDT}', f'M190 S{BEDT}'] + ([] if PLA else ['M140 S110'] + ['G4 S60'] * 5) + ['G28', 'G29', f'M109 S{max(NOZ)}'] + ([f'M190 S{BEDT}'] if PLA else [])), 'start: bed heats' + ('' if PLA else ', soaks 5 min') + ', home, probe the hot bed, nozzle heats, then the first plastic', o)
+    ck(o == ([f'M140 S{BEDT}', f'M190 S{BEDT}'] + ['G28', 'G29', f'M109 S{max(NOZ)}'] + ([f'M190 S{BEDT}'] if PLA else [])), 'start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic', o)
     noz = {int(v) for v in re.findall(r'^M10[49] S(\d+)', t, re.M)} - {0, 150}; bed = {int(v) for v in re.findall(r'^M1[49]0 S(\d+)', t, re.M)} - {0}; fan = max([int(float(v)) for v in re.findall(r'^M106 S([\d.]+)', t, re.M)] or [0])
     if PLA:
         ck(noz == NOZ and bed == {60}, 'PLA: nozzle 210 then 205 C, bed 60 C', (sorted(noz), sorted(bed)))
@@ -72,7 +72,7 @@ def one(name):
         ck(one_ == {0.0} and rest == {255.0}, 'PLA: at every line of plastic the fan is off on the first layer and at 100 % (255) above it', f'first layer {sorted(one_)}, the other {len(at)} layers {sorted(rest)}')
         ck('; filament_type = PLA' in t and not re.search(r'\bABS\b', t), 'sliced as PLA, and the word ABS is nowhere in the file', 'yes')
     else:
-        ck(noz == NOZ and bed == {110, BEDT} and fan <= FAN_MAX, 'ABS: nozzle 245 then 240 C, bed 110 then 105 C, fan never over 25 % (64 of 255)', (sorted(noz), sorted(bed), fan))
+        ck(noz == NOZ and bed == {BEDT} and fan <= FAN_MAX, 'ABS: nozzle 245 then 240 C, bed 100 C all the way, fan never over 25 % (64 of 255)', (sorted(noz), sorted(bed), fan))
         ck('; filament_type = ABS' in t, 'sliced as ABS', 'yes')
     ck(t.rstrip().endswith('; prusaslicer_config = end') and re.search(r'^M104 S0', t, re.M) and re.search(r'^M140 S0', t, re.M) and 'M84' in t, 'file is complete: the end turns both heaters and the motors off', '')
     cf = lambda k: re.search(r'^; %s = (.+)' % k, t, re.M).group(1)
