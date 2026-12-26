@@ -1,0 +1,197 @@
+{
+ "plates": {
+  "V6TEST": {
+   "grams": 1.59,
+   "metres": 0.63,
+   "time": "22m 22s",
+   "grams_by_type": {
+    "Perimeter": 0.86,
+    "External perimeter": 0.41,
+    "Skirt/Brim": 0.13,
+    "Solid infill": 0.1,
+    "Custom": 0.08,
+    "Top solid infill": 0.01,
+    "Overhang perimeter": 0.0
+   },
+   "parts": [
+    "column",
+    "lidpiece",
+    "screw1"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "69 => Alert if supports needed"
+   ]
+  },
+  "V6ALL": {
+   "grams": 31.04,
+   "metres": 12.41,
+   "time": "5h 7m 40s",
+   "grams_by_type": {
+    "Perimeter": 11.69,
+    "Solid infill": 8.33,
+    "External perimeter": 7.16,
+    "Top solid infill": 1.38,
+    "Skirt/Brim": 1.09,
+    "Bridge infill": 0.79,
+    "Internal infill": 0.5,
+    "Custom": 0.08,
+    "Overhang perimeter": 0.02
+   },
+   "parts": [
+    "body",
+    "lid",
+    "cover",
+    "screw1",
+    "screw2",
+    "screw3",
+    "screw4",
+    "screw5",
+    "screw6"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "69 => Alert if supports needed",
+    "print warning: Detected print stability issues:",
+    "Consider enabling supports."
+   ]
+  },
+  "V6BODY": {
+   "grams": 19.46,
+   "metres": 7.78,
+   "time": "3h 18m 46s",
+   "grams_by_type": {
+    "Perimeter": 7.13,
+    "Solid infill": 6.11,
+    "External perimeter": 4.77,
+    "Top solid infill": 0.91,
+    "Skirt/Brim": 0.25,
+    "Bridge infill": 0.2,
+    "Custom": 0.08,
+    "Overhang perimeter": 0.01
+   },
+   "parts": [
+    "body"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "69 => Alert if supports needed",
+    "print warning: Detected print stability issues:",
+    "Consider enabling supports."
+   ]
+  },
+  "V6REST": {
+   "grams": 11.67,
+   "metres": 4.66,
+   "time": "1h 48m 35s",
+   "grams_by_type": {
+    "Perimeter": 4.57,
+    "External perimeter": 2.39,
+    "Solid infill": 2.22,
+    "Skirt/Brim": 0.85,
+    "Bridge infill": 0.59,
+    "Internal infill": 0.5,
+    "Top solid infill": 0.47,
+    "Custom": 0.08,
+    "Overhang perimeter": 0.01
+   },
+   "parts": [
+    "lid",
+    "cover",
+    "screw1",
+    "screw2",
+    "screw3",
+    "screw4",
+    "screw5",
+    "screw6"
+   ],
+   "slicer_notes": [
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "65 => Searching support spots",
+    "69 => Alert if supports needed"
+   ]
+  }
+ },
+ "body_study": {
+  "floor_down (used)": {
+   "grams": 19.46,
+   "metres": 7.78,
+   "time": "3h 18m 43s",
+   "height_mm": 21.1,
+   "bed_contact_mm2": 4161,
+   "support_g": 0
+  },
+  "tilt45_about_width": {
+   "grams": 23.66,
+   "metres": 9.46,
+   "time": "4h 35m 27s",
+   "height_mm": 69.1,
+   "bed_contact_mm2": 75,
+   "support_g": 4.48
+  },
+  "tilt45_about_length": {
+   "grams": 23.58,
+   "metres": 9.43,
+   "time": "4h 56m 14s",
+   "height_mm": 58.5,
+   "bed_contact_mm2": 18,
+   "support_g": 4.44
+  },
+  "corner_down": {
+   "grams": 25.9,
+   "metres": 10.35,
+   "time": "5h 26m 41s",
+   "height_mm": 89.8,
+   "bed_contact_mm2": 1,
+   "support_g": 6.88
+  },
+  "upside_down": {
+   "grams": 23.53,
+   "metres": 9.41,
+   "time": "4h 28m 28s",
+   "height_mm": 21.1,
+   "bed_contact_mm2": 433,
+   "support_g": 3.68
+  },
+  "floor_down_3_walls": {
+   "grams": 19.56,
+   "metres": 7.82,
+   "time": "3h 14m 8s",
+   "height_mm": 21.1,
+   "bed_contact_mm2": 4161,
+   "support_g": 0
+  },
+  "floor_down_5_walls": {
+   "grams": 19.38,
+   "metres": 7.75,
+   "time": "3h 15m 20s",
+   "height_mm": 21.1,
+   "bed_contact_mm2": 4161,
+   "support_g": 0
+  },
+  "floor_down_4_walls_30pct_infill": {
+   "grams": 19.46,
+   "metres": 7.78,
+   "time": "3h 18m 46s",
+   "height_mm": 21.1,
+   "bed_contact_mm2": 4161,
+   "support_g": 0
+  }
+ }
+}

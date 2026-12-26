@@ -1,0 +1,56 @@
+partdown 3
+part "Case body" {
+  material "ABS"
+  color "#6b3fa0"
+  made by print(walls: 4, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  use pack = part("battery.part")
+  use board = part("board.part")
+  use shell = part("shell.part")
+  param slope_back = 20.4 mm "Where the slope to the antenna end starts"
+  param slope_front = -24.8 mm "Where the slope to the USB end starts"
+  param tongue = 0.8 mm "Thickness of the tongue under the cover"
+  param tongue_h = 0.6 mm "Height of the tongue"
+  param tongue_l = 6 mm "Length of each tongue"
+
+  // The same heights as in the shell
+  let pack_top = shell.floor_t + pack.height
+  let split_z = pack_top + shell.top_gap
+  let board_z = pack_top + shell.under_board
+  let seam_z = board_z + board.thick
+  let in_y = board.length / 2 + shell.board_gap - 0.5 mm
+  let out_y = in_y + shell.web + shell.proud
+  let sma_z = board_z - shell.sma_drop
+
+  whole = import("shell.part")
+  // why: the battery is wider than the waist, so everything above it comes off as a separate cover. This leaves a straight way in from the top
+  sketch way_in_plan on xy(seam_z + 1 mm) {
+    middle = polygon([[26.5 mm, -29.35 mm], [26.5 mm, 0], [25.55 mm, 0], [25.55 mm, 23 mm], [-25.55 mm, 23 mm], [-25.55 mm, 0], [-26.5 mm, 0], [-26.5 mm, -29.35 mm]])
+    sides = rect(80 mm, slope_back - slope_front, center: [0, (slope_back + slope_front) / 2])
+    outline = middle + sides
+  }
+  way_in = cut(way_in_plan, depth: seam_z + 1 mm - split_z)
+  // why: the ends rise from the hips at 45 degrees. A square step there is where the case would break first
+  let rise = formula(foot, top, is: polygon([[foot, split_z], [top, split_z + abs(top - foot)], [top, seam_z + 1 mm], [foot, seam_z + 1 mm]]))
+  sketch back_slope_plan on yz(40 mm) { outline = rise(slope_back, 23 mm) }
+  back_slope = cut(back_slope_plan, depth: 14.45 mm)
+  sketch front_slope_plan on yz(40 mm) { outline = rise(slope_front, -27 mm) }
+  front_slope = cut(front_slope_plan, depth: 13.5 mm)
+  other_slopes = mirror(back_slope + front_slope, across: yz)
+  // Three short tongues on each side hold the cover in line, and the long sides straight
+  sketch tongue_plan on xy(split_z - 0.2 mm) {
+    one = repeat(rect(tongue, tongue_l, center: [26.3 mm + tongue / 2, 0]), at: row(from: [0, -20 mm], to: [0, 16 mm], count: 3))
+    outline = one + mirror(one, across: y)
+  }
+  tongues = extrude(tongue_plan, tongue_h + 0.2 mm)
+
+  frame base_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+  frame pack_seat = place(origin: [0, -shell.pack_shift, shell.floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_seat = place(origin: [0, 0, split_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, 0, seam_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame antenna_left = place(origin: [-shell.sma_x, out_y, sma_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame antenna_right = place(origin: [shell.sma_x, out_y, sma_z], z: [0, 1, 0], x: [1, 0, 0])
+}

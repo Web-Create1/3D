@@ -1,0 +1,78 @@
+== V6TEST.gcode (purple ABS) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): V6TEST.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..183.4, Y 20.0..210.0, Z max 11.2
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S97', 'G28', 'G29', 'M109 S245', 'M190 S100']
+PASS ABS: nozzle 245 then 240 C, bed 100 C, fan never over 25 % (64 of 255): ([240, 245], [97, 100], 61)
+PASS sliced as ABS: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Overhang perimeter', 'Top solid infill']
+PASS layers run from 0.2 mm to the top with none missing: 55 layers, 0.2 to 11.0 mm (part 11.0)
+PASS separate parts on the plate, counted at 1 mm: 3; plastic on the bed 157 mm2, smallest part 55 mm2
+PASS brim on the first layer: 53 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 0.1 at z, bed X, bed Y = (0.6, 126.8, 116.1)
+   filament 1.59 g (0.63 m), print time 22m 22s
+
+== V6ALL.gcode (purple ABS) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): V6ALL.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..259.0, Y 20.0..210.0, Z max 21.4
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S97', 'G28', 'G29', 'M109 S245', 'M190 S100']
+PASS ABS: nozzle 245 then 240 C, bed 100 C, fan never over 25 % (64 of 255): ([240, 245], [97, 100], 63)
+PASS sliced as ABS: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Top solid infill', 'Bridge infill', 'Overhang perimeter', 'Internal infill']
+PASS layers run from 0.2 mm to the top with none missing: 106 layers, 0.2 to 21.2 mm (part 21.15)
+PASS separate parts on the plate, counted at 1 mm: 9; plastic on the bed 7215 mm2, smallest part 55 mm2
+PASS brim on the first layer: 436 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 7.7 at z, bed X, bed Y = (20.0, 75.6, 73.9)
+   filament 31.04 g (12.41 m), print time 5h 7m 40s
+
+== V6BODY.gcode (purple ABS) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): V6BODY.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..187.8, Y 20.0..210.0, Z max 21.4
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S97', 'G28', 'G29', 'M109 S245', 'M190 S100']
+PASS ABS: nozzle 245 then 240 C, bed 100 C, fan never over 25 % (64 of 255): ([240, 245], [97, 100], 63)
+PASS sliced as ABS: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Bridge infill', 'Top solid infill', 'Overhang perimeter']
+PASS layers run from 0.2 mm to the top with none missing: 106 layers, 0.2 to 21.2 mm (part 21.15)
+PASS separate parts on the plate, counted at 1 mm: 1; plastic on the bed 4102 mm2, smallest part 4529 mm2
+PASS brim on the first layer: 101 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 7.7 at z, bed X, bed Y = (20.0, 146.2, 74.9)
+   filament 19.46 g (7.78 m), print time 3h 18m 46s
+
+== V6REST.gcode (purple ABS) ==
+PASS name is short, upper case, no spaces (old FAT / 8.3 menus): V6REST.gcode
+PASS every move is inside the CR-5 Pro H bed 5..295 x 5..220, Z <= 380: X 5.0..223.0, Y 20.0..210.0, Z max 10.0
+PASS start: bed heats, home, probe the hot bed, nozzle heats, then the first plastic: ['M190 S97', 'G28', 'G29', 'M109 S245', 'M190 S100']
+PASS ABS: nozzle 245 then 240 C, bed 100 C, fan never over 25 % (64 of 255): ([240, 245], [97, 100], 63)
+PASS sliced as ABS: yes
+PASS file is complete: the end turns both heaters and the motors off: 
+PASS first layer / layer / walls / supports: ('0.2', '0.2', '4', 'off')
+PASS no support plastic anywhere in the file: ['Skirt/Brim', 'Perimeter', 'External perimeter', 'Solid infill', 'Top solid infill', 'Bridge infill', 'Overhang perimeter', 'Internal infill']
+PASS layers run from 0.2 mm to the top with none missing: 46 layers, 0.2 to 9.2 mm (part 9.15)
+PASS separate parts on the plate, counted at 1 mm: 8; plastic on the bed 3113 mm2, smallest part 55 mm2
+PASS brim on the first layer: 339 mm of filament
+PASS no line of plastic is laid with nothing at all under it (z, length, bed X, bed Y): none
+PASS longest straight stretch with nothing under it (mm), an easy bridge up to 10: 6.3 at z, bed X, bed Y = (0.6, 120.9, 129.4)
+   filament 11.67 g (4.66 m), print time 1h 48m 35s
+
+== SD card bundle ==
+PASS MMv6-sd-card.zip holds exactly the 4 SD files, byte for byte: ['V6TEST.gcode', 'V6ALL.gcode', 'V6BODY.gcode', 'V6REST.gcode']
+
+== body sliced other ways (same ABS settings; tilted and upside-down rows with automatic supports) ==
+   floor_down (used)                 19.46 g  support  0.00 g    3h 18m 43s  height  21.1 mm  on the bed  4161 mm2
+   tilt45_about_width                23.66 g  support  4.48 g    4h 35m 27s  height  69.1 mm  on the bed    75 mm2
+   tilt45_about_length               23.58 g  support  4.44 g    4h 56m 14s  height  58.5 mm  on the bed    18 mm2
+   corner_down                       25.90 g  support  6.88 g    5h 26m 41s  height  89.8 mm  on the bed     1 mm2
+   upside_down                       23.53 g  support  3.68 g    4h 28m 28s  height  21.1 mm  on the bed   433 mm2
+   floor_down_3_walls                19.56 g  support  0.00 g     3h 14m 8s  height  21.1 mm  on the bed  4161 mm2
+   floor_down_5_walls                19.38 g  support  0.00 g    3h 15m 20s  height  21.1 mm  on the bed  4161 mm2
+   floor_down_4_walls_30pct_infill   19.46 g  support  0.00 g    3h 18m 46s  height  21.1 mm  on the bed  4161 mm2
+
+SUMMARY 53 pass, 0 fail

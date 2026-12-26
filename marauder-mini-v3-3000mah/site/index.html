@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marauder Mini v5 case</title>
-<meta name="claude:search" content="A presentation page for a 3D-printed case for the Marauder Mini v3 with a 3000 mAh battery: a purple ABS body and a black lid. Spin the interactive 3D model, explode it, or lay the parts out on the print bed, then read the battery fit, the print plan for a Creality CR-5 Pro H, and the orientation study. Works like a product sheet or a build page with STL and G-code downloads.">
-<meta name="description" content="Marauder Mini v3 case for the JCMK 3000 mAh pack: purple ABS body, black PLA lid, sliced for the Creality CR-5 Pro H.">
+<title>Marauder Mini v6 case</title>
+<meta name="claude:search" content="A presentation page for a 3D-printed case shaped like a capital I, for the Marauder Mini v3 with a 3000 mAh battery, all in purple ABS with printed screws. Spin the interactive 3D model, take it apart, or lay the parts out on the print bed, then read the print steps for a Creality CR-5 Pro H, the battery fit, the stress test and the assembly. Works like a product sheet or build page with STL and G-code downloads.">
+<meta name="description" content="Capital I shaped case for the Marauder Mini v3 and the JCMK 3000 mAh pack: purple ABS, printed screws, sliced for the Creality CR-5 Pro H.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@ h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
 h3{font-size:19px;margin:0 0 8px}
 p{margin:0 0 12px;max-width:68ch}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--pur);color:#fff}
@@ -54,7 +54,9 @@ section h2+p{color:var(--mute)}
 .track{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
 .fill{height:100%;background:var(--bar);border-radius:7px}
 .fill.acc{background:var(--acc)}
-.fill.k{background:light-dark(#1d1c20,#c9c4d2)}
+.fill.k{background:light-dark(#8d8799,#77707f)}
+.aim .track{position:relative;overflow:visible}.aim .track::after{content:"";position:absolute;inset-block:-4px;left:50%;width:2px;background:var(--ink)}
+.warn{border-left:0;background:light-dark(#fff2d3,#3a2c07);color:light-dark(#3b2a00,#ffe7ae);padding:12px 16px;border-radius:10px;font-size:15px;max-width:none}
 .val{font:600 16px/1 "Space Grotesk",Inter,sans-serif;white-space:nowrap}
 .note{font-size:14px;color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -93,115 +95,136 @@ footer li{break-inside:avoid;margin-bottom:4px}
 <header class="band hero">
  <div class="wrap">
   <div>
-   <h1>Marauder Mini v3 case, 3000 mAh, v5</h1>
-   <p class="lede">A purple ABS body with a black lid, sized for the JCMK 3000 mAh pack. The microSD card and power switch work with a fingertip. Sliced and checked for the Creality CR-5 Pro H.</p>
+   <h1>Marauder Mini v6, an I-shaped case in purple ABS</h1>
+   <p class="lede">A case for the Marauder Mini v3 and the JCMK 3000 mAh battery. Body, battery cover, lid and screws all come off a Creality CR-5 Pro H in one print, with no supports.</p>
    <div class="figs">
-    <div class="fig"><b>55.1 × 75.9 × 24.9</b><span>mm outside, lid on</span></div>
+    <div class="fig"><b>31.0 g</b><span>of ABS for everything</span></div>
+    <div class="fig"><b>5 h 08 m</b><span>for one plate</span></div>
     <div class="fig k"><b>0.75 mm</b><span>free on each side of the battery</span></div>
-    <div class="fig"><b>32 g</b><span>of ABS for body, lid and screws</span></div>
-    <div class="fig"><b>5 h 17 m</b><span>for everything on one plate</span></div>
+    <div class="fig"><b>62 × 77 × 25</b><span>mm outside, 41 mm at the waist</span></div>
    </div>
   </div>
   <div id="viewer">
    <canvas id="cv" aria-label="Interactive 3D model of the case. Drag to turn, scroll or pinch to zoom."></canvas>
    <div id="vstat">Loading the 3D model…</div>
-   <div id="fallback"><img src="img/preview_v5.png" alt="Rendered views of the case: purple body, black lid, side bays, antenna ports, and an exploded view with the battery"></div>
+   <div id="fallback"><img src="img/preview_v6.png" alt="Rendered views of the case: the capital I shape, the finger bay with card and switch, the back with LAPUTA, and the parts taken apart"></div>
    <div class="ctl">
     <div class="seg" role="group" aria-label="View">
      <button id="m-a" aria-pressed="true">Assembled</button>
-     <button id="m-e" aria-pressed="false">Exploded</button>
+     <button id="m-e" aria-pressed="false">Taken apart</button>
      <button id="m-p" aria-pressed="false">Print bed</button>
     </div>
-    <div class="seg" role="group" aria-label="Lid colour">
-     <button id="c-k" aria-pressed="true">Black lid</button>
-     <button id="c-p" aria-pressed="false">Purple lid</button>
-    </div>
-    <button class="tog" id="t-bat" aria-pressed="true">Battery</button>
-    <button class="tog" id="t-pcb" aria-pressed="true">PCB</button>
     <button class="tog" id="t-lid" aria-pressed="true">Lid</button>
+    <button class="tog" id="t-cov" aria-pressed="true">Battery cover</button>
+    <button class="tog" id="t-bat" aria-pressed="true">Battery</button>
+    <button class="tog" id="t-pcb" aria-pressed="true">Board</button>
+    <button class="tog" id="t-ant" aria-pressed="true">Antennas</button>
    </div>
-   <p class="hint">Drag to turn, scroll or pinch to zoom. The battery and PCB are see-through stand-ins at their real size.</p>
+   <p class="hint">Drag to turn, scroll or pinch to zoom. The battery, board and antennas are stand-ins.</p>
   </div>
  </div>
 </header>
 
 <section class="band">
- <div class="wrap two">
-  <div>
-   <h2>The 3000 mAh pack fits with room on every side</h2>
-   <p>The JCMK pack is 51 × 51 × 10 mm. Checked against the body and lid: no overlap, and a 0.4 mm safety gap around the pack touches nothing.</p>
-   <div class="bars" id="gaps"></div>
-   <p class="note">Measure your own pack: anything up to about 51.7 × 51.7 × 10.4 mm fits. The tightest fit is the length between the floor ribs.</p>
-  </div>
-  <div>
-   <h3>Still fits after ABS shrinks</h3>
-   <p class="note">ABS shrinks about 0.7–1.6 % as it cools. The ABS parts are printed 0.7 % larger in X and Y, and the PLA lid 0.3 % larger, so the lid screws and PCB pegs still line up with the body.</p>
-   <table>
-    <thead><tr><th>Real ABS shrink</th><th>Side gap</th><th>End gap</th><th>Fit</th></tr></thead>
-    <tbody id="shrink"></tbody>
-   </table>
-   <p class="note" style="margin-top:10px">To check before you print the body, print the lid first: it should measure 55.10 mm wide. Under 54.85 mm, rescale.</p>
-  </div>
- </div>
-</section>
-
-<section class="band alt">
  <div class="wrap">
-  <h2>Four files on the SD card, one of them prints everything in purple</h2>
-  <p>Purple ABS body plus black PLA lid is two prints. All purple is one. Times are slicer estimates.</p>
+  <h2>Print the 22-minute screw test, then everything at once</h2>
+  <p>The test is one threaded corner, a piece of lid and one screw. If the screw turns in smoothly and won't pull out, start the full print.</p>
   <div class="bars files" id="gcode"></div>
   <div class="two" style="margin-top:28px">
    <div>
     <h3>Send it to the printer</h3>
     <ol class="steps">
-     <li>Download <b>MMv5-sd-card.zip</b> from the downloads below.</li>
-     <li>Format the printer's SD card as <b>FAT32</b>: right-click the drive (for example D:), then Format… → FAT32 → Start. This erases the card; use one of 32 GB or less.</li>
-     <li>Unzip and copy the four <b>.gcode</b> files to the top level of the card, not into a folder.</li>
-     <li>Put the card in the CR-5 Pro H, tap <b>Print</b> and pick the file. It heats the bed, homes, probes the bed, heats the nozzle and draws a purge line.</li>
+     <li>Download <b>MMv6-sd-card.zip</b> below.</li>
+     <li>Use the printer's own memory card, or one up to 32 GB formatted as <b>FAT32</b>. Formatting erases it.</li>
+     <li>Unzip, and copy the four <b>.gcode</b> files to the top level of the card, not into a folder.</li>
+     <li>Put the card in the CR-5 Pro H, tap <b>Print</b> and pick <b>V6TEST</b>. When the screw fits, pick <b>V6ALL</b>.</li>
     </ol>
-    <p class="note" style="margin-top:12px">Other routes: a USB cable from a PC (the PC must stay on for the whole print), the Creality Wi-Fi Box with Creality Cloud, or OctoPrint.</p>
+    <p class="note" style="margin-top:12px">A USB cable works too, with Pronterface or Creality Print, but the PC has to stay awake for the whole print.</p>
    </div>
    <div>
     <h3>Before an ABS print</h3>
     <ol class="steps">
-     <li>Close the enclosure, clean the bed with isopropyl alcohol, and add a thin layer of glue stick.</li>
-     <li>Ventilate the room: ABS gives off styrene fumes.</li>
-     <li>After the print, leave the part to cool inside for 20–30 minutes.</li>
-     <li>Snap the supports out from under the two bay floors, and clear the nubs so the pack slides in.</li>
+     <li>Clean the bed with isopropyl alcohol and add a thin layer of glue stick.</li>
+     <li>Close the enclosure before the bed heats, and ventilate the room: ABS gives off styrene fumes.</li>
+     <li>Afterwards, leave the door shut for 20 to 30 minutes.</li>
+     <li>Measure the lid across its ends. It should be 62.0 mm. Under 61.7 mm, re-slice a little larger.</li>
     </ol>
    </div>
   </div>
   <div class="kv" id="settings"></div>
   <figure>
-   <img src="img/support_map.png" alt="Support paths read back from the G-code: green and yellow supports only under the left and right bay floors" loading="lazy" width="1320" height="704">
-   <figcaption>Supports, read back from the G-code. They sit only under the two bay floors (95 % of the support filament); the outside, the antenna holes and the screw holes stay clean.</figcaption>
+   <img src="img/toolpaths.png" alt="Four layers of the G-code: the first layer with its brim, the ribs and thin skins, the open space above the battery, and the threaded screw holes" loading="lazy" width="1690" height="1196">
+   <figcaption>Four layers of V6ALL, drawn from the finished file. The lettering is mirrored because those faces lie on the bed.</figcaption>
   </figure>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap two">
+  <div>
+   <h2>Meant to take twice a hard squeeze</h2>
+   <p>The closed case took three loads in a stress model: about 4 kg down on one end, 4 kg sideways, and a 1 N m twist. The line marks the target of 2: twice the load before a typical print breaks or buckles. The battery cover counts for no help here.</p>
+   <div class="bars" id="stress"></div>
+   <p class="note">Estimates from a computer model. Drops, heat and repeated bending are not covered, and nothing has been printed yet. Have someone qualified check the design before relying on it for more than an ordinary handheld case.</p>
+  </div>
+  <div>
+   <h2>Where the plastic goes</h2>
+   <ul class="changes" id="strength"></ul>
+  </div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap two">
   <div>
-   <h2>Flat on its floor beats a 45° tilt</h2>
-   <p>The body was sliced in five orientations with the same ABS settings. The best tilt saves only 0.8 g, and it leaves the part balanced on an edge, so ABS shrinking as it cools pulls it off the bed. Floor-down also keeps the layers running along the case, which is how a long flat box is bent and twisted in a pocket or a drop.</p>
-   <div class="bars" id="orient"></div>
-   <p class="note">Bar: filament used, in grams. Right: how much of the part touches the bed. Auto supports in every row.</p>
+   <h2>The 3000 mAh battery drops in with room all round</h2>
+   <p>The JCMK pack is 51 × 51 × 10 mm. It rests on the floor of the case, with air on every other side.</p>
+   <div class="bars" id="gaps"></div>
+   <p class="note">Measure your own pack: up to about 51.7 × 51.7 × 10.4 mm fits.</p>
   </div>
   <div>
-   <h2>Stronger per gram</h2>
-   <ul class="changes" id="strength"></ul>
+   <h3>Still fits after ABS shrinks</h3>
+   <p class="note">The files are already 0.7 % larger in X and Y, so don't scale them again.</p>
+   <table>
+    <thead><tr><th>Real ABS shrink</th><th>Side gap</th><th>End gap</th><th>Fit</th></tr></thead>
+    <tbody id="shrink"></tbody>
+   </table>
   </div>
  </div>
 </section>
 
 <section class="band alt">
- <div class="wrap">
-  <h2>What v5 fixes from v4</h2>
-  <ul class="changes" id="fixes"></ul>
+ <div class="wrap two">
+  <div>
+   <h2>Put it together</h2>
+   <p>Everything goes in from the top. Trim any sharp strings in the battery room first: the battery is a soft pouch.</p>
+   <ol class="steps">
+    <li>Fit an antenna pigtail in each port. Screen facing you, antennas up: <b>GPS</b> is left, <b>WIFI</b> is right.</li>
+    <li>Lay the battery flat between the four low stops, wires toward the antennas. It should need no force.</li>
+    <li>Lower the <b>battery cover</b> over it, wide shelf on the left. Check that no wire is caught under it.</li>
+    <li>Plug in the battery and pigtails, and lower the board onto its four pegs.</li>
+    <li>Put the lid on and start all four screws by hand. Turn them <b>snug, not tight</b>: they are plastic.</li>
+    <li>Screw on the antennas.</li>
+   </ol>
+  </div>
+  <div>
+   <h2>What's new since v5</h2>
+   <p class="warn"><b>Don't print v4 or v5 for this battery.</b> Above the 51 mm battery those cases narrow to about 38 mm, so it fits its place but can't get in.</p>
+   <ul class="changes" id="fixes"></ul>
+  </div>
  </div>
 </section>
 
-<section class="band" id="downloads">
+<section class="band">
+ <div class="wrap">
+  <h2>Floor down is the lightest and fastest way to print the body</h2>
+  <p>The body was sliced five ways with the same ABS settings. Every other way needs supports, and tilting it leaves it standing on an edge that ABS would lift off the bed as it cools.</p>
+  <div class="bars" id="orient"></div>
+  <p class="note">Bar: ABS used, supports included. Right: grams and time.</p>
+ </div>
+</section>
+
+<section class="band alt" id="downloads">
  <div class="wrap">
   <h2>Downloads</h2>
   <p>Every file comes from the GitHub repository, pinned to the checked version.</p>
@@ -213,14 +236,14 @@ footer li{break-inside:avoid;margin-bottom:4px}
  <div class="wrap two">
   <div>
    <h3 style="color:#fff">Checks</h3>
-   <p>Design check: 62 pass, 2 warnings, 0 fail. It covers battery fit, shrink, screws, assembly, printability and fingertip reach. G-code check: 33 of 33 pass. Not test-printed yet. Fingertip reach comes from a finger model: 5 of 100 poses seat the SD card with 1 mm of nail, and 5 to 8 of 200 poses slide the switch.</p>
-   <p>Lid screws: steel M3 × 12 flat head, DIN 7991, sit flush. ISO 10642 heads stand 0.21 mm proud. The printed screws are light duty.</p>
-   <p>The repository also has a second v5 for PLA or PETG, with no supports and printed P4.8 screws: <a href="https://github.com/Web-Create1/3D/tree/3310d5b8f9db88fc5ab0a71097d62b9cec6c5dfe647edc1d5394bea295559c1a/marauder-mini-v3-3000mah/versions/v5-reach-bays-printed-screws">v5-reach-bays-printed-screws</a>.</p>
+   <p>Design check: 76 pass, 1 warning, 0 fail. It covers battery, board, antenna, card and switch fit, shrink, the printed threads and printability, and it moves every part in along its path. The warning is 11 one-line-wide spots in the lid's first layers. G-code check: 53 pass, 0 fail.</p>
+   <p>A model fingertip reaches the microSD card in 6 of 100 positions and the power switch in 7 to 9 of 200.</p>
+   <p>Not verified until you print: how much your ABS shrinks, part heights under the board, the thread length of your antenna pigtails, and where your battery's wires come out.</p>
   </div>
   <div>
    <h3 style="color:#fff">Sources for the print choices</h3>
    <ul id="src"></ul>
-   <p style="margin-top:12px">Case based on JCMK's ESP32 Marauder Mini v3 STLs. 3D viewer: three.js r147 (MIT), loaded from jsDelivr.</p>
+   <p style="margin-top:12px">Found by web search and read as search summaries, not in full. Case based on JCMK's ESP32 Marauder Mini v3 STLs. 3D viewer: three.js r147 (MIT), loaded from jsDelivr.</p>
   </div>
  </div>
 </footer>

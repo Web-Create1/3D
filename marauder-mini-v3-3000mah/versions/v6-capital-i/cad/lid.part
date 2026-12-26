@@ -1,0 +1,101 @@
+partdown 3
+part "Lid" {
+  material "ABS"
+  color "#8a5fc9"
+  made by print(walls: 4, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  use board = part("board.part")
+  use shell = part("shell.part")
+  use screw = part("screw.part")
+
+  param thick = 3.6 mm "Thickness"
+  param window_w = 27 mm "Screen window, across"
+  param window_l = 28 mm "Screen window, along"
+  param window_r = 2.4 mm "Screen window, corner rounding"
+  param window_y = 15.93 mm "Screen window, from the middle"
+  param button_d = 5 mm "Button hole"
+  param button_y = -14.83 mm "Button hole, from the middle"
+  param screw_gap = 0.5 mm "Play in the screw holes"
+  param notch = 1.1 mm "Depth of the finger notches"
+  param head_sink = 0.15 mm "Screw heads, below the face"
+
+  // The same capital I as the body's upper half
+  let end_x = shell.end_x
+  let waist_x = shell.waist_x
+  let in_y = board.length / 2 + shell.board_gap - 0.5 mm
+  let out_y = in_y + shell.web + shell.proud
+  let screw_at = [end_x - 4.8 mm, out_y - 4.83 mm]
+
+  sketch plate_plan on xy {
+    outline = polygon([[-end_x, -out_y], [end_x, -out_y], [end_x, -29.3 mm], [waist_x, -26 mm], [waist_x, shell.flare_y], [shell.flare_x, 26.6 mm], [end_x, 29.3 mm], [end_x, out_y], [-end_x, out_y], [-end_x, 29.3 mm], [-shell.flare_x, 26.6 mm], [-waist_x, shell.flare_y], [-waist_x, -26 mm], [-end_x, -29.3 mm]], corner: [4 mm, 4 mm, 1.6 mm, 3.5 mm, 10 mm, 6 mm, 1.6 mm, 4 mm, 4 mm, 1.6 mm, 6 mm, 10 mm, 3.5 mm, 1.6 mm])
+  }
+  plate = extrude(plate_plan, thick)
+  // A bevel all round the face, which lies on the print bed
+  bed_edge = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+
+  // Finger notches over the card and the power switch, which also show where they are
+  sketch notch_plan on plate.top {
+    card = polygon([[-waist_x - 1 mm, -7.6 mm], [-waist_x + notch, -5.5 mm], [-waist_x + notch, 9.5 mm], [-waist_x - 1 mm, 11.6 mm]])
+    switch = polygon([[-waist_x - 1 mm, -24.6 mm], [-waist_x + notch, -22.5 mm], [-waist_x + notch, -11.5 mm], [-waist_x - 1 mm, -9.4 mm]])
+    outline = card + switch
+  }
+  notches = cut(notch_plan)
+
+  // The screen module sits in this pocket, behind its window
+  sketch screen_plan on plate.bottom { outline = rect(31 mm, 37 mm, center: [0, -13.75 mm]) }
+  screen_pocket = cut(screen_plan, depth: thick - 0.6 mm)
+  sketch window_plan on plate.top { outline = rect(window_w, window_l, center: [0, window_y], corner: window_r) }
+  window = cut(window_plan)
+
+  // Room for the button's housing, and the hole over its cap
+  sketch housing_plan on plate.bottom { outline = ngon(8, across: 9 mm, center: [0, -button_y + 0.1 mm], turn: 22.5 deg) }
+  button_housing = cut(housing_plan, depth: 2.3 mm)
+  // The housing's sloped side
+  sketch slope_plan on xz(-button_y - 4.4 mm) { outline = polygon([[4.5 mm, 1 mm], [5 mm, 1 mm], [5 mm, 2.4 mm], [3.8 mm, 2.4 mm]]) }
+  housing_slope = extrude(slope_plan, 9 mm)
+  button_hole = hole(plate.top, at: [0, button_y], d: button_d, countersink_d: button_d + 1 mm)
+
+  // Room for parts on the board
+  sketch chip_plan on plate.bottom { outline = polygon([[-0.5 mm, 5.65 mm], [-0.5 mm, 7.65 mm], [-6.5 mm, 13.65 mm], [-15.5 mm, 13.65 mm], [-15.5 mm, 5.65 mm]]) }
+  chip_pocket = cut(chip_plan, depth: 2.4 mm)
+  sketch socket_plan on plate.bottom { outline = rect(12.7 mm, 8 mm, center: [0, 31.43 mm]) }
+  socket_pocket = cut(socket_plan, depth: 2 mm, draft: 45 deg)
+
+  // Countersunk for the printed screws. The cone matches the head, so it seats all round
+  let hole_r = (screw.thread_d + screw_gap) / 2
+  let cone_r = screw.head_d / 2 + 0.1 mm
+  let cone_z = thick - head_sink - screw.head_edge
+  sketch screw_section on xz(-screw_at[1]) {
+    outline = move(polygon([[0, -1 mm], [hole_r, -1 mm], [hole_r, cone_z - cone_r + hole_r], [cone_r, cone_z], [cone_r, thick + 1 mm], [0, thick + 1 mm]]), by: [screw_at[0], 0])
+  }
+  screw_1 = cut(screw_section, axis: y, at: screw_at[0])
+  screw_2 = mirror(screw_1, across: yz)
+  other_screws = mirror(screw_1 + screw_2, across: xz)
+
+  // Which antenna goes where
+  sketch label_plan on plate.top {
+    gps = text("GPS", height: 4.2 mm, font: bold, at: [-shell.sma_x, 32.6 mm], align: center)
+    wifi = text("WIFI", height: 4.2 mm, font: bold, at: [shell.sma_x, 32.6 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6 mm)
+  // A shallow truss joint round the button, like the X between the antennas
+  sketch joint_plan on plate.top {
+    disc = circle(d: 12.4 mm, center: [0, button_y])
+    gap = circle(d: 10.4 mm, center: [0, button_y])
+    one = stroke([[0, button_y], [17.2 mm, button_y + 9 mm]], width: 1 mm)
+    two = stroke([[0, button_y], [17.2 mm, button_y - 9 mm]], width: 1 mm)
+    arms = one + two + mirror(one + two, across: y)
+    outline = arms + disc - gap
+  }
+  joint_lines = cut(joint_plan, depth: 0.4 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+  // Where each screw's head sits. The turn lines its thread up with the case's
+  param screw_turn = 90 deg "Turn of the screws as drawn"
+  frame head_1 = place(origin: [screw_at[0], screw_at[1], thick - head_sink], z: [0, 0, 1], x: [cos(screw_turn), sin(screw_turn), 0])
+  frame head_2 = place(origin: [-screw_at[0], screw_at[1], thick - head_sink], z: [0, 0, 1], x: [cos(screw_turn), sin(screw_turn), 0])
+  frame head_3 = place(origin: [screw_at[0], -screw_at[1], thick - head_sink], z: [0, 0, 1], x: [cos(screw_turn), sin(screw_turn), 0])
+  frame head_4 = place(origin: [-screw_at[0], -screw_at[1], thick - head_sink], z: [0, 0, 1], x: [cos(screw_turn), sin(screw_turn), 0])
+}

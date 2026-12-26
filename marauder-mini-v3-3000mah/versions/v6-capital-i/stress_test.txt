@@ -1,0 +1,23 @@
+Stress test of the closed v6 case
+=================================
+Solver: the print-aware stress solver in Claude's 3D Builds designer (ABS, 4 walls, 15 % infill, short load, room temperature, layers flat).
+Model: body and lid touch ONLY through the 4 printed screws. Each screw is solid, held in the case's thread, free in the lid's hole and
+seated on its cone, with its flats turned the weak way. The battery cover, battery and board are left out, so they count for no help.
+Held: the antenna end is clamped rigid. Loaded: the USB-C end.
+Target set before solving: lowest factor of 2 (it would take twice this load to break or buckle a typical print).
+
+Load on the USB-C end                 lowest factor        moves at most
+Bend      40 N (about 4 kg) down      2.15                 0.95 mm
+Sideways  40 N (about 4 kg)           3.16 (buckling)      0.30 mm
+Twist     1 N m                       2.14 (buckling)      0.48 mm
+
+These are ESTIMATES from a model, not measurements. Not covered: drops, repeated loads, heat, the screws' own threads.
+
+Without the lid the body alone reads about 1.2, so the lid and all four screws matter.
+
+What the tests changed
+- A sharp corner beside the joint between body and cover gave 1.49 in bending. Hips that widen toward the antenna end, a longer inner gusset
+  and a 45 degree slope in place of the square step fixed that spot.
+- Next the screws were weakest. As plain pegs with 15 % infill (they are really sliced solid) they gave 1.85, and with their true shape 1.97:
+  the thread's thin root sat where the lid pulls sideways. The screws now have a smooth, full-width neck there.
+- Then a corner of the screen window gave 1.95 in twist. Its rounding went from 1.5 to 2.4 mm.
