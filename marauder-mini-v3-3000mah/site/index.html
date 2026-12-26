@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marauder Mini v5 case</title>
+<meta name="claude:search" content="A presentation page for a 3D-printed case for the Marauder Mini v3 with a 3000 mAh battery: a purple ABS body and a black lid. Spin the interactive 3D model, explode it, or lay the parts out on the print bed, then read the battery fit, the print plan for a Creality CR-5 Pro H, and the orientation study. Works like a product sheet or a build page with STL and G-code downloads.">
+<meta name="description" content="Marauder Mini v3 case for the JCMK 3000 mAh pack: purple ABS body, black PLA lid, sliced for the Creality CR-5 Pro H.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0d13);--ink:light-dark(#16131b,#ece8f3);--mute:light-dark(#5e5868,#a7a0b3);--line:light-dark(#e6e1ee,#2b2633);--panel:light-dark(#f5f2fa,#17141d);--pur:light-dark(#5b2c96,#2d1752);--pur2:light-dark(#7b3fb5,#8b55c9);--acc:#f2b632;--bar:light-dark(#7b3fb5,#9a68d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--pur);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(20px,3vw,44px);align-items:center}
+.lede{font-size:17px;color:#e9ddfa;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin-top:26px}
+.fig b{display:block;font:600 clamp(22px,2.4vw,30px)/1.1 "Space Grotesk",Inter,sans-serif;color:#fff}
+.fig span{font-size:14px;color:#d8c8f1}
+.fig.k b{color:var(--acc)}
+#viewer{position:relative;border-radius:14px;background:radial-gradient(120% 90% at 50% 20%,#4a2481 0%,#1c0e33 70%);overflow:hidden}
+#cv{display:block;width:100%;height:clamp(320px,54vh,580px);touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+#vstat{position:absolute;left:14px;top:12px;font-size:14px;color:#e6dcf7;pointer-events:none}
+#fallback{display:none;padding:10px}
+#viewer.nogl #cv{display:none}#viewer.nogl #fallback{display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#140a26}
+.seg{display:flex;border-radius:10px;overflow:hidden;border:1px solid #5d3d8f}
+.ctl button{font:500 15px/1 Inter,sans-serif;color:#efe7fb;background:transparent;border:0;min-height:44px;padding:0 14px;cursor:pointer}
+.seg button+button{border-left:1px solid #5d3d8f}
+.ctl button[aria-pressed=true]{background:#efe7fb;color:#2a1450}
+.tog{border:1px solid #5d3d8f !important;border-radius:10px}
+.ctl button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hint{font-size:13px;color:#cbb8ea;padding:0 12px 12px;background:#140a26;margin:0;max-width:none}
+section h2+p{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.bars{display:grid;gap:12px;margin:8px 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.row .lab{font-size:15px}
+.row .lab small{display:block;color:var(--mute);font-size:13px}
+.track{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:7px}
+.fill.acc{background:var(--acc)}
+.fill.k{background:light-dark(#1d1c20,#c9c4d2)}
+.val{font:600 16px/1 "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+td.ok{color:light-dark(#2f7d32,#7fcf83)}td.tight{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.alt{background:var(--panel)}
+.files .row{grid-template-columns:minmax(0,17em) minmax(0,1fr) auto}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+ol.steps li{padding-left:4px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.kv div{border-top:2px solid var(--pur2);padding-top:10px}
+.kv b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:17px}
+.kv span{font-size:15px;color:var(--mute)}
+figure{margin:18px 0 0}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.dl ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--bg)}
+.dl a:hover{border-color:var(--pur2)}
+.dl a small{color:var(--mute);white-space:nowrap}
+.changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 28px;margin:0;padding:0;list-style:none}
+.changes li{border-top:1px solid var(--line);padding-top:10px}
+.changes b{display:block}
+footer{background:#140a26;color:#d9cdee;font-size:14px}
+footer a{color:#fff}
+footer ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:32px}
+footer li{break-inside:avoid;margin-bottom:4px}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}footer ul{columns:1}}
+@media(max-width:600px){table{font-size:13px}.row,.files .row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;grid-row:2}.figs{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Marauder Mini v3 case, 3000 mAh, v5</h1>
+   <p class="lede">A purple ABS body with a black lid, sized for the JCMK 3000 mAh pack. The microSD card and power switch work with a fingertip. Sliced and checked for the Creality CR-5 Pro H.</p>
+   <div class="figs">
+    <div class="fig"><b>55.1 × 75.9 × 24.9</b><span>mm outside, lid on</span></div>
+    <div class="fig k"><b>0.75 mm</b><span>free on each side of the battery</span></div>
+    <div class="fig"><b>32 g</b><span>of ABS for body, lid and screws</span></div>
+    <div class="fig"><b>5 h 17 m</b><span>for everything on one plate</span></div>
+   </div>
+  </div>
+  <div id="viewer">
+   <canvas id="cv" aria-label="Interactive 3D model of the case. Drag to turn, scroll or pinch to zoom."></canvas>
+   <div id="vstat">Loading the 3D model…</div>
+   <div id="fallback"><img src="img/preview_v5.png" alt="Rendered views of the case: purple body, black lid, side bays, antenna ports, and an exploded view with the battery"></div>
+   <div class="ctl">
+    <div class="seg" role="group" aria-label="View">
+     <button id="m-a" aria-pressed="true">Assembled</button>
+     <button id="m-e" aria-pressed="false">Exploded</button>
+     <button id="m-p" aria-pressed="false">Print bed</button>
+    </div>
+    <div class="seg" role="group" aria-label="Lid colour">
+     <button id="c-k" aria-pressed="true">Black lid</button>
+     <button id="c-p" aria-pressed="false">Purple lid</button>
+    </div>
+    <button class="tog" id="t-bat" aria-pressed="true">Battery</button>
+    <button class="tog" id="t-pcb" aria-pressed="true">PCB</button>
+    <button class="tog" id="t-lid" aria-pressed="true">Lid</button>
+   </div>
+   <p class="hint">Drag to turn, scroll or pinch to zoom. The battery and PCB are see-through stand-ins at their real size.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>The 3000 mAh pack fits with room on every side</h2>
+   <p>The JCMK pack is 51 × 51 × 10 mm. Checked against the body and lid: no overlap, and a 0.4 mm safety gap around the pack touches nothing.</p>
+   <div class="bars" id="gaps"></div>
+   <p class="note">Measure your own pack: anything up to about 51.7 × 51.7 × 10.4 mm fits. The tightest fit is the length between the floor ribs.</p>
+  </div>
+  <div>
+   <h3>Still fits after ABS shrinks</h3>
+   <p class="note">ABS shrinks about 0.7–1.6 % as it cools. The ABS parts are printed 0.7 % larger in X and Y, and the PLA lid 0.3 % larger, so the lid screws and PCB pegs still line up with the body.</p>
+   <table>
+    <thead><tr><th>Real ABS shrink</th><th>Side gap</th><th>End gap</th><th>Fit</th></tr></thead>
+    <tbody id="shrink"></tbody>
+   </table>
+   <p class="note" style="margin-top:10px">To check before you print the body, print the lid first: it should measure 55.10 mm wide. Under 54.85 mm, rescale.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Four files on the SD card, one of them prints everything in purple</h2>
+  <p>Purple ABS body plus black PLA lid is two prints. All purple is one. Times are slicer estimates.</p>
+  <div class="bars files" id="gcode"></div>
+  <div class="two" style="margin-top:28px">
+   <div>
+    <h3>Send it to the printer</h3>
+    <ol class="steps">
+     <li>Download <b>MMv5-sd-card.zip</b> from the downloads below.</li>
+     <li>Format the printer's SD card as <b>FAT32</b>: right-click the drive (for example D:), then Format… → FAT32 → Start. This erases the card; use one of 32 GB or less.</li>
+     <li>Unzip and copy the four <b>.gcode</b> files to the top level of the card, not into a folder.</li>
+     <li>Put the card in the CR-5 Pro H, tap <b>Print</b> and pick the file. It heats the bed, homes, probes the bed, heats the nozzle and draws a purge line.</li>
+    </ol>
+    <p class="note" style="margin-top:12px">Other routes: a USB cable from a PC (the PC must stay on for the whole print), the Creality Wi-Fi Box with Creality Cloud, or OctoPrint.</p>
+   </div>
+   <div>
+    <h3>Before an ABS print</h3>
+    <ol class="steps">
+     <li>Close the enclosure, clean the bed with isopropyl alcohol, and add a thin layer of glue stick.</li>
+     <li>Ventilate the room: ABS gives off styrene fumes.</li>
+     <li>After the print, leave the part to cool inside for 20–30 minutes.</li>
+     <li>Snap the supports out from under the two bay floors, and clear the nubs so the pack slides in.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="kv" id="settings"></div>
+  <figure>
+   <img src="img/support_map.png" alt="Support paths read back from the G-code: green and yellow supports only under the left and right bay floors" loading="lazy" width="1320" height="704">
+   <figcaption>Supports, read back from the G-code. They sit only under the two bay floors (95 % of the support filament); the outside, the antenna holes and the screw holes stay clean.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Flat on its floor beats a 45° tilt</h2>
+   <p>The body was sliced in five orientations with the same ABS settings. The best tilt saves only 0.8 g, and it leaves the part balanced on an edge, so ABS shrinking as it cools pulls it off the bed. Floor-down also keeps the layers running along the case, which is how a long flat box is bent and twisted in a pocket or a drop.</p>
+   <div class="bars" id="orient"></div>
+   <p class="note">Bar: filament used, in grams. Right: how much of the part touches the bed. Auto supports in every row.</p>
+  </div>
+  <div>
+   <h2>Stronger per gram</h2>
+   <ul class="changes" id="strength"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>What v5 fixes from v4</h2>
+  <ul class="changes" id="fixes"></ul>
+ </div>
+</section>
+
+<section class="band" id="downloads">
+ <div class="wrap">
+  <h2>Downloads</h2>
+  <p>Every file comes from the GitHub repository, pinned to the checked version.</p>
+  <div class="dl" id="dl"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap two">
+  <div>
+   <h3 style="color:#fff">Checks</h3>
+   <p>Design check: 62 pass, 2 warnings, 0 fail. It covers battery fit, shrink, screws, assembly, printability and fingertip reach. G-code check: 33 of 33 pass. Not test-printed yet. Fingertip reach comes from a finger model: 5 of 100 poses seat the SD card with 1 mm of nail, and 5 to 8 of 200 poses slide the switch.</p>
+   <p>Lid screws: steel M3 × 12 flat head, DIN 7991, sit flush. ISO 10642 heads stand 0.21 mm proud. The printed screws are light duty.</p>
+   <p>The repository also has a second v5 for PLA or PETG, with no supports and printed P4.8 screws: <a href="https://github.com/Web-Create1/3D/tree/3310d5b8f9db88fc5ab0a71097d62b9cec6c5dfe647edc1d5394bea295559c1a/marauder-mini-v3-3000mah/versions/v5-reach-bays-printed-screws">v5-reach-bays-printed-screws</a>.</p>
+  </div>
+  <div>
+   <h3 style="color:#fff">Sources for the print choices</h3>
+   <ul id="src"></ul>
+   <p style="margin-top:12px">Case based on JCMK's ESP32 Marauder Mini v3 STLs. 3D viewer: three.js r147 (MIT), loaded from jsDelivr.</p>
+  </div>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

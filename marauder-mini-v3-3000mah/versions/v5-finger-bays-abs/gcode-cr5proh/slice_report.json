@@ -1,0 +1,186 @@
+{
+ "plates": {
+  "V5BODYA": {
+   "grams": 23.95,
+   "metres": 9.57,
+   "time": "4h 7m 25s",
+   "support_g": 4.14,
+   "support_regions_xy": [
+    [
+     124.0,
+     128.0,
+     148.0,
+     152.0
+    ],
+    [
+     124.0,
+     136.0,
+     84.0,
+     132.0
+    ],
+    [
+     156.0,
+     160.0,
+     148.0,
+     152.0
+    ],
+    [
+     164.0,
+     176.0,
+     76.0,
+     84.0
+    ],
+    [
+     168.0,
+     172.0,
+     148.0,
+     152.0
+    ],
+    [
+     168.0,
+     176.0,
+     88.0,
+     128.0
+    ]
+   ],
+   "support_z_range": [
+    2.0,
+    15.6
+   ],
+   "support_share_under_bay_floors": 0.95,
+   "plate_bbox_mm": [
+    55.5,
+    76.4,
+    21.2
+   ]
+  },
+  "V5LIDP": {
+   "grams": 9.72,
+   "metres": 3.26,
+   "time": "1h 7m 58s",
+   "support_g": 0.0,
+   "support_regions_xy": [],
+   "support_z_range": null,
+   "plate_bbox_mm": [
+    76.0,
+    76.1,
+    4.2
+   ]
+  },
+  "V5LIDA": {
+   "grams": 8.31,
+   "metres": 3.32,
+   "time": "1h 9m 40s",
+   "support_g": 0.0,
+   "support_regions_xy": [],
+   "support_z_range": null,
+   "plate_bbox_mm": [
+    76.0,
+    76.4,
+    4.2
+   ]
+  },
+  "V5ALLA": {
+   "grams": 32.17,
+   "metres": 12.86,
+   "time": "5h 16m 44s",
+   "support_g": 4.44,
+   "support_regions_xy": [
+    [
+     80.0,
+     84.0,
+     148.0,
+     152.0
+    ],
+    [
+     80.0,
+     92.0,
+     84.0,
+     132.0
+    ],
+    [
+     116.0,
+     120.0,
+     148.0,
+     152.0
+    ],
+    [
+     120.0,
+     128.0,
+     76.0,
+     80.0
+    ],
+    [
+     124.0,
+     128.0,
+     148.0,
+     152.0
+    ],
+    [
+     124.0,
+     136.0,
+     88.0,
+     128.0
+    ],
+    [
+     128.0,
+     136.0,
+     80.0,
+     84.0
+    ]
+   ],
+   "support_z_range": [
+    2.0,
+    15.6
+   ],
+   "support_share_under_bay_floors": 0.95,
+   "plate_bbox_mm": [
+    140.0,
+    76.4,
+    21.2
+   ]
+  }
+ },
+ "orientation_study": {
+  "flat_floor_down": {
+   "grams": 24.11,
+   "metres": 9.64,
+   "time": "4h 12m 50s",
+   "support_g": 4.6,
+   "height_mm": 21.2,
+   "bed_contact_mm2": 4029.0
+  },
+  "tilt45_about_X": {
+   "grams": 24.81,
+   "metres": 9.92,
+   "time": "4h 34m 19s",
+   "support_g": 5.04,
+   "height_mm": 68.3,
+   "bed_contact_mm2": 44.0
+  },
+  "tilt45_about_Y": {
+   "grams": 23.32,
+   "metres": 9.32,
+   "time": "3h 58m 28s",
+   "support_g": 3.3,
+   "height_mm": 53.9,
+   "bed_contact_mm2": 0.0
+  },
+  "tilt45_corner_down": {
+   "grams": 24.84,
+   "metres": 9.93,
+   "time": "4h 10m 43s",
+   "support_g": 5.62,
+   "height_mm": 86.2,
+   "bed_contact_mm2": 0.0
+  },
+  "upside_down_open_side_down": {
+   "grams": 23.79,
+   "metres": 9.51,
+   "time": "4h 6m 48s",
+   "support_g": 3.95,
+   "height_mm": 21.3,
+   "bed_contact_mm2": 451.0
+  }
+ }
+}
